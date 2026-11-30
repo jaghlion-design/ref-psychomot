@@ -121,87 +121,8 @@
   <!-- Toast / Status Notification -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ==================== ÉCRAN DE CONNEXION & DEMANDE D'ACCÈS ==================== -->
-  <div id="auth-gate" class="min-h-screen flex items-center justify-center p-4 bg-linear-to-br from-slate-100 via-teal-50/40 to-slate-100">
-    <div class="max-w-md w-full bg-white rounded-3xl border border-slate-200 shadow-xl p-7 space-y-6">
-      <div class="flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-linear-to-br from-clinical-teal to-clinical-tealDark text-white flex items-center justify-center shadow-sm shrink-0">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-          </svg>
-        </div>
-        <div>
-          <h1 class="text-xl font-bold text-slate-900">Référentiel Psychomoteur</h1>
-          <p class="text-xs text-slate-500">Accès privé sur validation de l'administrateur</p>
-        </div>
-      </div>
-
-      <div id="gate-loading" class="py-8 text-center text-sm text-slate-500">
-        Vérification de votre session...
-      </div>
-
-      <div id="gate-login" class="hidden space-y-4">
-        <p class="text-sm text-slate-600 leading-relaxed">
-          Connectez-vous pour accéder au référentiel ou soumettre une demande d'accès à l'administrateur.
-        </p>
-        <button type="button" onclick="signInWithGoogle()" class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm flex items-center justify-center gap-3 shadow-sm transition-colors">
-          <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.5H12v4.7h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/></svg>
-          <span>Continuer avec Google</span>
-        </button>
-      </div>
-
-      <form id="gate-request-form" class="hidden space-y-4">
-        <div class="p-3 rounded-xl bg-teal-50 border border-teal-200/80 text-xs text-teal-900 flex items-center justify-between gap-2">
-          <span class="truncate">Compte : <strong id="gate-user-email"></strong></span>
-          <button type="button" onclick="signOutUser()" class="text-clinical-teal font-semibold hover:underline shrink-0">Changer</button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Nom *</label>
-            <input id="req-lastname" type="text" required placeholder="Ex : Dupont" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-clinical-teal focus:outline-none">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Prénom *</label>
-            <input id="req-firstname" type="text" required placeholder="Ex : Camille" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-clinical-teal focus:outline-none">
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Raison de la demande *</label>
-          <textarea id="req-reason" rows="3" required placeholder="Précisez votre contexte (études, stage, révisions...)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-clinical-teal focus:outline-none"></textarea>
-        </div>
-
-        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-clinical-teal hover:bg-clinical-tealDark text-white font-semibold text-sm shadow-sm transition-colors">
-          Envoyer la demande d'accès
-        </button>
-      </form>
-
-      <div id="gate-pending" class="hidden space-y-4 text-center py-2">
-        <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto text-xl">⏳</div>
-        <h2 class="text-base font-bold text-slate-900">Demande en attente de validation</h2>
-        <p class="text-xs text-slate-600 leading-relaxed">
-          Votre demande est en attente d'approbation. Dès qu'elle sera acceptée, le site s'ouvrira automatiquement.
-        </p>
-        <div id="gate-pending-summary" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-left text-xs text-slate-600 space-y-1"></div>
-        <button type="button" onclick="signOutUser()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">
-          Se déconnecter
-        </button>
-      </div>
-
-      <div id="gate-rejected" class="hidden space-y-4 text-center py-2">
-        <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto text-xl">⛔</div>
-        <h2 class="text-base font-bold text-slate-900">Accès refusé</h2>
-        <p class="text-xs text-slate-600">Votre demande d'accès n'a pas été accordée.</p>
-        <button type="button" onclick="signOutUser()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 underline">
-          Se déconnecter
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== APPLICATION PRINCIPALE ==================== -->
-  <div id="main-app-shell" class="hidden flex-1 flex flex-col">
+  <!-- ==================== APPLICATION PRINCIPALE (OUVERTE À TOUS) ==================== -->
+  <div id="main-app-shell" class="flex-1 flex flex-col">
 
     <!-- Confirmation Modal -->
     <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
@@ -349,7 +270,11 @@
               </button>
             </div>
 
-            <button type="button" onclick="signOutUser()" class="px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:text-rose-600 bg-white border border-slate-200 rounded-xl transition-colors">
+            <button id="admin-login-btn" type="button" onclick="signInWithGoogle()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-clinical-teal hover:text-white bg-teal-50 hover:bg-clinical-teal border border-teal-200 rounded-xl transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg>
+              <span>Connexion Admin</span>
+            </button>
+            <button id="admin-logout-btn" type="button" onclick="signOutUser()" class="hidden px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:text-rose-600 bg-white border border-slate-200 rounded-xl transition-colors">
               Déconnexion
             </button>
           </div>
@@ -783,14 +708,18 @@
 
       <!-- ==================== TAB 5: PROPOSITIONS VISITEURS ==================== -->
       <section id="view-propose" class="hidden space-y-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-2">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-3">
           <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
             <span class="w-2 h-6 rounded-full bg-clinical-teal inline-block"></span>
             Contribuer au Référentiel Psychomoteur
           </h2>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Vous pouvez proposer l'ajout d'un <strong>nouveau terme</strong> ou d'un <strong>nouvel auteur</strong> avec sa fiche complète, ou suggérer une <strong>modification générale</strong> (correction ou précision sur un terme, une définition, un auteur ou une référence existante). Chaque proposition est examinée par l'administrateur avant publication.
+            Tout le monde peut proposer l'ajout d'un <strong>nouveau terme</strong> ou d'un <strong>nouvel auteur</strong> avec sa fiche complète, ou suggérer une <strong>modification générale</strong> (correction ou précision sur un terme, une définition, un auteur ou une référence existante). Chaque proposition est vérifiée par l'administrateur avant publication.
           </p>
+          <div class="pt-1 max-w-md">
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Votre nom ou pseudo (optionnel)</label>
+            <input id="prop-visitor-name" type="text" placeholder="Ex : Camille D. (étudiante Bloc 2)" oninput="saveVisitorAlias(this.value)" class="w-full rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white px-3.5 py-2 text-sm text-slate-800 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20">
+          </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -1124,106 +1053,90 @@
       auth.signOut();
     }
 
-    function showGateStep(stepId) {
-      document.getElementById('auth-gate').classList.remove('hidden');
-      document.getElementById('main-app-shell').classList.add('hidden');
-      ['gate-loading', 'gate-login', 'gate-request-form', 'gate-pending', 'gate-rejected'].forEach(id => {
-        document.getElementById(id).classList.add('hidden');
-      });
-      document.getElementById(stepId).classList.remove('hidden');
+    const VISITOR_ID_KEY = 'referentiel_psychomoteur_visitor_id_v1';
+    const VISITOR_ALIAS_KEY = 'referentiel_psychomoteur_visitor_alias_v1';
+
+    function getVisitorClientId() {
+      let vid = localStorage.getItem(VISITOR_ID_KEY);
+      if (!vid) {
+        vid = 'visitor_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 10);
+        localStorage.setItem(VISITOR_ID_KEY, vid);
+      }
+      return vid;
     }
 
-    function unlockApplication(adminMode) {
+    function saveVisitorAlias(val) {
+      localStorage.setItem(VISITOR_ALIAS_KEY, val);
+    }
+
+    function applyRoleUI(adminMode) {
       isAdminUser = adminMode;
       document.body.classList.toggle('is-admin', adminMode);
 
       const roleBadge = document.getElementById('role-badge');
+      const loginBtn = document.getElementById('admin-login-btn');
+      const logoutBtn = document.getElementById('admin-logout-btn');
+
       if (adminMode) {
         roleBadge.textContent = 'Administrateur';
         roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300';
+        if (loginBtn) loginBtn.classList.add('hidden');
+        if (logoutBtn) logoutBtn.classList.remove('hidden');
       } else {
         roleBadge.textContent = 'Visiteur • Lecture & Propositions';
         roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600';
+        if (loginBtn) loginBtn.classList.remove('hidden');
+        if (logoutBtn) logoutBtn.classList.add('hidden');
       }
+    }
 
-      document.getElementById('auth-gate').classList.add('hidden');
-      document.getElementById('main-app-shell').classList.remove('hidden');
+    let appBootstrapped = false;
+    function bootstrapPublicApp() {
+      if (appBootstrapped) return;
+      appBootstrapped = true;
+
+      const savedAlias = localStorage.getItem(VISITOR_ALIAS_KEY) || '';
+      const aliasInput = document.getElementById('prop-visitor-name');
+      if (aliasInput && savedAlias) aliasInput.value = savedAlias;
 
       loadGachaState();
       loadFlashcardProgress();
       startRealtimeSync();
       listenToUserProposals();
-      if (adminMode) {
-        listenToAccessRequests();
-        listenToAllProposals();
-      }
       renderTermsView();
     }
 
     auth.onAuthStateChanged((user) => {
       currentUser = user;
-      if (!user) {
-        if (unsubscribeReferentiel) { unsubscribeReferentiel(); unsubscribeReferentiel = null; }
+      const isUserAdmin = Boolean(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+
+      if (isUserAdmin) {
+        currentUserProfile = { firstName: 'Luka', lastName: 'Ansay' };
+        applyRoleUI(true);
+        listenToAccessRequests();
+        listenToAllProposals();
+        showToast('Mode Administrateur activé', 'Vous pouvez valider les propositions et éditer le référentiel.');
+      } else {
+        if (user) {
+          // Si un visiteur se connecte avec un autre compte Google, on le déconnecte poliment ou on reste en mode visiteur
+          currentUserProfile = { firstName: user.displayName || '', lastName: '' };
+        } else {
+          currentUserProfile = { firstName: '', lastName: '' };
+        }
         if (unsubscribeRequests) { unsubscribeRequests(); unsubscribeRequests = null; }
         if (unsubscribeProposals) { unsubscribeProposals(); unsubscribeProposals = null; }
-        if (unsubscribeUserProposals) { unsubscribeUserProposals(); unsubscribeUserProposals = null; }
-        showGateStep('gate-login');
-        return;
+        applyRoleUI(false);
+        if (currentTab === 'admin') switchTab('terms');
       }
 
-      if (user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-        currentUserProfile = { firstName: 'Luka', lastName: 'Ansay' };
-        unlockApplication(true);
-        return;
-      }
-
-      showGateStep('gate-loading');
-      db.collection('access_requests').doc(user.uid).onSnapshot((snap) => {
-        if (!snap.exists) {
-          document.getElementById('gate-user-email').textContent = user.email || '';
-          showGateStep('gate-request-form');
-          return;
-        }
-        const data = snap.data();
-        currentUserProfile = { firstName: data.firstName || '', lastName: data.lastName || '' };
-        if (data.status === 'approved') {
-          unlockApplication(false);
-        } else if (data.status === 'rejected') {
-          showGateStep('gate-rejected');
-        } else {
-          document.getElementById('gate-pending-summary').innerHTML = `
-            <div><strong>Nom :</strong> ${escapeHTML(data.lastName)}</div>
-            <div><strong>Prénom :</strong> ${escapeHTML(data.firstName)}</div>
-            <div><strong>Raison :</strong> ${escapeHTML(data.reason)}</div>
-          `;
-          showGateStep('gate-pending');
-        }
-      });
+      bootstrapPublicApp();
+      listenToUserProposals();
+      if (currentTab === 'terms') renderTermsView();
+      else if (currentTab === 'authors') renderAuthorsView();
     });
 
-    document.getElementById('gate-request-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!currentUser) return;
-      const lastName = document.getElementById('req-lastname').value.trim();
-      const firstName = document.getElementById('req-firstname').value.trim();
-      const reason = document.getElementById('req-reason').value.trim();
-      if (!lastName || !firstName || !reason) return;
-
-      try {
-        await db.collection('access_requests').doc(currentUser.uid).set({
-          uid: currentUser.uid,
-          email: currentUser.email || '',
-          lastName,
-          firstName,
-          reason,
-          status: 'pending',
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-        showToast('Demande envoyée', 'Votre demande est en attente de validation.');
-      } catch (err) {
-        showToast('Erreur', err.message, 'error');
-      }
-    });
+    // Démarrage immédiat sans attendre la connexion
+    bootstrapPublicApp();
 
     function startRealtimeSync() {
       if (unsubscribeReferentiel) unsubscribeReferentiel();
@@ -3072,15 +2985,20 @@
       previewEl.textContent = currentText;
     }
 
+    function getActiveSubmitterUid() {
+      return currentUser ? currentUser.uid : getVisitorClientId();
+    }
+
     function getSubmitterDisplayName() {
+      const alias = document.getElementById('prop-visitor-name')?.value.trim();
+      if (alias) return alias;
       const full = `${currentUserProfile.firstName} ${currentUserProfile.lastName}`.trim();
-      return full || (currentUser?.email || 'Visiteur');
+      return full || (currentUser?.email || 'Visiteur anonyme');
     }
 
     // Soumission: Nouveau terme
     document.getElementById('prop-new-term-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!currentUser) return;
 
       const authorId = document.getElementById('prop-term-author').value;
       const term = document.getElementById('prop-term-title').value.trim();
@@ -3092,8 +3010,8 @@
       try {
         await db.collection('proposals').add({
           proposalType: 'NEW_TERM',
-          submittedByUid: currentUser.uid,
-          submittedByEmail: currentUser.email || '',
+          submittedByUid: getActiveSubmitterUid(),
+          submittedByEmail: currentUser?.email || 'Visiteur public',
           submittedByName: getSubmitterDisplayName(),
           authorId: author.id,
           authorName: author.name,
@@ -3115,7 +3033,6 @@
     // Soumission: Nouvel auteur
     document.getElementById('prop-new-author-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!currentUser) return;
 
       const name = document.getElementById('prop-author-name').value.trim();
       const profession = document.getElementById('prop-author-prof').value.trim();
@@ -3128,8 +3045,8 @@
       try {
         await db.collection('proposals').add({
           proposalType: 'NEW_AUTHOR',
-          submittedByUid: currentUser.uid,
-          submittedByEmail: currentUser.email || '',
+          submittedByUid: getActiveSubmitterUid(),
+          submittedByEmail: currentUser?.email || 'Visiteur public',
           submittedByName: getSubmitterDisplayName(),
           authorName: name,
           profession,
@@ -3151,7 +3068,6 @@
     // Soumission: Changement général
     document.getElementById('prop-edit-general-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!currentUser) return;
 
       const targetCategory = document.getElementById('prop-edit-category').value;
       const targetVal = document.getElementById('prop-edit-target').value;
@@ -3166,8 +3082,8 @@
       try {
         await db.collection('proposals').add({
           proposalType: 'GENERAL_EDIT',
-          submittedByUid: currentUser.uid,
-          submittedByEmail: currentUser.email || '',
+          submittedByUid: getActiveSubmitterUid(),
+          submittedByEmail: currentUser?.email || 'Visiteur public',
           submittedByName: getSubmitterDisplayName(),
           targetCategory,
           targetKey: targetVal,
@@ -3245,10 +3161,11 @@
     }
 
     function listenToUserProposals() {
-      if (!currentUser) return;
+      const submitterUid = getActiveSubmitterUid();
+      if (!submitterUid) return;
       if (unsubscribeUserProposals) unsubscribeUserProposals();
       unsubscribeUserProposals = db.collection('proposals')
-        .where('submittedByUid', '==', currentUser.uid)
+        .where('submittedByUid', '==', submitterUid)
         .onSnapshot((snap) => {
           const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
@@ -3310,7 +3227,7 @@
             </div>
             <div class="flex items-center gap-2 shrink-0 self-end lg:self-center">
               <button type="button" onclick="handleAdminProposalDecision('${p.id}', 'approved')" class="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors">
-                ${p.proposalType === 'NEW_TERM' || p.proposalType === 'NEW_AUTHOR' ? 'Accepter & Intégrer' : 'Marquer acceptée'}
+                Accepter & Intégrer
               </button>
               <button type="button" onclick="handleAdminProposalDecision('${p.id}', 'rejected')" class="px-4 py-2 text-xs font-semibold text-rose-700 bg-rose-100 hover:bg-rose-200 rounded-xl transition-colors">
                 Refuser
@@ -3362,6 +3279,18 @@
               const termObj = author?.terms.find(t => t.id === termId);
               if (termObj) {
                 termObj.term = proposal.proposedValue;
+                await saveData(false);
+              }
+            } else if (proposal.targetCategory === 'AUTHOR') {
+              const author = appData.find(a => a.id === proposal.targetKey);
+              if (author) {
+                const parts = proposal.proposedValue.split('—').map(s => s.trim());
+                if (parts.length >= 2) {
+                  author.name = parts[0];
+                  author.profession = parts.slice(1).join(' — ');
+                } else {
+                  author.name = proposal.proposedValue;
+                }
                 await saveData(false);
               }
             } else if (proposal.targetCategory === 'REFERENCE') {
