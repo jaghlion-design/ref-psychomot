@@ -119,10 +119,231 @@
 <body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
 
   <!-- Toast / Status Notification -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ==================== APPLICATION PRINCIPALE (OUVERTE À TOUS) ==================== -->
-  <div id="main-app-shell" class="flex-1 flex flex-col">
+  <!-- ==================== MODALE MENTIONS LÉGALES, RGPD & CGU ==================== -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4" onclick="if(event.target===this) closeLegalModal()">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+          <h3 class="text-base sm:text-lg font-bold">Mentions Légales, Politique de Confidentialité (RGPD) & CGU</h3>
+        </div>
+        <button type="button" onclick="closeLegalModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <section class="space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm uppercase tracking-wider border-b border-slate-200 pb-1">1. Éditeur du site et Hébergement</h4>
+          <p><strong>Éditeur et responsable de la publication :</strong> Luka Ansay (projet académique et pédagogique en psychomotricité).</p>
+          <p><strong>Contact administrateur :</strong> <a href="mailto:ansay.luka@gmail.com" class="text-clinical-teal underline font-medium">ansay.luka@gmail.com</a></p>
+          <p><strong>Hébergement applicatif & Base de données :</strong> GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis) et Google Firebase / Cloud Firestore (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande).</p>
+        </section>
+
+        <section class="space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm uppercase tracking-wider border-b border-slate-200 pb-1">2. Nature du contenu & Clause d'exonération clinique</h4>
+          <p>Le <strong>Référentiel Psychomoteur</strong> est un outil strictement pédagogique, documentaire et de révision destiné aux étudiants, enseignants et professionnels de la psychomotricité et des sciences humaines.</p>
+          <p class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950">
+            <strong>Avertissement médical et clinique :</strong> Les définitions, synthèses théoriques et références bibliographiques présentées sur cette plateforme ont une vocation exclusivement éducative. Elles ne constituent en aucun cas un avis médical, un diagnostic clinique, une prescription thérapeutique ou un protocole de soin validé par une autorité de santé. L'éditeur décline toute responsabilité quant à l'usage clinique direct des informations publiées.
+          </p>
+        </section>
+
+        <section class="space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm uppercase tracking-wider border-b border-slate-200 pb-1">3. Propriété intellectuelle & Droit de citation</h4>
+          <p>L'architecture logicielle, l'interface graphique, le système ludique <em>WikiMaster</em> ainsi que les synthèses originales rédigées pour ce référentiel sont protégés par le droit d'auteur.</p>
+          <p>Les noms d'auteurs, concepts théoriques et références bibliographiques cités appartiennent à leurs auteurs et éditeurs respectifs et sont mentionnés conformément au <strong>droit de courte citation à des fins pédagogiques et scientifiques</strong> (article L.122-5 du Code de la propriété intellectuelle et directives européennes applicables).</p>
+          <p>Toute extraction massive, aspiration automatisée (scraping) ou rediffusion commerciale de la base de données est strictement interdite sans autorisation écrite préalable de l'éditeur.</p>
+        </section>
+
+        <section class="space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm uppercase tracking-wider border-b border-slate-200 pb-1">4. Protection des données personnelles (RGPD — Règlement UE 2016/679)</h4>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Responsable du traitement :</strong> Luka Ansay (<a href="mailto:ansay.luka@gmail.com" class="text-clinical-teal underline">ansay.luka@gmail.com</a>).</li>
+            <li><strong>Données collectées :</strong> Adresse e-mail Google, nom et prénom, profession/statut déclaré, motif de la demande d'accès, propositions de contribution, ainsi que vos données de progression personnelle (cartes WikiCards obtenues, fragments, progression des Flashcards).</li>
+            <li><strong>Finalités et base légale :</strong> Contrôle d'accès sécurisé à la plateforme (intérêt légitime de protection de la base de connaissances et exécution du service demandé) et synchronisation multi-appareils de votre espace de révision.</li>
+            <li><strong>Durée de conservation :</strong> Vos données sont conservées tant que votre compte demeure actif sur la plateforme, ou jusqu'à votre demande de suppression.</li>
+            <li><strong>Destinataires & Sous-traitants :</strong> Aucune donnée n'est vendue, louée ou cédée à des tiers à des fins publicitaires. Les données sont exclusivement hébergées sur l'infrastructure sécurisée Google Firebase (authentification et base Firestore soumise à des règles strictes d'isolation par adresse e-mail).</li>
+            <li><strong>Vos droits (Accès, Rectification, Effacement, Portabilité, Opposition) :</strong> Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement (« droit à l'oubli ») et de limitation du traitement de vos données. Vous pouvez exercer ces droits à tout moment en écrivant à <a href="mailto:ansay.luka@gmail.com" class="text-clinical-teal underline font-medium">ansay.luka@gmail.com</a>. En cas de litige, vous disposez également du droit d'introduire une réclamation auprès de votre autorité nationale de contrôle (CNPD au Luxembourg, APD en Belgique ou CNIL en France).</li>
+          </ul>
+        </section>
+
+        <section class="space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm uppercase tracking-wider border-b border-slate-200 pb-1">5. Conditions Générales d'Utilisation (CGU) & Contributions</h4>
+          <p>L'accès au référentiel est nominatif et soumis à la validation préalable de l'administrateur. L'utilisateur s'engage à ne pas partager ses identifiants, à fournir des informations exactes lors de sa demande d'accès et à respecter la rigueur scientifique lors de la soumission de propositions.</p>
+          <p>En soumettant une proposition (nouveau terme, nouvel auteur ou modification), le contributeur accorde à l'éditeur une licence non exclusive, gratuite et mondiale d'intégration, d'adaptation et de diffusion de cette contribution au sein du Référentiel Psychomoteur.</p>
+        </section>
+      </div>
+
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end shrink-0">
+        <button type="button" onclick="closeLegalModal()" class="px-5 py-2 text-xs sm:text-sm font-semibold text-white bg-clinical-teal hover:bg-clinical-tealDark rounded-xl transition-colors">
+          J'ai compris
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ÉCRAN DE BLOCAGE / AUTHENTIFICATION & DEMANDE D'ACCÈS ==================== -->
+  <div id="access-gate-screen" class="min-h-screen flex flex-col justify-between bg-linear-to-br from-slate-950 via-slate-900 to-teal-950 text-white p-4 sm:p-6">
+    <div class="max-w-xl w-full mx-auto my-auto py-6">
+      <div class="bg-white text-slate-900 rounded-3xl border border-slate-200/80 shadow-2xl overflow-hidden">
+        <!-- En-tête de la carte d'accès -->
+        <div class="bg-linear-to-r from-clinical-teal to-clinical-tealDark px-6 sm:px-8 py-6 text-white">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-xs flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+              </svg>
+            </div>
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/20 text-white">Accès Restreint & Nominatif</span>
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1">Référentiel Psychomoteur</h1>
+              <p class="text-xs text-teal-100 mt-0.5">Base clinique, théorique, Flashcards & WikiCards synchronisées</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- État 1 : Chargement initial -->
+          <div id="gate-loading-state" class="py-8 text-center space-y-3">
+            <div class="w-9 h-9 border-4 border-teal-200 border-t-clinical-teal rounded-full animate-spin mx-auto"></div>
+            <p class="text-sm font-medium text-slate-600">Vérification de votre session et de vos autorisations...</p>
+          </div>
+
+          <!-- État 2 : Utilisateur non connecté -->
+          <div id="gate-login-state" class="hidden space-y-5">
+            <div class="space-y-2 text-sm text-slate-600 leading-relaxed">
+              <p>L'accès à cette base de connaissances est réservé aux membres autorisés.</p>
+              <p>Connectez-vous avec votre adresse <strong>Google (Gmail)</strong> pour demander votre accès ou retrouver automatiquement votre espace personnel (collection WikiCards, fragments et progression Flashcards) sur tous vos appareils.</p>
+            </div>
+
+            <button type="button" onclick="signInWithGoogle()" class="w-full py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-3">
+              <svg class="w-5 h-5" viewBox="0 0 24 24">
+                <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.5H12v4.8h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/>
+                <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z"/>
+                <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.9C3.5 21.1 7.4 24 12 24z"/>
+              </svg>
+              <span>Continuer avec Google</span>
+            </button>
+
+            <div class="pt-2 border-t border-slate-100 text-center">
+              <button type="button" onclick="openLegalModal()" class="text-xs text-slate-500 hover:text-clinical-teal underline">
+                Consulter les Mentions Légales, la Politique RGPD et les CGU
+              </button>
+            </div>
+          </div>
+
+          <!-- État 3 : Connecté, mais aucune demande d'accès envoyée -> Formulaire -->
+          <div id="gate-request-form-state" class="hidden space-y-5">
+            <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-teal-50 border border-teal-200/80 text-xs">
+              <div>
+                <span class="text-slate-500">Compte connecté :</span>
+                <strong id="gate-user-email-display" class="text-clinical-tealDark block sm:inline sm:ml-1"></strong>
+              </div>
+              <button type="button" onclick="signOutUser()" class="text-rose-600 hover:underline font-semibold shrink-0">Changer de compte</button>
+            </div>
+
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Demande d'autorisation d'accès</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Complétez ce formulaire. Votre accès sera débloqué dès validation par l'administrateur.</p>
+            </div>
+
+            <form id="access-request-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Prénom *</label>
+                  <input id="req-first-name" type="text" required placeholder="Ex : Camille" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Nom *</label>
+                  <input id="req-last-name" type="text" required placeholder="Ex : Dupont" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Métier que vous exercez / Statut professionnel *</label>
+                <input id="req-occupation" type="text" required placeholder="Ex : Psychomotricien(ne), Étudiant(e) en psychomotricité Bloc 3, Enseignant(e)..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Raison de la demande d'accès *</label>
+                <textarea id="req-reason" rows="3" required placeholder="Précisez votre contexte (études, institution, préparation d'examen, pratique clinique...)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20"></textarea>
+              </div>
+
+              <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer select-none pt-1">
+                <input id="req-legal-consent" type="checkbox" required class="mt-0.5 rounded border-slate-300 text-clinical-teal focus:ring-clinical-teal">
+                <span>
+                  J'ai lu et j'accepte les
+                  <button type="button" onclick="openLegalModal()" class="text-clinical-teal font-semibold underline">Mentions Légales, la Politique de Confidentialité (RGPD) et les CGU</button>,
+                  et je consens au traitement de mon adresse e-mail et de mes données de progression. *
+                </span>
+              </label>
+
+              <button type="submit" id="req-submit-btn" class="w-full py-3 px-5 rounded-2xl bg-clinical-teal hover:bg-clinical-tealDark text-white font-bold text-sm shadow-md transition-colors">
+                Envoyer ma demande d'accès
+              </button>
+            </form>
+          </div>
+
+          <!-- État 4 : Demande en attente de validation -->
+          <div id="gate-pending-state" class="hidden space-y-5 text-center py-2">
+            <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="space-y-1.5">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900">Demande en cours d'examen</span>
+              <h2 class="text-lg font-extrabold text-slate-900 pt-1">Accès en attente de validation</h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Votre demande liée au compte <strong id="gate-pending-email" class="text-slate-900"></strong> a bien été enregistrée. L'accès au site se débloquera automatiquement dès que l'administrateur l'aura validée.
+              </p>
+            </div>
+            <div id="gate-pending-summary" class="text-left p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1"></div>
+            <div class="pt-2 flex items-center justify-center gap-3">
+              <button type="button" onclick="signOutUser()" class="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+                Se déconnecter
+              </button>
+              <button type="button" onclick="openLegalModal()" class="text-xs text-clinical-teal hover:underline font-medium">
+                Mentions légales & RGPD
+              </button>
+            </div>
+          </div>
+
+          <!-- État 5 : Demande refusée / révoquée -->
+          <div id="gate-rejected-state" class="hidden space-y-5 text-center py-2">
+            <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+              </svg>
+            </div>
+            <div class="space-y-1.5">
+              <h2 class="text-lg font-extrabold text-slate-900">Accès non autorisé</h2>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                La demande d'accès associée à <strong id="gate-rejected-email" class="text-slate-900"></strong> n'a pas été approuvée ou a été révoquée par l'administrateur.
+              </p>
+            </div>
+            <button type="button" onclick="signOutUser()" class="px-5 py-2.5 text-xs font-semibold text-white bg-slate-800 hover:bg-slate-900 rounded-xl transition-colors">
+              Se déconnecter
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="max-w-xl w-full mx-auto text-center text-[11px] text-slate-400 pb-2 space-x-3">
+      <span>© 2026 Référentiel Psychomoteur — Luka Ansay</span>
+      <span>•</span>
+      <button type="button" onclick="openLegalModal()" class="text-teal-300 hover:underline">Mentions légales, RGPD & CGU</button>
+    </footer>
+  </div>
+
+  <!-- ==================== APPLICATION PRINCIPALE (DÉBLOQUÉE APRÈS VALIDATION) ==================== -->
+  <div id="main-app-shell" class="hidden flex-1 flex-col">
 
     <!-- Confirmation Modal -->
     <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
@@ -146,49 +367,6 @@
             Confirmer
           </button>
         </div>
-      </div>
-    </div>
-
-    <!-- Modal: Demande d'accès au site -->
-    <div id="access-request-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4" onclick="if(event.target===this) closeAccessRequestModal()">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full p-6">
-        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-          <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
-            <span class="w-2 h-6 rounded-full bg-clinical-teal inline-block"></span>
-            Demande d'accès au site
-          </h3>
-          <button type="button" onclick="closeAccessRequestModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-          </button>
-        </div>
-        <form id="access-request-form" class="mt-4 space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Prénom *</label>
-              <input id="req-first-name" type="text" required placeholder="Votre prénom" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Nom *</label>
-              <input id="req-last-name" type="text" required placeholder="Votre nom" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20">
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Adresse e-mail *</label>
-            <input id="req-email" type="email" required placeholder="votre.email@exemple.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Métier que vous exercez *</label>
-            <input id="req-profession" type="text" required placeholder="Ex : Psychomotricien(ne), Étudiant(e) en psychomotricité, Ergothérapeute, Psychologue..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Raison de la demande *</label>
-            <textarea id="req-reason" rows="3" required placeholder="Précisez le contexte de votre demande (études, pratique clinique, recherche...)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20"></textarea>
-          </div>
-          <div class="pt-2 flex items-center justify-end gap-2.5">
-            <button type="button" onclick="closeAccessRequestModal()" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">Annuler</button>
-            <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-clinical-teal hover:bg-clinical-tealDark rounded-xl shadow-xs transition-colors">Envoyer la demande</button>
-          </div>
-        </form>
       </div>
     </div>
 
@@ -274,15 +452,17 @@
               </svg>
             </div>
             <div>
-              <div class="flex items-center gap-2.5 flex-wrap">
+              <div class="flex items-center gap-2 flex-wrap">
                 <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">Référentiel Psychomoteur</h1>
                 <span id="save-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/70 transition-opacity">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                   <span id="save-status-text">Synchronisé en direct</span>
                 </span>
-                <span id="role-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">Lecture seule</span>
+                <span id="role-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-clinical-tealDark border border-teal-200">Membre connecté</span>
               </div>
-              <p class="text-xs text-slate-500">Base de connaissances clinique, théorique et bibliographique</p>
+              <p class="text-xs text-slate-500">
+                Connecté : <span id="header-user-identity" class="font-medium text-slate-700"></span> • Sauvegarde cloud liée à votre e-mail
+              </p>
             </div>
           </div>
 
@@ -313,16 +493,7 @@
               </button>
             </div>
 
-            <button id="request-access-btn" type="button" onclick="openAccessRequestModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-clinical-teal bg-slate-100 hover:bg-teal-50 border border-slate-200 hover:border-teal-200 rounded-xl transition-colors">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z"/></svg>
-              <span>Demander un accès</span>
-            </button>
-
-            <button id="admin-login-btn" type="button" onclick="signInWithGoogle()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-clinical-teal hover:text-white bg-teal-50 hover:bg-clinical-teal border border-teal-200 rounded-xl transition-colors">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg>
-              <span>Connexion Admin</span>
-            </button>
-            <button id="admin-logout-btn" type="button" onclick="signOutUser()" class="hidden px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:text-rose-600 bg-white border border-slate-200 rounded-xl transition-colors">
+            <button type="button" onclick="signOutUser()" class="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-rose-600 bg-white hover:bg-rose-50/60 border border-slate-200 rounded-xl transition-colors">
               Déconnexion
             </button>
           </div>
@@ -451,7 +622,7 @@
                   <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-white">WikiMaster <span class="text-amber-400">Psychomot'</span></h2>
                   <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/30">Édition Clinique</span>
                 </div>
-                <p class="text-xs text-slate-400">Collectionnez les concepts et théoriciens • Chaque carte affiche sa description complète</p>
+                <p class="text-xs text-slate-400">Collectionnez les concepts et théoriciens • Album sauvegardé sur votre compte Google</p>
               </div>
             </div>
 
@@ -616,7 +787,7 @@
                 Révision active par Flashcards
               </h2>
               <p class="text-xs text-slate-500 mt-0.5">
-                Un côté affiche le <strong class="text-slate-700">terme</strong> ; cliquez sur la carte (ou appuyez sur <kbd class="px-1.5 py-0.5 text-[10px] font-semibold bg-slate-100 border border-slate-300 rounded">Espace</kbd>) pour révéler la <strong class="text-slate-700">définition</strong>.
+                Un côté affiche le <strong class="text-slate-700">terme</strong> ; cliquez sur la carte (ou appuyez sur <kbd class="px-1.5 py-0.5 text-[10px] font-semibold bg-slate-100 border border-slate-300 rounded">Espace</kbd>) pour révéler la <strong class="text-slate-700">définition</strong>. Progression synchronisée avec votre compte.
               </p>
             </div>
 
@@ -754,7 +925,7 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 5: PROPOSITIONS VISITEURS ==================== -->
+      <!-- ==================== TAB 5: PROPOSITIONS MEMBRES ==================== -->
       <section id="view-propose" class="hidden space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-3">
           <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
@@ -762,12 +933,8 @@
             Contribuer au Référentiel Psychomoteur
           </h2>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Tout le monde peut proposer l'ajout d'un <strong>nouveau terme</strong> ou d'un <strong>nouvel auteur</strong> avec sa fiche complète, ou suggérer une <strong>modification générale</strong> (correction ou précision sur un terme, une définition, un auteur ou une référence existante). Chaque proposition est vérifiée par l'administrateur avant publication.
+            Vous pouvez proposer l'ajout d'un <strong>nouveau terme</strong> ou d'un <strong>nouvel auteur</strong> avec sa fiche complète, ou suggérer une <strong>modification générale</strong> (correction ou précision sur un terme, une définition, un auteur ou une référence existante). Chaque proposition est vérifiée par l'administrateur avant publication pour tous les membres.
           </p>
-          <div class="pt-1 max-w-md">
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Votre nom ou pseudo (optionnel)</label>
-            <input id="prop-visitor-name" type="text" placeholder="Ex : Camille D. (étudiante Bloc 2)" oninput="saveVisitorAlias(this.value)" class="w-full rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white px-3.5 py-2 text-sm text-slate-800 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20">
-          </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -779,7 +946,6 @@
               <p class="text-xs text-slate-500 mt-0.5">Renseignez l'ensemble des informations ainsi qu'une explication de votre proposition.</p>
             </div>
 
-            <!-- Sélecteur Terme vs Auteur -->
             <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
               <button type="button" id="prop-new-switch-term" onclick="switchProposalNewType('NEW_TERM')" class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-clinical-teal shadow-2xs transition-all">
                 + Nouveau terme
@@ -789,7 +955,6 @@
               </button>
             </div>
 
-            <!-- Formulaire Nouveau Terme -->
             <form id="prop-new-term-form" class="space-y-4">
               <div>
                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Auteur associé *</label>
@@ -812,7 +977,6 @@
               </button>
             </form>
 
-            <!-- Formulaire Nouvel Auteur -->
             <form id="prop-new-author-form" class="hidden space-y-4">
               <div>
                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Nom complet de l'auteur *</label>
@@ -882,7 +1046,6 @@
           </div>
         </div>
 
-        <!-- Historique des propositions de l'utilisateur -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-base font-bold text-slate-900">Mes propositions envoyées</h3>
@@ -894,23 +1057,21 @@
 
       <!-- ==================== TAB 6: ADMINISTRATION DES ACCÈS & PROPOSITIONS ==================== -->
       <section id="view-admin" class="admin-only hidden space-y-6">
-        <!-- Propositions des visiteurs -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="text-lg font-bold text-slate-900">Propositions des visiteurs (Ajouts & Modifications)</h2>
-              <p class="text-xs text-slate-500">Examinez les nouveaux termes, nouveaux auteurs et suggestions de modification envoyés par les visiteurs.</p>
+              <h2 class="text-lg font-bold text-slate-900">Propositions des membres (Ajouts & Modifications)</h2>
+              <p class="text-xs text-slate-500">Examinez les nouveaux termes, nouveaux auteurs et suggestions de modification. L'acceptation met à jour le référentiel pour tous en direct.</p>
             </div>
             <span id="admin-proposals-badge" class="px-2.5 py-1 text-xs font-bold rounded-full bg-indigo-100 text-indigo-800">0 en attente</span>
           </div>
           <div id="admin-proposals-list" class="space-y-3"></div>
         </div>
 
-        <!-- Demandes d'accès -->
         <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
           <div>
             <h2 class="text-lg font-bold text-slate-900">Demandes d'accès en attente de validation</h2>
-            <p class="text-xs text-slate-500">Consultez le Nom, le Prénom, le Métier exercé et la Raison de chaque demande avant d'autoriser l'accès.</p>
+            <p class="text-xs text-slate-500">Consultez le Prénom, le Nom, le Métier exercé et la Raison de chaque demande avant d'autoriser l'accès.</p>
           </div>
           <div id="admin-pending-list" class="space-y-3"></div>
         </div>
@@ -918,7 +1079,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
           <div>
             <h2 class="text-lg font-bold text-slate-900">Utilisateurs traités</h2>
-            <p class="text-xs text-slate-500">Gérez les accès autorisés ou refusés.</p>
+            <p class="text-xs text-slate-500">Gérez les accès autorisés ou révoqués.</p>
           </div>
           <div id="admin-members-list" class="space-y-2.5"></div>
         </div>
@@ -928,8 +1089,14 @@
 
     <footer class="border-t border-slate-200 bg-white mt-12 py-5">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-        <span>Référentiel Psychomoteur & WikiMaster — Base clinique et théorique interactive</span>
-        <span>Synchronisation cloud en temps réel</span>
+        <span>© 2026 Référentiel Psychomoteur & WikiMaster — Base clinique et théorique interactive</span>
+        <div class="flex items-center gap-3">
+          <span>Synchronisation cloud en temps réel</span>
+          <span>•</span>
+          <button type="button" onclick="openLegalModal()" class="text-clinical-teal hover:underline font-medium">
+            Mentions légales, RGPD & CGU
+          </button>
+        </div>
       </div>
     </footer>
   </div>
@@ -941,7 +1108,7 @@
 
   <script>
     // =========================================================================
-    // CONFIGURATION À REMPLACER AVEC VOS INFOS FIREBASE
+    // CONFIGURATION FIREBASE
     // =========================================================================
     const ADMIN_EMAIL = "ansay.luka@gmail.com";
 
@@ -951,7 +1118,7 @@
       projectId: "ref-psychomot",
       storageBucket: "ref-psychomot.firebasestorage.app",
       messagingSenderId: "814111625806",
-      appId: "1:814111625806:web: ae9dd3f67f111d3e22a91f"
+      appId: "1:814111625806:web:ae9dd3f67f111d3e22a91f"
     };
 
     firebase.initializeApp(FIREBASE_CONFIG);
@@ -1020,16 +1187,16 @@
     ];
 
     // =========================================================================
-    // 2. STATE, AUTHENTICATION & FIRESTORE REALTIME SYNC
+    // 2. STATE, AUTHENTICATION, ACCESS GATE & CLOUD SYNC
     // =========================================================================
     const LOCAL_BACKUP_KEY = 'referentiel_psychomoteur_data_v1';
-    const GACHA_STORAGE_KEY = 'referentiel_psychomoteur_wikimaster_v1';
-    const FC_PROGRESS_KEY = 'referentiel_psychomoteur_flashcards_v1';
 
     let appData = hydrateData(INITIAL_DATA);
     let isAdminUser = false;
+    let isApprovedMember = false;
     let currentUser = null;
-    let currentUserProfile = { firstName: '', lastName: '' };
+    let currentUserEmail = '';
+    let currentUserProfile = { firstName: '', lastName: '', occupation: '' };
     let currentTab = 'terms';
     let selectedLetter = 'ALL';
     let editingTermId = null;
@@ -1038,11 +1205,15 @@
     let editingAuthorRefKey = null;
     let expandedAuthors = new Set();
     let highlightedAuthorId = null;
+
+    let unsubscribeAccessDoc = null;
+    let unsubscribeUserState = null;
     let unsubscribeReferentiel = null;
     let unsubscribeRequests = null;
     let unsubscribeProposals = null;
     let unsubscribeUserProposals = null;
     let allProposalsCache = [];
+    let isApplyingRemoteUserState = false;
 
     const MAX_PACKS = 5;
     const PACK_RECHARGE_MS = 10 * 60 * 1000;
@@ -1055,6 +1226,7 @@
       totalPulls: 0,
       pityCounter: 0
     };
+    let fcProgress = {};
 
     const RARITY_CONFIG = {
       COMMON: { key: 'COMMON', label: 'Commun', stars: '★', prob: 0.52, shardReward: 10, craftCost: 30, borderClass: 'border-slate-300', headerBg: 'bg-linear-to-r from-slate-700 to-slate-600', badgeBg: 'bg-slate-200 text-slate-800', glowClass: 'shadow-sm', foilClass: '', textAccent: 'text-slate-600' },
@@ -1086,6 +1258,80 @@
       }));
     }
 
+    // Legal Modal Helpers
+    function openLegalModal() {
+      const m = document.getElementById('legal-modal');
+      if (!m) return;
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeLegalModal() {
+      const m = document.getElementById('legal-modal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // Gate Screen Helpers
+    function showGateState(stateName) {
+      const gate = document.getElementById('access-gate-screen');
+      const appShell = document.getElementById('main-app-shell');
+
+      gate.classList.remove('hidden');
+      gate.classList.add('flex');
+      appShell.classList.add('hidden');
+      appShell.classList.remove('flex');
+
+      ['loading', 'login', 'request-form', 'pending', 'rejected'].forEach(st => {
+        const el = document.getElementById(`gate-${st}-state`);
+        if (el) el.classList.toggle('hidden', st !== stateName);
+      });
+    }
+
+    function unlockMainApp() {
+      const gate = document.getElementById('access-gate-screen');
+      const appShell = document.getElementById('main-app-shell');
+
+      gate.classList.add('hidden');
+      gate.classList.remove('flex');
+      appShell.classList.remove('hidden');
+      appShell.classList.add('flex');
+
+      const identityLabel = [
+        `${currentUserProfile.firstName} ${currentUserProfile.lastName}`.trim(),
+        currentUserProfile.occupation ? `(${currentUserProfile.occupation})` : '',
+        currentUserEmail
+      ].filter(Boolean).join(' • ');
+
+      const headerIdEl = document.getElementById('header-user-identity');
+      if (headerIdEl) headerIdEl.textContent = identityLabel;
+
+      startRealtimeSync();
+      startUserStateSync();
+      listenToUserProposals();
+
+      if (isAdminUser) {
+        listenToAccessRequests();
+        listenToAllProposals();
+      }
+
+      if (currentTab === 'terms') renderTermsView();
+      else if (currentTab === 'authors') renderAuthorsView();
+      else if (currentTab === 'gacha') renderGachaView();
+      else if (currentTab === 'flashcards') renderFlashcardsView();
+      else if (currentTab === 'propose') renderProposeView();
+    }
+
+    function cleanupAllListeners() {
+      if (unsubscribeAccessDoc) { unsubscribeAccessDoc(); unsubscribeAccessDoc = null; }
+      if (unsubscribeUserState) { unsubscribeUserState(); unsubscribeUserState = null; }
+      if (unsubscribeReferentiel) { unsubscribeReferentiel(); unsubscribeReferentiel = null; }
+      if (unsubscribeRequests) { unsubscribeRequests(); unsubscribeRequests = null; }
+      if (unsubscribeProposals) { unsubscribeProposals(); unsubscribeProposals = null; }
+      if (unsubscribeUserProposals) { unsubscribeUserProposals(); unsubscribeUserProposals = null; }
+    }
+
     function signInWithGoogle() {
       const provider = new firebase.auth.GoogleAuthProvider();
       auth.signInWithPopup(provider).catch(err => {
@@ -1094,27 +1340,12 @@
     }
 
     function signOutUser() {
-      if (unsubscribeReferentiel) { unsubscribeReferentiel(); unsubscribeReferentiel = null; }
-      if (unsubscribeRequests) { unsubscribeRequests(); unsubscribeRequests = null; }
-      if (unsubscribeProposals) { unsubscribeProposals(); unsubscribeProposals = null; }
-      if (unsubscribeUserProposals) { unsubscribeUserProposals(); unsubscribeUserProposals = null; }
+      cleanupAllListeners();
+      isAdminUser = false;
+      isApprovedMember = false;
+      currentUser = null;
+      currentUserEmail = '';
       auth.signOut();
-    }
-
-    const VISITOR_ID_KEY = 'referentiel_psychomoteur_visitor_id_v1';
-    const VISITOR_ALIAS_KEY = 'referentiel_psychomoteur_visitor_alias_v1';
-
-    function getVisitorClientId() {
-      let vid = localStorage.getItem(VISITOR_ID_KEY);
-      if (!vid) {
-        vid = 'visitor_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 10);
-        localStorage.setItem(VISITOR_ID_KEY, vid);
-      }
-      return vid;
-    }
-
-    function saveVisitorAlias(val) {
-      localStorage.setItem(VISITOR_ALIAS_KEY, val);
     }
 
     function applyRoleUI(adminMode) {
@@ -1122,74 +1353,212 @@
       document.body.classList.toggle('is-admin', adminMode);
 
       const roleBadge = document.getElementById('role-badge');
-      const loginBtn = document.getElementById('admin-login-btn');
-      const logoutBtn = document.getElementById('admin-logout-btn');
-
-      if (adminMode) {
-        roleBadge.textContent = 'Administrateur';
-        roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300';
-        if (loginBtn) loginBtn.classList.add('hidden');
-        if (logoutBtn) logoutBtn.classList.remove('hidden');
-        const reqBtn = document.getElementById('request-access-btn');
-        if (reqBtn) reqBtn.classList.add('hidden');
-      } else {
-        roleBadge.textContent = 'Visiteur • Lecture & Propositions';
-        roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600';
-        if (loginBtn) loginBtn.classList.remove('hidden');
-        if (logoutBtn) logoutBtn.classList.add('hidden');
-        const reqBtn = document.getElementById('request-access-btn');
-        if (reqBtn) reqBtn.classList.remove('hidden');
+      if (roleBadge) {
+        if (adminMode) {
+          roleBadge.textContent = 'Administrateur';
+          roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300';
+        } else {
+          roleBadge.textContent = 'Membre autorisé';
+          roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-clinical-tealDark border border-teal-200';
+        }
       }
     }
 
-    let appBootstrapped = false;
-    function bootstrapPublicApp() {
-      if (appBootstrapped) return;
-      appBootstrapped = true;
-
-      const savedAlias = localStorage.getItem(VISITOR_ALIAS_KEY) || '';
-      const aliasInput = document.getElementById('prop-visitor-name');
-      if (aliasInput && savedAlias) aliasInput.value = savedAlias;
-
-      loadGachaState();
-      loadFlashcardProgress();
-      startRealtimeSync();
-      listenToUserProposals();
-      renderTermsView();
-    }
-
+    // Surveillance de l'authentification & de la validation d'accès
     auth.onAuthStateChanged((user) => {
+      cleanupAllListeners();
       currentUser = user;
-      const isUserAdmin = Boolean(user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+
+      if (!user || !user.email) {
+        isAdminUser = false;
+        isApprovedMember = false;
+        currentUserEmail = '';
+        applyRoleUI(false);
+        showGateState('login');
+        return;
+      }
+
+      currentUserEmail = user.email.toLowerCase().trim();
+      const isUserAdmin = currentUserEmail === ADMIN_EMAIL.toLowerCase();
 
       if (isUserAdmin) {
-        currentUserProfile = { firstName: 'Luka', lastName: 'Ansay' };
+        isApprovedMember = true;
+        currentUserProfile = { firstName: 'Luka', lastName: 'Ansay', occupation: 'Administrateur & Étudiant Psychomotricité' };
         applyRoleUI(true);
-        listenToAccessRequests();
-        listenToAllProposals();
-        showToast('Mode Administrateur activé', 'Vous pouvez valider les propositions et éditer le référentiel.');
-      } else {
-        if (user) {
-          // Si un visiteur se connecte avec un autre compte Google, on le déconnecte poliment ou on reste en mode visiteur
-          currentUserProfile = { firstName: user.displayName || '', lastName: '' };
-        } else {
-          currentUserProfile = { firstName: '', lastName: '' };
-        }
-        if (unsubscribeRequests) { unsubscribeRequests(); unsubscribeRequests = null; }
-        if (unsubscribeProposals) { unsubscribeProposals(); unsubscribeProposals = null; }
-        applyRoleUI(false);
-        if (currentTab === 'admin') switchTab('terms');
+        unlockMainApp();
+        return;
       }
 
-      bootstrapPublicApp();
-      listenToUserProposals();
-      if (currentTab === 'terms') renderTermsView();
-      else if (currentTab === 'authors') renderAuthorsView();
+      // Pour tout autre utilisateur : vérification stricte de access_requests/{email}
+      applyRoleUI(false);
+      showGateState('loading');
+
+      unsubscribeAccessDoc = db.collection('access_requests').doc(currentUserEmail).onSnapshot((docSnap) => {
+        if (!docSnap.exists) {
+          isApprovedMember = false;
+          document.getElementById('gate-user-email-display').textContent = currentUserEmail;
+
+          // Pré-remplissage intelligent depuis le nom Google si disponible
+          if (user.displayName) {
+            const parts = user.displayName.trim().split(/\s+/);
+            const fInput = document.getElementById('req-first-name');
+            const lInput = document.getElementById('req-last-name');
+            if (fInput && !fInput.value) fInput.value = parts[0] || '';
+            if (lInput && !lInput.value) lInput.value = parts.slice(1).join(' ') || '';
+          }
+
+          showGateState('request-form');
+          return;
+        }
+
+        const reqData = docSnap.data();
+        currentUserProfile = {
+          firstName: reqData.firstName || '',
+          lastName: reqData.lastName || '',
+          occupation: reqData.occupation || ''
+        };
+
+        if (reqData.status === 'approved') {
+          isApprovedMember = true;
+          unlockMainApp();
+        } else if (reqData.status === 'rejected') {
+          isApprovedMember = false;
+          document.getElementById('gate-rejected-email').textContent = currentUserEmail;
+          showGateState('rejected');
+        } else {
+          isApprovedMember = false;
+          document.getElementById('gate-pending-email').textContent = currentUserEmail;
+          const summaryEl = document.getElementById('gate-pending-summary');
+          if (summaryEl) {
+            summaryEl.innerHTML = `
+              <div><strong>Identité :</strong> ${escapeHTML(reqData.firstName)} ${escapeHTML(reqData.lastName)}</div>
+              <div><strong>Métier exercé :</strong> ${escapeHTML(reqData.occupation || 'Non précisé')}</div>
+              <div><strong>Motif :</strong> ${escapeHTML(reqData.reason)}</div>
+            `;
+          }
+          showGateState('pending');
+        }
+      }, (err) => {
+        console.error('Erreur vérification accès:', err);
+        showToast('Erreur d’accès', err.message, 'error');
+        showGateState('login');
+      });
     });
 
-    // Démarrage immédiat sans attendre la connexion
-    bootstrapPublicApp();
+    // Soumission du formulaire de demande d'accès (aligné avec les règles Firestore)
+    document.getElementById('access-request-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser || !currentUserEmail) return;
 
+      const firstName = document.getElementById('req-first-name').value.trim();
+      const lastName = document.getElementById('req-last-name').value.trim();
+      const occupation = document.getElementById('req-occupation').value.trim();
+      const reason = document.getElementById('req-reason').value.trim();
+      const consent = document.getElementById('req-legal-consent').checked;
+
+      if (!firstName || !lastName || !occupation || !reason || !consent) {
+        showToast('Champs incomplets', 'Veuillez remplir tous les champs et accepter les conditions légales.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('req-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Envoi en cours...';
+
+      try {
+        await db.collection('access_requests').doc(currentUserEmail).set({
+          firstName,
+          lastName,
+          email: currentUserEmail,
+          occupation,
+          reason,
+          status: 'pending',
+          legalConsentAt: firebase.firestore.FieldValue.serverTimestamp(),
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        showToast('Demande envoyée', 'Votre demande d’accès a bien été transmise.');
+      } catch (err) {
+        showToast('Erreur lors de l’envoi', err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Envoyer ma demande d\'accès';
+      }
+    });
+
+    // =========================================================================
+    // SYNCHRONISATION CLOUD PAR E-MAIL (WIKICARDS + FLASHCARDS)
+    // =========================================================================
+    function startUserStateSync() {
+      if (!currentUserEmail) return;
+      if (unsubscribeUserState) unsubscribeUserState();
+
+      const userDocRef = db.collection('user_states').doc(currentUserEmail);
+
+      unsubscribeUserState = userDocRef.onSnapshot((docSnap) => {
+        isApplyingRemoteUserState = true;
+        try {
+          if (docSnap.exists) {
+            const data = docSnap.data();
+            if (data.gachaState) {
+              gachaState = {
+                owned: data.gachaState.owned || {},
+                shards: Number(data.gachaState.shards) || 0,
+                packs: typeof data.gachaState.packs === 'number' ? data.gachaState.packs : MAX_PACKS,
+                lastRegen: data.gachaState.lastRegen || Date.now(),
+                totalPulls: Number(data.gachaState.totalPulls) || 0,
+                pityCounter: Number(data.gachaState.pityCounter) || 0
+              };
+            }
+            if (data.fcProgress && typeof data.fcProgress === 'object') {
+              fcProgress = { ...data.fcProgress };
+            }
+          } else {
+            // Premier accès : initialisation du document cloud personnel
+            saveUserStateToCloud();
+          }
+
+          processPackRegeneration(false);
+          updateGlobalCounters();
+          if (currentTab === 'gacha') renderGachaView();
+          if (currentTab === 'flashcards') {
+            updateFlashcardStats();
+            renderCurrentFlashcard();
+          }
+        } finally {
+          isApplyingRemoteUserState = false;
+        }
+      }, (err) => {
+        console.error('Erreur synchronisation progression utilisateur:', err);
+      });
+    }
+
+    async function saveUserStateToCloud() {
+      if (!currentUserEmail || isApplyingRemoteUserState) return;
+      try {
+        await db.collection('user_states').doc(currentUserEmail).set({
+          email: currentUserEmail,
+          gachaState,
+          fcProgress,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+        updateGlobalCounters();
+      } catch (err) {
+        console.error('Erreur sauvegarde progression cloud:', err);
+      }
+    }
+
+    function saveGachaState() {
+      updateGlobalCounters();
+      saveUserStateToCloud();
+    }
+
+    function saveFlashcardProgress() {
+      saveUserStateToCloud();
+    }
+
+    // =========================================================================
+    // SYNCHRONISATION EN DIRECT DU RÉFÉRENTIEL POUR TOUT LE MONDE
+    // =========================================================================
     function startRealtimeSync() {
       if (unsubscribeReferentiel) unsubscribeReferentiel();
       const docRef = db.collection('referentiel').doc('base_principale');
@@ -1219,13 +1588,13 @@
         else if (currentTab === 'flashcards') renderFlashcardsView();
         else if (currentTab === 'propose') renderProposeView();
       }, (err) => {
-        console.error('Erreur Firestore:', err);
+        console.error('Erreur Firestore référentiel:', err);
       });
     }
 
     async function saveData(showFeedback = true) {
       if (!isAdminUser) {
-        showToast('Lecture seule', 'Seul l’administrateur peut modifier les données.', 'error');
+        showToast('Lecture seule', 'Seul l’administrateur peut modifier les données globales.', 'error');
         return;
       }
       try {
@@ -1236,13 +1605,16 @@
         updateGlobalCounters();
         if (showFeedback) {
           triggerSaveBadge();
-          showToast('Mis à jour pour tous', 'Les modifications sont en ligne en direct.');
+          showToast('Mis à jour pour tous', 'Les modifications sont visibles instantanément par tous les membres.');
         }
       } catch (err) {
         showToast('Erreur', err.message, 'error');
       }
     }
 
+    // =========================================================================
+    // GESTION ADMIN DES DEMANDES D'ACCÈS
+    // =========================================================================
     let pendingAccessCount = 0;
     let pendingProposalsCount = 0;
 
@@ -1264,15 +1636,18 @@
         const pendingEl = document.getElementById('admin-pending-list');
         if (pendingEl) {
           pendingEl.innerHTML = pending.length === 0
-            ? `<p class="text-xs text-slate-400 italic py-3">Aucune demande en attente.</p>`
+            ? `<p class="text-xs text-slate-400 italic py-3">Aucune demande d'accès en attente.</p>`
             : pending.map(r => `
               <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="space-y-1">
-                  <div class="font-bold text-sm text-slate-900">${escapeHTML(r.firstName)} ${escapeHTML(r.lastName)} <span class="text-xs font-normal text-slate-500">(${escapeHTML(r.email)})</span></div>
-                  <div class="text-xs text-slate-700 bg-white px-3 py-2 rounded-xl border border-amber-200/70 space-y-1">
-                    <p><strong>Métier exercé :</strong> ${escapeHTML(r.profession || r.job || 'Non renseigné')}</p>
-                    <p><strong>Raison :</strong> ${escapeHTML(r.reason)}</p>
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-sm text-slate-900">${escapeHTML(r.firstName)} ${escapeHTML(r.lastName)}</span>
+                    <span class="text-xs text-slate-500">(${escapeHTML(r.email)})</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-100 text-clinical-tealDark">
+                      Métier : ${escapeHTML(r.occupation || 'Non précisé')}
+                    </span>
                   </div>
+                  <p class="text-xs text-slate-700 bg-white px-3 py-2 rounded-xl border border-amber-200/70"><strong>Raison :</strong> ${escapeHTML(r.reason)}</p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <button type="button" onclick="updateRequestStatus('${r.id}', 'approved')" class="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors">Accepter</button>
@@ -1291,10 +1666,10 @@
                 <div>
                   <span class="font-semibold text-sm text-slate-900">${escapeHTML(r.firstName)} ${escapeHTML(r.lastName)}</span>
                   <span class="text-xs text-slate-500 ml-1">(${escapeHTML(r.email)})</span>
-                  <span class="ml-2 px-2 py-0.5 text-[11px] font-semibold rounded-full ${r.status === 'approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                  <span class="ml-2 px-2 py-0.5 text-[11px] font-medium rounded-full bg-slate-200/80 text-slate-700">${escapeHTML(r.occupation || 'Non précisé')}</span>
+                  <span class="ml-1.5 px-2 py-0.5 text-[11px] font-semibold rounded-full ${r.status === 'approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
                     ${r.status === 'approved' ? 'Autorisé' : 'Refusé'}
                   </span>
-                  <div class="text-xs text-slate-600 mt-0.5"><strong>Métier exercé :</strong> ${escapeHTML(r.profession || r.job || 'Non renseigné')}</div>
                   <div class="text-xs text-slate-500 mt-0.5">Raison : ${escapeHTML(r.reason)}</div>
                 </div>
                 <div class="flex gap-2 shrink-0">
@@ -1309,87 +1684,13 @@
       });
     }
 
-    function openAccessRequestModal() {
-      const modal = document.getElementById('access-request-modal');
-      if (!modal) return;
-      if (currentUser && currentUser.email) {
-        const emailInput = document.getElementById('req-email');
-        if (emailInput && !emailInput.value) emailInput.value = currentUser.email;
-      }
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      setTimeout(() => document.getElementById('req-first-name')?.focus(), 40);
-    }
-
-    function closeAccessRequestModal() {
-      const modal = document.getElementById('access-request-modal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    document.getElementById('access-request-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const firstName = document.getElementById('req-first-name').value.trim();
-      const lastName = document.getElementById('req-last-name').value.trim();
-      const email = document.getElementById('req-email').value.trim();
-      const profession = document.getElementById('req-profession').value.trim();
-      const reason = document.getElementById('req-reason').value.trim();
-
-      if (!firstName || !lastName || !email || !profession || !reason) return;
-
-      const docId = currentUser ? currentUser.uid : getVisitorClientId();
-      try {
-        await db.collection('access_requests').doc(docId).set({
-          firstName,
-          lastName,
-          email,
-          profession,
-          reason,
-          status: 'pending',
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-        document.getElementById('access-request-form').reset();
-        closeAccessRequestModal();
-        showToast('Demande envoyée', 'Votre demande d’accès a bien été transmise à l’administrateur.');
-      } catch (err) {
-        showToast('Erreur lors de l’envoi', err.message, 'error');
-      }
-    });
-
-    async function updateRequestStatus(targetUid, status) {
+    async function updateRequestStatus(targetEmailId, status) {
       if (!isAdminUser) return;
-      await db.collection('access_requests').doc(targetUid).update({ status });
+      await db.collection('access_requests').doc(targetEmailId).update({
+        status,
+        reviewedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
       showToast('Statut mis à jour', status === 'approved' ? 'Accès accordé.' : 'Accès refusé/révoqué.');
-    }
-
-    function loadGachaState() {
-      try {
-        const saved = localStorage.getItem(GACHA_STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          gachaState = {
-            owned: parsed.owned || {},
-            shards: Number(parsed.shards) || 0,
-            packs: typeof parsed.packs === 'number' ? parsed.packs : MAX_PACKS,
-            lastRegen: parsed.lastRegen || Date.now(),
-            totalPulls: Number(parsed.totalPulls) || 0,
-            pityCounter: Number(parsed.pityCounter) || 0
-          };
-        }
-      } catch (e) {
-        console.warn('Erreur lecture gachaState:', e);
-      }
-      processPackRegeneration();
-    }
-
-    function saveGachaState() {
-      try {
-        localStorage.setItem(GACHA_STORAGE_KEY, JSON.stringify(gachaState));
-        updateGlobalCounters();
-      } catch (e) {
-        console.error('Erreur sauvegarde gachaState:', e);
-      }
     }
 
     function triggerSaveBadge() {
@@ -1432,7 +1733,7 @@
       setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-2');
         setTimeout(() => toast.remove(), 300);
-      }, 2400);
+      }, 2600);
     }
 
     let confirmCallback = null;
@@ -2355,7 +2656,7 @@
       return cards;
     }
 
-    function processPackRegeneration() {
+    function processPackRegeneration(shouldPersist = true) {
       if (gachaState.packs >= MAX_PACKS) {
         gachaState.lastRegen = Date.now();
         return;
@@ -2368,7 +2669,7 @@
         gachaState.lastRegen = gachaState.packs >= MAX_PACKS
           ? now
           : gachaState.lastRegen + gained * PACK_RECHARGE_MS;
-        saveGachaState();
+        if (shouldPersist) saveGachaState();
       }
     }
 
@@ -2392,8 +2693,8 @@
     function rollTargetRarity(forceEpicPlus = false) {
       if (forceEpicPlus) {
         const r = Math.random();
-        if (r < 0.08) return 'MYTHIC';
-        if (r < 0.35) return 'LEGENDARY';
+        if (r < 0.12) return 'MYTHIC';
+        if (r < 0.38) return 'LEGENDARY';
         return 'EPIC';
       }
       const r = Math.random();
@@ -2404,11 +2705,10 @@
       return 'COMMON';
     }
 
-    function openBooster(cardCount) {
-      processPackRegeneration();
-      const cost = 1;
-      if (gachaState.packs < cost) {
-        showToast('Plus de boosters', 'Attendez la régénération automatique d’un booster (1 toutes les 10 min).', 'error');
+    function openBooster(cardCount = 3) {
+      processPackRegeneration(false);
+      if (gachaState.packs < 1) {
+        showToast('Boosters épuisés', 'Patientez quelques minutes pour la recharge automatique.', 'error');
         return;
       }
 
@@ -2422,25 +2722,21 @@
         return;
       }
 
-      gachaState.packs -= cost;
-      if (gachaState.packs === MAX_PACKS - cost) {
+      gachaState.packs -= 1;
+      if (gachaState.packs === MAX_PACKS - 1) {
         gachaState.lastRegen = Date.now();
       }
 
       const drawnResults = [];
-      let newDiscoveries = 0;
       let totalShardsGained = 0;
+      let newCardsCount = 0;
 
       for (let i = 0; i < cardCount; i++) {
         gachaState.totalPulls += 1;
         gachaState.pityCounter += 1;
 
-        const hitPity = gachaState.pityCounter >= 5;
-        let targetRarity = rollTargetRarity(hitPity);
-        if (cardCount === 3 && i === 2 && targetRarity === 'COMMON') {
-          targetRarity = 'RARE';
-        }
-
+        const forceEpic = gachaState.pityCounter >= 5;
+        const targetRarity = rollTargetRarity(forceEpic);
         if (['EPIC', 'LEGENDARY', 'MYTHIC'].includes(targetRarity)) {
           gachaState.pityCounter = 0;
         }
@@ -2448,97 +2744,194 @@
         let candidates = pool.filter(c => c.rarity === targetRarity);
         if (candidates.length === 0) candidates = pool;
 
-        const unownedCandidates = candidates.filter(c => !gachaState.owned[c.key]);
-        const chosenPool = (unownedCandidates.length > 0 && Math.random() < 0.65)
-          ? unownedCandidates
-          : candidates;
+        const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+        const prevCount = gachaState.owned[chosen.key] || 0;
+        const isNew = prevCount === 0;
+        gachaState.owned[chosen.key] = prevCount + 1;
 
-        const card = chosenPool[Math.floor(Math.random() * chosenPool.length)];
-        const rarityInfo = RARITY_CONFIG[card.rarity];
-        const existing = gachaState.owned[card.key];
-
-        let isNew = false;
-        let shardsEarned = 0;
-
-        if (!existing) {
-          isNew = true;
-          newDiscoveries++;
-          gachaState.owned[card.key] = { count: 1, firstObtained: Date.now() };
+        let shardsFromCard = 0;
+        if (isNew) {
+          newCardsCount += 1;
         } else {
-          existing.count += 1;
-          shardsEarned = rarityInfo.shardReward;
-          gachaState.shards += shardsEarned;
-          totalShardsGained += shardsEarned;
+          shardsFromCard = RARITY_CONFIG[chosen.rarity].shardReward;
+          gachaState.shards += shardsFromCard;
+          totalShardsGained += shardsFromCard;
         }
 
         drawnResults.push({
-          card,
-          rarityInfo,
+          card: chosen,
           isNew,
-          shardsEarned,
-          newCount: gachaState.owned[card.key].count
+          copyNumber: prevCount + 1,
+          shardsFromCard
         });
       }
 
       saveGachaState();
       renderGachaHeaderStats();
-      renderDrawnCards(drawnResults, newDiscoveries, totalShardsGained);
+      renderDrawnCardsStage(drawnResults, newCardsCount, totalShardsGained);
       renderGachaCollection();
     }
 
-    function renderDrawnCards(results, newDiscoveries, totalShardsGained) {
-      const stage = document.getElementById('wm-draw-stage');
-      const grid = document.getElementById('wm-drawn-cards-grid');
-      const summary = document.getElementById('wm-draw-summary-badge');
+    function renderWikiCardHTML(card, options = {}) {
+      const { ownedCount = 0, isNew = false, shardsFromCard = 0, animateDelay = null, compact = false } = options;
+      const rCfg = RARITY_CONFIG[card.rarity] || RARITY_CONFIG.COMMON;
+      const isUnlocked = ownedCount > 0;
+      const typeLabel = card.type === 'AUTHOR' ? 'THÉORICIEN' : 'CONCEPT';
+      const animStyle = animateDelay !== null ? `style="animation-delay: ${animateDelay}ms"` : '';
+      const animClass = animateDelay !== null ? 'animate-card-reveal opacity-0' : '';
 
-      stage.classList.remove('hidden');
-      const parts = [];
-      if (newDiscoveries > 0) parts.push(`${newDiscoveries} nouvelle${newDiscoveries > 1 ? 's' : ''}`);
-      if (totalShardsGained > 0) parts.push(`+${totalShardsGained} fragments`);
-      summary.textContent = parts.join(' • ') || 'Tirage effectué';
-
-      grid.innerHTML = results.map((res, idx) => {
-        const { card, rarityInfo, isNew, shardsEarned, newCount } = res;
-        const typeLabel = card.type === 'AUTHOR' ? 'AUTEUR' : 'TERME';
-
+      if (!isUnlocked) {
         return `
-          <div style="animation-delay: ${idx * 110}ms" onclick="openCardDetailModal('${encodeURIComponent(card.key)}')" class="animate-card-reveal opacity-0 cursor-pointer relative rounded-2xl bg-white text-slate-900 border-2 ${rarityInfo.borderClass} ${rarityInfo.glowClass} overflow-hidden flex flex-col justify-between transition-transform hover:-translate-y-1">
-            <div class="absolute inset-0 pointer-events-none ${rarityInfo.foilClass}"></div>
-            <div class="${rarityInfo.headerBg} px-4 py-2.5 text-white flex items-center justify-between">
-              <div class="flex items-center gap-1.5">
-                <span class="px-2 py-0.5 rounded-md bg-black/25 text-[10px] font-extrabold tracking-wider">${typeLabel}</span>
-                <span class="text-xs font-bold tracking-wide">${rarityInfo.label}</span>
-              </div>
-              <span class="text-xs tracking-tighter text-amber-200">${rarityInfo.stars}</span>
+          <div class="rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/80 p-4 flex flex-col justify-between min-h-[250px] text-slate-400">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-200/70 text-slate-500">${typeLabel}</span>
+              <span class="text-xs font-bold tracking-widest text-slate-400">${rCfg.stars}</span>
             </div>
-
-            <div class="p-4 space-y-2.5 flex-1 relative z-10">
-              <div class="flex items-start justify-between gap-2">
-                <h4 class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug">${escapeHTML(card.title)}</h4>
-                ${isNew
-                  ? `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase shrink-0">Nouveau !</span>`
-                  : `<span class="px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-900 text-[10px] font-bold shrink-0">Doublon +${shardsEarned} ✦</span>`
-                }
-              </div>
-
-              <div class="text-xs font-semibold ${rarityInfo.textAccent}">${escapeHTML(card.subtitle)}</div>
-
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 leading-relaxed max-h-32 overflow-y-auto">
-                ${escapeHTML(card.description)}
-              </div>
+            <div class="my-auto py-4 text-center space-y-2">
+              <div class="w-10 h-10 rounded-full bg-slate-200/70 text-slate-400 flex items-center justify-center mx-auto font-bold text-base">?</div>
+              <div class="font-bold text-sm text-slate-600 line-clamp-2">${escapeHTML(card.title)}</div>
+              <div class="text-[11px] text-slate-400 line-clamp-1">${escapeHTML(card.subtitle)}</div>
             </div>
-
-            <div class="px-4 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 relative z-10">
-              <span class="truncate max-w-[70%]">${escapeHTML(card.extraMeta)}</span>
-              <span class="font-bold text-slate-700">x${newCount}</span>
+            <div class="pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold ${rCfg.textAccent}">${rCfg.label}</span>
+              <button type="button" onclick="craftWikiCard('${card.key}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition-colors">
+                Forger (${rCfg.craftCost} ✦)
+              </button>
             </div>
           </div>
         `;
-      }).join('');
+      }
+
+      return `
+        <div onclick="openCardDetailModal('${card.key}')" ${animStyle} class="${animClass} cursor-pointer group relative rounded-2xl border-2 ${rCfg.borderClass} bg-white text-slate-800 ${rCfg.glowClass} overflow-hidden flex flex-col justify-between min-h-[265px] transition-transform duration-200 hover:-translate-y-1">
+          ${rCfg.foilClass ? `<div class="pointer-events-none absolute inset-0 ${rCfg.foilClass} z-10"></div>` : ''}
+
+          <div class="${rCfg.headerBg} px-3.5 py-2.5 text-white flex items-center justify-between gap-2 relative z-20">
+            <div class="flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-wider bg-black/25 text-white">${typeLabel}</span>
+              ${isNew ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-black uppercase bg-amber-300 text-slate-950 animate-pulse">NOUVEAU</span>` : ''}
+            </div>
+            <span class="text-xs font-bold tracking-wider text-amber-200 drop-shadow-2xs">${rCfg.stars}</span>
+          </div>
+
+          <div class="p-3.5 flex-1 flex flex-col justify-between gap-2.5 relative z-20">
+            <div>
+              <h4 class="font-extrabold text-sm sm:text-base text-slate-900 leading-snug group-hover:text-clinical-teal transition-colors">${escapeHTML(card.title)}</h4>
+              <div class="text-[11px] font-semibold ${rCfg.textAccent} mt-0.5">${escapeHTML(card.subtitle)}</div>
+            </div>
+
+            <div class="bg-slate-50/90 border border-slate-200/80 rounded-xl p-2.5 text-xs text-slate-700 leading-relaxed ${compact ? 'line-clamp-4' : 'max-h-36 overflow-y-auto'}">
+              ${escapeHTML(card.description)}
+            </div>
+
+            <div class="pt-1.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
+              <span class="px-2 py-0.5 rounded-full font-bold ${rCfg.badgeBg}">${rCfg.label}</span>
+              ${shardsFromCard > 0
+                ? `<span class="font-bold text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded-full border border-cyan-200">Doublon +${shardsFromCard} ✦</span>`
+                : `<span class="font-semibold text-slate-500">Exemplaire ×${ownedCount}</span>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDrawnCardsStage(drawnResults, newCardsCount, totalShardsGained) {
+      const stage = document.getElementById('wm-draw-stage');
+      const grid = document.getElementById('wm-drawn-cards-grid');
+      const badge = document.getElementById('wm-draw-summary-badge');
+
+      stage.classList.remove('hidden');
+      grid.className = drawnResults.length === 1
+        ? 'grid grid-cols-1 max-w-sm mx-auto gap-4'
+        : 'grid grid-cols-1 md:grid-cols-3 gap-4';
+
+      const summaryParts = [];
+      if (newCardsCount > 0) summaryParts.push(`${newCardsCount} nouvelle${newCardsCount > 1 ? 's' : ''}`);
+      if (totalShardsGained > 0) summaryParts.push(`+${totalShardsGained} fragments`);
+      badge.textContent = summaryParts.join(' • ') || 'Tirage terminé';
+
+      grid.innerHTML = drawnResults.map((res, idx) =>
+        renderWikiCardHTML(res.card, {
+          ownedCount: res.copyNumber,
+          isNew: res.isNew,
+          shardsFromCard: res.shardsFromCard,
+          animateDelay: idx * 140,
+          compact: false
+        })
+      ).join('');
     }
 
     function hideDrawStage() {
       document.getElementById('wm-draw-stage').classList.add('hidden');
+    }
+
+    function craftWikiCard(cardKey) {
+      const allCards = buildAllWikiCards();
+      const card = allCards.find(c => c.key === cardKey);
+      if (!card) return;
+      const rCfg = RARITY_CONFIG[card.rarity];
+      if (gachaState.owned[cardKey]) return;
+
+      if (gachaState.shards < rCfg.craftCost) {
+        showToast('Fragments insuffisants', `Il vous faut ${rCfg.craftCost} fragments (vous en avez ${gachaState.shards}).`, 'error');
+        return;
+      }
+
+      gachaState.shards -= rCfg.craftCost;
+      gachaState.owned[cardKey] = 1;
+      saveGachaState();
+      renderGachaHeaderStats();
+      renderGachaCollection();
+      showToast('Carte forgée !', `« ${card.title} » a rejoint votre album WikiMaster.`);
+    }
+
+    function openCardDetailModal(cardKey) {
+      const allCards = buildAllWikiCards();
+      const card = allCards.find(c => c.key === cardKey);
+      if (!card || !gachaState.owned[cardKey]) return;
+
+      const rCfg = RARITY_CONFIG[card.rarity];
+      const modal = document.getElementById('card-detail-modal');
+      const content = document.getElementById('card-detail-content');
+
+      content.innerHTML = `
+        <div class="relative rounded-3xl border-2 ${rCfg.borderClass} bg-white shadow-2xl overflow-hidden">
+          <div class="${rCfg.headerBg} px-5 py-4 text-white flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-black uppercase tracking-widest bg-black/25 px-2 py-0.5 rounded">${card.type === 'AUTHOR' ? 'CARTE THÉORICIEN' : 'CARTE CONCEPT'} • ${rCfg.label}</span>
+              <div class="text-sm font-bold text-amber-200 mt-1">${rCfg.stars}</div>
+            </div>
+            <button type="button" onclick="closeCardDetailModal()" class="p-1.5 rounded-xl bg-black/20 hover:bg-black/35 text-white">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="p-6 space-y-4">
+            <div>
+              <h3 class="text-xl font-extrabold text-slate-900">${escapeHTML(card.title)}</h3>
+              <p class="text-xs font-semibold ${rCfg.textAccent} mt-1">${escapeHTML(card.subtitle)}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed max-h-60 overflow-y-auto">
+              ${escapeHTML(card.description)}
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs text-slate-500">
+              <span>Possédée : <strong class="text-slate-800">×${gachaState.owned[cardKey]}</strong></span>
+              <button type="button" onclick="closeCardDetailModal(); navigateToAuthor('${card.authorId}')" class="px-3.5 py-2 rounded-xl bg-clinical-teal text-white font-semibold hover:bg-clinical-tealDark transition-colors">
+                Ouvrir la fiche auteur →
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCardDetailModal() {
+      const modal = document.getElementById('card-detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
     function renderGachaHeaderStats() {
@@ -2549,114 +2942,24 @@
 
       const remainingPity = Math.max(1, 5 - gachaState.pityCounter);
       document.getElementById('wm-pity-counter').textContent =
-        remainingPity === 1
-          ? 'Prochain tirage : Épique+ garanti !'
-          : `Garantie Épique+ dans ${remainingPity} tirages`;
+        remainingPity === 1 ? 'Prochain tirage : Épique+ garanti !' : `Garantie Épique+ dans ${remainingPity} tirages`;
 
       const timerEl = document.getElementById('wm-pack-timer');
       if (gachaState.packs < MAX_PACKS) {
         const msLeft = Math.max(0, PACK_RECHARGE_MS - (Date.now() - gachaState.lastRegen));
         const mins = Math.floor(msLeft / 60000);
         const secs = Math.floor((msLeft % 60000) / 1000);
-        timerEl.textContent = `(+1 dans ${mins}:${secs.toString().padStart(2, '0')})`;
+        timerEl.textContent = `(+1 dans ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')})`;
         timerEl.classList.remove('hidden');
       } else {
         timerEl.classList.add('hidden');
       }
     }
 
-    function craftCard(encodedKey) {
-      const key = decodeURIComponent(encodedKey);
-      const allCards = buildAllWikiCards();
-      const card = allCards.find(c => c.key === key);
-      if (!card) return;
-
-      const rarityInfo = RARITY_CONFIG[card.rarity];
-      if (gachaState.owned[key]) return;
-
-      if (gachaState.shards < rarityInfo.craftCost) {
-        showToast('Fragments insuffisants', `Il vous faut ${rarityInfo.craftCost} fragments (vous en avez ${gachaState.shards}).`, 'error');
-        return;
-      }
-
-      gachaState.shards -= rarityInfo.craftCost;
-      gachaState.owned[key] = { count: 1, firstObtained: Date.now() };
-      saveGachaState();
-      renderGachaHeaderStats();
-      renderGachaCollection();
-      showToast('Carte forgée !', `« ${card.title} » ajoutée à votre album WikiMaster.`);
-    }
-
-    function openCardDetailModal(encodedKey) {
-      const key = decodeURIComponent(encodedKey);
-      const allCards = buildAllWikiCards();
-      const card = allCards.find(c => c.key === key);
-      if (!card) return;
-
-      const ownedEntry = gachaState.owned[card.key];
-      const rarityInfo = RARITY_CONFIG[card.rarity];
-      const typeLabel = card.type === 'AUTHOR' ? 'CARTE AUTEUR' : 'CARTE CONCEPT / TERME';
-
-      const modalContent = document.getElementById('card-detail-content');
-      modalContent.innerHTML = `
-        <div class="relative rounded-3xl bg-white text-slate-900 border-2 ${rarityInfo.borderClass} shadow-2xl overflow-hidden">
-          <div class="absolute inset-0 pointer-events-none ${rarityInfo.foilClass}"></div>
-          <div class="${rarityInfo.headerBg} px-6 py-4 text-white flex items-center justify-between">
-            <div>
-              <div class="text-[11px] font-extrabold uppercase tracking-wider opacity-90">${typeLabel}</div>
-              <div class="text-sm font-bold flex items-center gap-2 mt-0.5">
-                <span>${rarityInfo.label}</span>
-                <span class="text-amber-200">${rarityInfo.stars}</span>
-              </div>
-            </div>
-            <button type="button" onclick="closeCardDetailModal()" class="p-1.5 rounded-xl bg-black/20 hover:bg-black/35 text-white transition-colors">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-          </div>
-
-          <div class="p-6 space-y-4 relative z-10">
-            <div>
-              <h3 class="text-xl font-extrabold text-slate-900 leading-snug">${escapeHTML(card.title)}</h3>
-              <p class="text-xs font-semibold ${rarityInfo.textAccent} mt-1">${escapeHTML(card.subtitle)}</p>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed max-h-60 overflow-y-auto">
-              ${escapeHTML(card.description)}
-            </div>
-
-            <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
-              <span>${escapeHTML(card.extraMeta)}</span>
-              <span class="font-bold text-slate-800">Exemplaires : ${ownedEntry ? ownedEntry.count : 0}</span>
-            </div>
-
-            <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-100">
-              <button type="button" onclick="closeCardDetailModal(); navigateToAuthor('${card.authorId}')" class="px-4 py-2 text-xs font-semibold text-clinical-teal bg-teal-50 hover:bg-teal-100 rounded-xl transition-colors">
-                Voir dans le référentiel →
-              </button>
-              <button type="button" onclick="closeCardDetailModal()" class="px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
-                Fermer
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-
-      const modal = document.getElementById('card-detail-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeCardDetailModal() {
-      const modal = document.getElementById('card-detail-modal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
     function renderGachaCollection() {
       const allCards = buildAllWikiCards();
       const ownedCount = allCards.filter(c => gachaState.owned[c.key]).length;
-      const pct = allCards.length > 0 ? Math.round((ownedCount / allCards.length) * 100) : 0;
+      const pct = allCards.length ? Math.round((ownedCount / allCards.length) * 100) : 0;
 
       document.getElementById('wm-collection-ratio').textContent = `${ownedCount} / ${allCards.length} (${pct}%)`;
       document.getElementById('wm-collection-bar').style.width = `${pct}%`;
@@ -2664,96 +2967,33 @@
       const typeFilter = document.getElementById('wm-filter-type').value;
       const statusFilter = document.getElementById('wm-filter-status').value;
       const rarityFilter = document.getElementById('wm-filter-rarity').value;
-      const query = normalizeText(document.getElementById('wm-collection-search').value.trim());
+      const searchQ = normalizeText(document.getElementById('wm-collection-search').value.trim());
 
-      const filtered = allCards.filter(card => {
-        const isOwned = Boolean(gachaState.owned[card.key]);
-        if (typeFilter !== 'ALL' && card.type !== typeFilter) return false;
+      const filtered = allCards.filter(c => {
+        const isOwned = Boolean(gachaState.owned[c.key]);
+        if (typeFilter !== 'ALL' && c.type !== typeFilter) return false;
         if (statusFilter === 'OWNED' && !isOwned) return false;
         if (statusFilter === 'MISSING' && isOwned) return false;
-        if (rarityFilter !== 'ALL' && card.rarity !== rarityFilter) return false;
-        if (query) {
-          const hay = normalizeText(`${card.title} ${card.subtitle} ${card.description}`);
-          if (!hay.includes(query)) return false;
+        if (rarityFilter !== 'ALL' && c.rarity !== rarityFilter) return false;
+        if (searchQ) {
+          const hay = normalizeText(`${c.title} ${c.subtitle} ${c.description}`);
+          if (!hay.includes(searchQ)) return false;
         }
         return true;
       });
 
       const grid = document.getElementById('wm-collection-grid');
       if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full py-10 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200">
-            <p class="text-sm font-semibold text-slate-700">Aucune carte ne correspond à ces filtres</p>
-            <p class="text-xs text-slate-500 mt-1">Modifiez vos critères ou ouvrez de nouveaux boosters pour enrichir votre album.</p>
-          </div>
-        `;
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-400">Aucune carte ne correspond à ces filtres.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(card => {
-        const ownedEntry = gachaState.owned[card.key];
-        const isOwned = Boolean(ownedEntry);
-        const rarityInfo = RARITY_CONFIG[card.rarity];
-        const typeLabel = card.type === 'AUTHOR' ? 'Auteur' : 'Terme';
-        const encodedKey = encodeURIComponent(card.key);
-
-        if (isOwned) {
-          return `
-            <article onclick="openCardDetailModal('${encodedKey}')" class="cursor-pointer group relative rounded-2xl bg-white border-2 ${rarityInfo.borderClass} ${rarityInfo.glowClass} overflow-hidden flex flex-col justify-between transition-all hover:-translate-y-0.5">
-              <div class="absolute inset-0 pointer-events-none ${rarityInfo.foilClass}"></div>
-              <div class="${rarityInfo.headerBg} px-3.5 py-2 text-white flex items-center justify-between">
-                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-black/20">${typeLabel} • ${rarityInfo.label}</span>
-                <span class="text-xs text-amber-200">${rarityInfo.stars}</span>
-              </div>
-
-              <div class="p-3.5 space-y-2 flex-1 relative z-10">
-                <h4 class="font-bold text-sm text-slate-900 line-clamp-2 group-hover:text-clinical-teal transition-colors">${escapeHTML(card.title)}</h4>
-                <div class="text-[11px] font-medium ${rarityInfo.textAccent} truncate">${escapeHTML(card.subtitle)}</div>
-                <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 bg-slate-50 p-2 rounded-xl border border-slate-100">
-                  ${escapeHTML(card.description)}
-                </p>
-              </div>
-
-              <div class="px-3.5 py-2 bg-slate-50/90 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 relative z-10">
-                <span>Cliquer pour lire</span>
-                <span class="px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-800 font-bold">x${ownedEntry.count}</span>
-              </div>
-            </article>
-          `;
-        }
-
-        const canCraft = gachaState.shards >= rarityInfo.craftCost;
-        return `
-          <article class="rounded-2xl bg-slate-50/90 border border-dashed border-slate-300 overflow-hidden flex flex-col justify-between opacity-85 hover:opacity-100 transition-opacity">
-            <div class="bg-slate-200/80 px-3.5 py-2 text-slate-600 flex items-center justify-between">
-              <span class="text-[10px] font-bold uppercase tracking-wider">${typeLabel} • ${rarityInfo.label}</span>
-              <span class="text-xs text-slate-400">${rarityInfo.stars}</span>
-            </div>
-
-            <div class="p-3.5 space-y-2 flex-1">
-              <div class="flex items-center gap-1.5 text-slate-400">
-                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
-                <h4 class="font-bold text-sm text-slate-500 line-clamp-1">${escapeHTML(card.title)}</h4>
-              </div>
-              <div class="text-[11px] text-slate-400 truncate">${escapeHTML(card.subtitle)}</div>
-              <p class="text-xs text-slate-400 italic bg-white/70 p-2 rounded-xl border border-slate-200/60 line-clamp-2">
-                Carte non découverte — tirez un booster ou forgez-la avec vos fragments.
-              </p>
-            </div>
-
-            <div class="px-3.5 py-2 bg-white border-t border-slate-200/70 flex items-center justify-between">
-              <span class="text-[11px] text-slate-400">Verrouillée</span>
-              <button type="button" onclick="craftCard('${encodedKey}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${
-                canCraft
-                  ? 'bg-cyan-600 hover:bg-cyan-700 text-white shadow-2xs'
-                  : 'bg-slate-100 text-slate-400 hover:bg-slate-200'
-              }">
-                Forger (${rarityInfo.craftCost} ✦)
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
+      grid.innerHTML = filtered.map(card =>
+        renderWikiCardHTML(card, {
+          ownedCount: gachaState.owned[card.key] || 0,
+          compact: true
+        })
+      ).join('');
     }
 
     function renderGachaView() {
@@ -2762,48 +3002,30 @@
     }
 
     setInterval(() => {
-      if (currentTab === 'gacha' && !document.getElementById('main-app-shell').classList.contains('hidden')) {
+      if (currentTab === 'gacha') {
         renderGachaHeaderStats();
       }
     }, 1000);
 
     // =========================================================================
-    // 7B. TAB 4: FLASHCARDS
+    // 8. TAB 4: FLASHCARDS
     // =========================================================================
-    let fcProgress = {};
     let fcDeck = [];
-    let fcIndex = 0;
-    let fcFlipped = false;
+    let fcCurrentIndex = 0;
+    let fcIsFlipped = false;
     let currentFlashcardAuthorId = null;
 
-    function loadFlashcardProgress() {
-      try {
-        const raw = localStorage.getItem(FC_PROGRESS_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') fcProgress = parsed;
-        }
-      } catch (e) {
-        console.warn('Erreur lecture progression flashcards:', e);
-      }
+    function resetFlashcardProgress() {
+      fcProgress = {};
+      saveFlashcardProgress();
+      applyFlashcardFilters();
+      showToast('Suivi réinitialisé', 'Toutes les flashcards sont repassées en statut « Nouveau ».');
     }
 
-    function saveFlashcardProgress() {
-      try {
-        localStorage.setItem(FC_PROGRESS_KEY, JSON.stringify(fcProgress));
-      } catch (e) {
-        console.warn('Erreur sauvegarde progression flashcards:', e);
-      }
-    }
-
-    function getFlashcardKey(item) {
-      return `${normalizeText(item.authorName)}::${normalizeText(item.term)}`;
-    }
-
-    function populateFlashcardAuthorSelect() {
+    function populateFlashcardAuthorDropdown() {
       const select = document.getElementById('fc-author-filter');
       if (!select) return;
-      const currentVal = select.value || 'ALL';
+      const currentVal = select.value;
       const sortedAuthors = [...appData].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
       select.innerHTML = `<option value="ALL">Tous les auteurs (${sortedAuthors.length})</option>` +
         sortedAuthors.map(a => `<option value="${a.id}">${escapeHTML(a.name)} (${a.terms.length})</option>`).join('');
@@ -2816,8 +3038,8 @@
       const allTerms = getAllFlattenedTerms();
       let mastered = 0;
       let review = 0;
-      allTerms.forEach(item => {
-        const st = fcProgress[getFlashcardKey(item)];
+      allTerms.forEach(t => {
+        const st = fcProgress[t.id];
         if (st === 'MASTERED') mastered++;
         else if (st === 'REVIEW') review++;
       });
@@ -2828,66 +3050,57 @@
     }
 
     function applyFlashcardFilters(preserveOrder = false) {
-      populateFlashcardAuthorSelect();
-      const authorFilter = document.getElementById('fc-author-filter')?.value || 'ALL';
-      const statusFilter = document.getElementById('fc-status-filter')?.value || 'ALL';
+      populateFlashcardAuthorDropdown();
+      updateFlashcardStats();
+
+      const authorFilter = document.getElementById('fc-author-filter').value;
+      const statusFilter = document.getElementById('fc-status-filter').value;
 
       const allTerms = getAllFlattenedTerms();
       const filtered = allTerms.filter(item => {
         if (authorFilter !== 'ALL' && item.authorId !== authorFilter) return false;
-        const st = fcProgress[getFlashcardKey(item)] || 'UNSEEN';
+        const st = fcProgress[item.id] || 'UNSEEN';
         if (statusFilter !== 'ALL' && st !== statusFilter) return false;
         return true;
       });
 
       if (preserveOrder && fcDeck.length > 0) {
-        const orderMap = new Map(fcDeck.map((c, idx) => [getFlashcardKey(c), idx]));
-        filtered.sort((a, b) => {
-          const ia = orderMap.has(getFlashcardKey(a)) ? orderMap.get(getFlashcardKey(a)) : 999999;
-          const ib = orderMap.has(getFlashcardKey(b)) ? orderMap.get(getFlashcardKey(b)) : 999999;
-          return ia - ib;
-        });
+        const validMap = new Map(filtered.map(i => [i.id, i]));
+        const kept = fcDeck.filter(c => validMap.has(c.id)).map(c => validMap.get(c.id));
+        const keptIds = new Set(kept.map(c => c.id));
+        const added = filtered.filter(i => !keptIds.has(i.id));
+        fcDeck = [...kept, ...added];
+      } else {
+        fcDeck = filtered;
       }
 
-      fcDeck = filtered;
-      if (fcIndex >= fcDeck.length) fcIndex = Math.max(0, fcDeck.length - 1);
-      fcFlipped = false;
+      if (fcCurrentIndex >= fcDeck.length) fcCurrentIndex = 0;
+      fcIsFlipped = false;
       renderCurrentFlashcard();
-      updateFlashcardStats();
     }
 
     function shuffleFlashcardDeck() {
-      if (fcDeck.length <= 1) return;
       for (let i = fcDeck.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
       }
-      fcIndex = 0;
-      fcFlipped = false;
+      fcCurrentIndex = 0;
+      fcIsFlipped = false;
       renderCurrentFlashcard();
-      showToast('Paquet mélangé', `${fcDeck.length} flashcards prêtes.`);
+      showToast('Paquet mélangé', `${fcDeck.length} flashcard(s) mélangée(s).`);
     }
 
     function sortFlashcardsAlphabetically() {
       fcDeck.sort((a, b) => a.term.localeCompare(b.term, 'fr', { sensitivity: 'base' }));
-      fcIndex = 0;
-      fcFlipped = false;
+      fcCurrentIndex = 0;
+      fcIsFlipped = false;
       renderCurrentFlashcard();
     }
 
     function resetFlashcardFilters() {
-      const aSel = document.getElementById('fc-author-filter');
-      const sSel = document.getElementById('fc-status-filter');
-      if (aSel) aSel.value = 'ALL';
-      if (sSel) sSel.value = 'ALL';
-      applyFlashcardFilters(false);
-    }
-
-    function resetFlashcardProgress() {
-      fcProgress = {};
-      saveFlashcardProgress();
-      applyFlashcardFilters(true);
-      showToast('Suivi réinitialisé', 'Toutes les flashcards sont revenues à l’état initial.');
+      document.getElementById('fc-author-filter').value = 'ALL';
+      document.getElementById('fc-status-filter').value = 'ALL';
+      applyFlashcardFilters();
     }
 
     function renderCurrentFlashcard() {
@@ -2895,28 +3108,23 @@
       const empty = document.getElementById('fc-empty-state');
       const posLabel = document.getElementById('fc-position-label');
       const progBar = document.getElementById('fc-progress-bar');
-      const cardInner = document.getElementById('fc-card-inner');
 
-      if (!stage || !empty) return;
-
-      if (fcDeck.length === 0) {
+      if (!fcDeck || fcDeck.length === 0) {
         stage.classList.add('hidden');
         empty.classList.remove('hidden');
-        if (posLabel) posLabel.textContent = '0 / 0';
-        if (progBar) progBar.style.width = '0%';
+        posLabel.textContent = '0 / 0';
+        progBar.style.width = '0%';
         return;
       }
 
       stage.classList.remove('hidden');
       empty.classList.add('hidden');
 
-      const card = fcDeck[fcIndex];
+      const card = fcDeck[fcCurrentIndex];
       currentFlashcardAuthorId = card.authorId;
-      const status = fcProgress[getFlashcardKey(card)] || 'UNSEEN';
 
-      if (cardInner) {
-        cardInner.classList.toggle('is-flipped', fcFlipped);
-      }
+      const cardInner = document.getElementById('fc-card-inner');
+      cardInner.classList.toggle('is-flipped', fcIsFlipped);
 
       document.getElementById('fc-front-term').textContent = card.term;
       document.getElementById('fc-front-author').textContent = card.authorName;
@@ -2924,55 +3132,54 @@
 
       document.getElementById('fc-back-term').textContent = card.term;
       document.getElementById('fc-back-definition').textContent = card.definition;
-      document.getElementById('fc-back-author').textContent = `Auteur : ${card.authorName}`;
+      document.getElementById('fc-back-author').textContent = `${card.authorName} — ${card.authorProfession}`;
 
-      const badge = document.getElementById('fc-card-badge-status');
-      if (badge) {
-        if (status === 'MASTERED') {
-          badge.textContent = 'Maîtrisé ✓';
-          badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
-        } else if (status === 'REVIEW') {
-          badge.textContent = 'À revoir';
-          badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800';
-        } else {
-          badge.textContent = 'Non révisé';
-          badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600';
-        }
+      const status = fcProgress[card.id] || 'UNSEEN';
+      const statusBadge = document.getElementById('fc-card-badge-status');
+      if (status === 'MASTERED') {
+        statusBadge.textContent = 'Maîtrisé ✓';
+        statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
+      } else if (status === 'REVIEW') {
+        statusBadge.textContent = 'À revoir';
+        statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800';
+      } else {
+        statusBadge.textContent = 'Nouveau';
+        statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600';
       }
 
-      if (posLabel) posLabel.textContent = `${fcIndex + 1} / ${fcDeck.length}`;
-      if (progBar) progBar.style.width = `${Math.round(((fcIndex + 1) / fcDeck.length) * 100)}%`;
+      posLabel.textContent = `${fcCurrentIndex + 1} / ${fcDeck.length}`;
+      const pct = Math.round(((fcCurrentIndex + 1) / fcDeck.length) * 100);
+      progBar.style.width = `${pct}%`;
     }
 
     function flipFlashcard() {
-      if (fcDeck.length === 0) return;
-      fcFlipped = !fcFlipped;
-      const cardInner = document.getElementById('fc-card-inner');
-      if (cardInner) cardInner.classList.toggle('is-flipped', fcFlipped);
+      if (!fcDeck || fcDeck.length === 0) return;
+      fcIsFlipped = !fcIsFlipped;
+      document.getElementById('fc-card-inner').classList.toggle('is-flipped', fcIsFlipped);
     }
 
     function nextFlashcard() {
-      if (fcDeck.length === 0) return;
-      fcIndex = (fcIndex + 1) % fcDeck.length;
-      fcFlipped = false;
+      if (!fcDeck || fcDeck.length === 0) return;
+      fcCurrentIndex = (fcCurrentIndex + 1) % fcDeck.length;
+      fcIsFlipped = false;
       renderCurrentFlashcard();
     }
 
     function prevFlashcard() {
-      if (fcDeck.length === 0) return;
-      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
-      fcFlipped = false;
+      if (!fcDeck || fcDeck.length === 0) return;
+      fcCurrentIndex = (fcCurrentIndex - 1 + fcDeck.length) % fcDeck.length;
+      fcIsFlipped = false;
       renderCurrentFlashcard();
     }
 
     function markFlashcardStatus(status) {
-      if (fcDeck.length === 0) return;
-      const card = fcDeck[fcIndex];
-      fcProgress[getFlashcardKey(card)] = status;
+      if (!fcDeck || fcDeck.length === 0) return;
+      const card = fcDeck[fcCurrentIndex];
+      fcProgress[card.id] = status;
       saveFlashcardProgress();
       updateFlashcardStats();
 
-      const statusFilter = document.getElementById('fc-status-filter')?.value || 'ALL';
+      const statusFilter = document.getElementById('fc-status-filter').value;
       if (statusFilter !== 'ALL' && statusFilter !== status) {
         applyFlashcardFilters(true);
       } else {
@@ -2981,303 +3188,322 @@
     }
 
     function renderFlashcardsView() {
-      if (fcDeck.length === 0) applyFlashcardFilters(false);
-      else {
-        populateFlashcardAuthorSelect();
-        renderCurrentFlashcard();
-        updateFlashcardStats();
-      }
+      applyFlashcardFilters(fcDeck.length > 0);
     }
 
     // =========================================================================
-    // 7C. TAB 5: PROPOSITIONS DES VISITEURS & VALIDATION ADMIN
+    // 9. TAB 5 & 6: SYSTÈME DE PROPOSITIONS MEMBRES & VALIDATION ADMIN
     // =========================================================================
+    let currentProposalNewType = 'NEW_TERM';
+
     function switchProposalNewType(type) {
-      const termBtn = document.getElementById('prop-new-switch-term');
-      const authorBtn = document.getElementById('prop-new-switch-author');
-      const termForm = document.getElementById('prop-new-term-form');
-      const authorForm = document.getElementById('prop-new-author-form');
+      currentProposalNewType = type;
+      const btnTerm = document.getElementById('prop-new-switch-term');
+      const btnAuthor = document.getElementById('prop-new-switch-author');
+      const formTerm = document.getElementById('prop-new-term-form');
+      const formAuthor = document.getElementById('prop-new-author-form');
 
       if (type === 'NEW_TERM') {
-        termBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-clinical-teal shadow-2xs transition-all';
-        authorBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
-        termForm.classList.remove('hidden');
-        authorForm.classList.add('hidden');
+        btnTerm.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-clinical-teal shadow-2xs transition-all';
+        btnAuthor.className = 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+        formTerm.classList.remove('hidden');
+        formAuthor.classList.add('hidden');
       } else {
-        authorBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-clinical-teal shadow-2xs transition-all';
-        termBtn.className = 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
-        authorForm.classList.remove('hidden');
-        termForm.classList.add('hidden');
+        btnAuthor.className = 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-clinical-teal shadow-2xs transition-all';
+        btnTerm.className = 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+        formAuthor.classList.remove('hidden');
+        formTerm.classList.add('hidden');
       }
     }
 
-    function populateProposeDropdowns() {
+    function populateProposalDropdowns() {
       const sortedAuthors = [...appData].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
-      const propAuthorSel = document.getElementById('prop-term-author');
-      if (propAuthorSel) {
-        const prev = propAuthorSel.value;
-        propAuthorSel.innerHTML = sortedAuthors.map(a => `<option value="${a.id}">${escapeHTML(a.name)}</option>`).join('');
-        if ([...propAuthorSel.options].some(o => o.value === prev)) propAuthorSel.value = prev;
+      const propTermAuthorSelect = document.getElementById('prop-term-author');
+      if (propTermAuthorSelect) {
+        const prev = propTermAuthorSelect.value;
+        propTermAuthorSelect.innerHTML = sortedAuthors.map(a =>
+          `<option value="${a.id}">${escapeHTML(a.name)}</option>`
+        ).join('');
+        if ([...propTermAuthorSelect.options].some(o => o.value === prev)) {
+          propTermAuthorSelect.value = prev;
+        }
       }
       handleProposalEditCategoryChange();
     }
 
     function handleProposalEditCategoryChange() {
-      const category = document.getElementById('prop-edit-category')?.value || 'TERM';
+      const catSelect = document.getElementById('prop-edit-category');
       const targetSelect = document.getElementById('prop-edit-target');
-      if (!targetSelect) return;
+      if (!catSelect || !targetSelect) return;
 
+      const cat = catSelect.value;
       const sortedAuthors = [...appData].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
-      let optionsHtml = '';
 
-      if (category === 'TERM' || category === 'DEFINITION') {
+      if (cat === 'TERM' || cat === 'DEFINITION') {
         const allTerms = getAllFlattenedTerms();
-        optionsHtml = allTerms.map(t =>
-          `<option value="${t.authorId}::${t.id}">${escapeHTML(t.term)} (${escapeHTML(t.authorName)})</option>`
+        targetSelect.innerHTML = allTerms.map(t =>
+          `<option value="${t.authorId}::${t.id}">${escapeHTML(t.term)} — (${escapeHTML(t.authorName)})</option>`
         ).join('');
-      } else if (category === 'AUTHOR') {
-        optionsHtml = sortedAuthors.map(a =>
+      } else if (cat === 'AUTHOR') {
+        targetSelect.innerHTML = sortedAuthors.map(a =>
           `<option value="${a.id}">${escapeHTML(a.name)} — ${escapeHTML(a.profession)}</option>`
         ).join('');
-      } else if (category === 'REFERENCE') {
+      } else if (cat === 'REFERENCE') {
+        const refOptions = [];
         sortedAuthors.forEach(a => {
           a.references.forEach((ref, idx) => {
-            const shortRef = ref.length > 90 ? ref.slice(0, 87) + '...' : ref;
-            optionsHtml += `<option value="${a.id}::${idx}">[${escapeHTML(a.name)}] ${escapeHTML(shortRef)}</option>`;
+            refOptions.push(`<option value="${a.id}::${idx}">[${escapeHTML(a.name)}] ${escapeHTML(ref.slice(0, 95))}${ref.length > 95 ? '…' : ''}</option>`);
           });
         });
+        targetSelect.innerHTML = refOptions.length > 0
+          ? refOptions.join('')
+          : `<option value="">Aucune référence disponible</option>`;
       }
 
-      targetSelect.innerHTML = optionsHtml || `<option value="">Aucun élément disponible</option>`;
       handleProposalEditTargetChange();
     }
 
     function handleProposalEditTargetChange() {
-      const category = document.getElementById('prop-edit-category')?.value || 'TERM';
-      const targetVal = document.getElementById('prop-edit-target')?.value || '';
+      const cat = document.getElementById('prop-edit-category')?.value;
+      const targetVal = document.getElementById('prop-edit-target')?.value;
       const previewEl = document.getElementById('prop-edit-current-text');
-      const proposedInput = document.getElementById('prop-edit-proposed-value');
-      if (!previewEl || !targetVal) return;
+      if (!previewEl || !targetVal) {
+        if (previewEl) previewEl.textContent = '—';
+        return;
+      }
 
-      let currentText = '';
-      if (category === 'TERM' || category === 'DEFINITION') {
+      if (cat === 'TERM' || cat === 'DEFINITION') {
         const [authorId, termId] = targetVal.split('::');
         const author = appData.find(a => a.id === authorId);
         const termObj = author?.terms.find(t => t.id === termId);
-        if (termObj) {
-          currentText = category === 'TERM'
-            ? `Terme : "${termObj.term}" (Auteur : ${author.name})`
-            : termObj.definition;
-          if (proposedInput) proposedInput.value = category === 'TERM' ? termObj.term : termObj.definition;
+        if (termObj && author) {
+          previewEl.innerHTML = cat === 'TERM'
+            ? `<strong>Intitulé :</strong> ${escapeHTML(termObj.term)} <br><span class="text-slate-500">Auteur : ${escapeHTML(author.name)}</span>`
+            : `<strong>Définition de « ${escapeHTML(termObj.term)} » (${escapeHTML(author.name)}) :</strong><br>${escapeHTML(termObj.definition)}`;
         }
-      } else if (category === 'AUTHOR') {
+      } else if (cat === 'AUTHOR') {
         const author = appData.find(a => a.id === targetVal);
         if (author) {
-          currentText = `${author.name} — ${author.profession}`;
-          if (proposedInput) proposedInput.value = `${author.name} — ${author.profession}`;
+          previewEl.innerHTML = `<strong>Nom :</strong> ${escapeHTML(author.name)}<br><strong>Profession :</strong> ${escapeHTML(author.profession)}`;
         }
-      } else if (category === 'REFERENCE') {
-        const [authorId, rIdxStr] = targetVal.split('::');
+      } else if (cat === 'REFERENCE') {
+        const [authorId, idxStr] = targetVal.split('::');
         const author = appData.find(a => a.id === authorId);
-        const ref = author?.references[Number(rIdxStr)];
-        if (ref !== undefined) {
-          currentText = ref;
-          if (proposedInput) proposedInput.value = ref;
+        const ref = author?.references[Number(idxStr)];
+        if (ref && author) {
+          previewEl.innerHTML = `<strong>Auteur :</strong> ${escapeHTML(author.name)}<br><strong>Référence :</strong> ${escapeHTML(ref)}`;
         }
       }
-
-      previewEl.textContent = currentText;
     }
 
-    function getActiveSubmitterUid() {
-      return currentUser ? currentUser.uid : getVisitorClientId();
-    }
+    async function submitProposalToFirestore(proposalPayload) {
+      if (!currentUserEmail) {
+        showToast('Connexion requise', 'Vous devez être connecté pour soumettre une proposition.', 'error');
+        return false;
+      }
 
-    function getSubmitterDisplayName() {
-      const alias = document.getElementById('prop-visitor-name')?.value.trim();
-      if (alias) return alias;
-      const full = `${currentUserProfile.firstName} ${currentUserProfile.lastName}`.trim();
-      return full || (currentUser?.email || 'Visiteur anonyme');
-    }
-
-    // Soumission: Nouveau terme
-    document.getElementById('prop-new-term-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      const authorId = document.getElementById('prop-term-author').value;
-      const term = document.getElementById('prop-term-title').value.trim();
-      const definition = document.getElementById('prop-term-def').value.trim();
-      const explanation = document.getElementById('prop-term-explanation').value.trim();
-      const author = appData.find(a => a.id === authorId);
-      if (!author || !term || !definition || !explanation) return;
+      const fullName = `${currentUserProfile.firstName} ${currentUserProfile.lastName}`.trim() || currentUserEmail;
 
       try {
         await db.collection('proposals').add({
-          proposalType: 'NEW_TERM',
-          submittedByUid: getActiveSubmitterUid(),
-          submittedByEmail: currentUser?.email || 'Visiteur public',
-          submittedByName: getSubmitterDisplayName(),
-          authorId: author.id,
-          authorName: author.name,
-          term,
-          definition,
-          explanation,
+          ...proposalPayload,
+          submittedByEmail: currentUserEmail,
+          submittedByName: fullName,
+          submittedByOccupation: currentUserProfile.occupation || '',
           status: 'pending',
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
+        showToast('Proposition envoyée !', 'Elle a été transmise à l’administrateur pour validation.');
+        return true;
+      } catch (err) {
+        showToast('Erreur d’envoi', err.message, 'error');
+        return false;
+      }
+    }
+
+    document.getElementById('prop-new-term-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const authorId = document.getElementById('prop-term-author').value;
+      const author = appData.find(a => a.id === authorId);
+      const termTitle = document.getElementById('prop-term-title').value.trim();
+      const termDef = document.getElementById('prop-term-def').value.trim();
+      const explanation = document.getElementById('prop-term-explanation').value.trim();
+
+      if (!author || !termTitle || !termDef || !explanation) {
+        showToast('Champs requis', 'Veuillez remplir tous les champs et l’explication.', 'error');
+        return;
+      }
+
+      const ok = await submitProposalToFirestore({
+        type: 'NEW_TERM',
+        authorId: author.id,
+        authorName: author.name,
+        termTitle,
+        termDefinition: termDef,
+        explanation
+      });
+
+      if (ok) {
         document.getElementById('prop-term-title').value = '';
         document.getElementById('prop-term-def').value = '';
         document.getElementById('prop-term-explanation').value = '';
-        showToast('Proposition envoyée', 'Votre proposition de terme a été transmise à l’administrateur.');
-      } catch (err) {
-        showToast('Erreur lors de l’envoi', err.message, 'error');
       }
     });
 
-    // Soumission: Nouvel auteur
-    document.getElementById('prop-new-author-form').addEventListener('submit', async (e) => {
+    document.getElementById('prop-new-author-form').addEventListener('submit', async function(e) {
       e.preventDefault();
-
-      const name = document.getElementById('prop-author-name').value.trim();
-      const profession = document.getElementById('prop-author-prof').value.trim();
+      const authorName = document.getElementById('prop-author-name').value.trim();
+      const authorProfession = document.getElementById('prop-author-prof').value.trim();
       const refsRaw = document.getElementById('prop-author-refs').value.trim();
       const explanation = document.getElementById('prop-author-explanation').value.trim();
-      if (!name || !profession || !explanation) return;
+
+      if (!authorName || !authorProfession || !explanation) {
+        showToast('Champs requis', 'Le nom, la profession et l’explication sont obligatoires.', 'error');
+        return;
+      }
 
       const references = refsRaw ? refsRaw.split('\n').map(r => r.trim()).filter(Boolean) : [];
 
-      try {
-        await db.collection('proposals').add({
-          proposalType: 'NEW_AUTHOR',
-          submittedByUid: getActiveSubmitterUid(),
-          submittedByEmail: currentUser?.email || 'Visiteur public',
-          submittedByName: getSubmitterDisplayName(),
-          authorName: name,
-          profession,
-          references,
-          explanation,
-          status: 'pending',
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
+      const ok = await submitProposalToFirestore({
+        type: 'NEW_AUTHOR',
+        authorName,
+        authorProfession,
+        references,
+        explanation
+      });
+
+      if (ok) {
         document.getElementById('prop-author-name').value = '';
         document.getElementById('prop-author-prof').value = '';
         document.getElementById('prop-author-refs').value = '';
         document.getElementById('prop-author-explanation').value = '';
-        showToast('Proposition envoyée', 'Votre proposition d’auteur a été transmise à l’administrateur.');
-      } catch (err) {
-        showToast('Erreur lors de l’envoi', err.message, 'error');
       }
     });
 
-    // Soumission: Changement général
-    document.getElementById('prop-edit-general-form').addEventListener('submit', async (e) => {
+    document.getElementById('prop-edit-general-form').addEventListener('submit', async function(e) {
       e.preventDefault();
-
-      const targetCategory = document.getElementById('prop-edit-category').value;
+      const editCategory = document.getElementById('prop-edit-category').value;
       const targetVal = document.getElementById('prop-edit-target').value;
-      const currentContent = document.getElementById('prop-edit-current-text').textContent.trim();
       const proposedValue = document.getElementById('prop-edit-proposed-value').value.trim();
       const explanation = document.getElementById('prop-edit-explanation').value.trim();
 
-      if (!targetVal || !proposedValue || !explanation) return;
+      if (!targetVal || !proposedValue || !explanation) {
+        showToast('Champs requis', 'Veuillez sélectionner l’élément, indiquer le changement et l’expliquer.', 'error');
+        return;
+      }
 
-      const targetLabel = document.getElementById('prop-edit-target').selectedOptions[0]?.textContent || targetVal;
+      let targetSummary = '';
+      let currentValueSnapshot = '';
+      let authorId = '';
+      let authorName = '';
+      let termId = '';
+      let refIndex = -1;
 
-      try {
-        await db.collection('proposals').add({
-          proposalType: 'GENERAL_EDIT',
-          submittedByUid: getActiveSubmitterUid(),
-          submittedByEmail: currentUser?.email || 'Visiteur public',
-          submittedByName: getSubmitterDisplayName(),
-          targetCategory,
-          targetKey: targetVal,
-          targetLabel,
-          currentContent,
-          proposedValue,
-          explanation,
-          status: 'pending',
-          createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
+      if (editCategory === 'TERM' || editCategory === 'DEFINITION') {
+        const [aId, tId] = targetVal.split('::');
+        const author = appData.find(a => a.id === aId);
+        const termObj = author?.terms.find(t => t.id === tId);
+        if (!author || !termObj) return;
+        authorId = author.id;
+        authorName = author.name;
+        termId = termObj.id;
+        targetSummary = `${editCategory === 'TERM' ? 'Terme' : 'Définition'} : « ${termObj.term} » (${author.name})`;
+        currentValueSnapshot = editCategory === 'TERM' ? termObj.term : termObj.definition;
+      } else if (editCategory === 'AUTHOR') {
+        const author = appData.find(a => a.id === targetVal);
+        if (!author) return;
+        authorId = author.id;
+        authorName = author.name;
+        targetSummary = `Auteur : ${author.name}`;
+        currentValueSnapshot = `${author.name} — ${author.profession}`;
+      } else if (editCategory === 'REFERENCE') {
+        const [aId, idxStr] = targetVal.split('::');
+        const author = appData.find(a => a.id === aId);
+        const idx = Number(idxStr);
+        if (!author || author.references[idx] === undefined) return;
+        authorId = author.id;
+        authorName = author.name;
+        refIndex = idx;
+        targetSummary = `Référence bibliographique de ${author.name}`;
+        currentValueSnapshot = author.references[idx];
+      }
+
+      const ok = await submitProposalToFirestore({
+        type: 'EDIT_GENERAL',
+        editCategory,
+        authorId,
+        authorName,
+        termId,
+        refIndex,
+        targetSummary,
+        currentValueSnapshot,
+        proposedValue,
+        explanation
+      });
+
+      if (ok) {
+        document.getElementById('prop-edit-proposed-value').value = '';
         document.getElementById('prop-edit-explanation').value = '';
-        showToast('Modification proposée', 'Votre suggestion de changement a été transmise à l’administrateur.');
-      } catch (err) {
-        showToast('Erreur lors de l’envoi', err.message, 'error');
       }
     });
 
-    function formatProposalSummaryHTML(p) {
-      const catLabels = {
-        TERM: 'Terme',
-        DEFINITION: 'Définition',
-        AUTHOR: 'Auteur',
-        REFERENCE: 'Référence bibliographique'
-      };
+    function formatProposalBadge(type) {
+      if (type === 'NEW_TERM') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-clinical-tealDark">Nouveau terme</span>`;
+      if (type === 'NEW_AUTHOR') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Nouvel auteur</span>`;
+      return `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800">Modification générale</span>`;
+    }
 
-      if (p.proposalType === 'NEW_TERM') {
+    function formatProposalStatus(status) {
+      if (status === 'approved') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Acceptée & publiée ✓</span>`;
+      if (status === 'rejected') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800">Refusée</span>`;
+      return `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">En attente</span>`;
+    }
+
+    function renderProposalDetailsHTML(p) {
+      if (p.type === 'NEW_TERM') {
         return `
-          <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-teal-100 text-clinical-tealDark">Nouveau terme</span>
-              <span class="font-bold text-sm text-slate-900">${escapeHTML(p.term)}</span>
-              <span class="text-xs text-slate-500">→ Auteur : <strong>${escapeHTML(p.authorName)}</strong></span>
-            </div>
-            <p class="text-xs text-slate-700 bg-white p-2.5 rounded-xl border border-slate-200/80"><strong>Définition :</strong> ${escapeHTML(p.definition)}</p>
-            <p class="text-xs text-slate-600"><strong>Explication :</strong> ${escapeHTML(p.explanation)}</p>
-          </div>
+          <div class="text-sm font-bold text-slate-900 mt-1">${escapeHTML(p.termTitle)} <span class="text-xs font-medium text-clinical-teal">(${escapeHTML(p.authorName)})</span></div>
+          <p class="text-xs text-slate-700 mt-1"><strong>Définition :</strong> ${escapeHTML(p.termDefinition)}</p>
+          <p class="text-xs text-slate-600 mt-1 bg-white/90 p-2.5 rounded-xl border border-slate-200/80"><strong>Explication :</strong> ${escapeHTML(p.explanation)}</p>
         `;
       }
-
-      if (p.proposalType === 'NEW_AUTHOR') {
+      if (p.type === 'NEW_AUTHOR') {
         return `
-          <div class="space-y-1.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-teal-100 text-clinical-tealDark">Nouvel auteur</span>
-              <span class="font-bold text-sm text-slate-900">${escapeHTML(p.authorName)}</span>
-              <span class="text-xs text-slate-500">(${escapeHTML(p.profession)})</span>
-            </div>
-            ${Array.isArray(p.references) && p.references.length > 0
-              ? `<p class="text-xs text-slate-700 bg-white p-2.5 rounded-xl border border-slate-200/80"><strong>Références :</strong> ${escapeHTML(p.references.join(' | '))}</p>`
-              : ''}
-            <p class="text-xs text-slate-600"><strong>Explication :</strong> ${escapeHTML(p.explanation)}</p>
-          </div>
+          <div class="text-sm font-bold text-slate-900 mt-1">${escapeHTML(p.authorName)} <span class="text-xs font-normal text-slate-500">— ${escapeHTML(p.authorProfession)}</span></div>
+          ${Array.isArray(p.references) && p.references.length > 0 ? `<p class="text-xs text-slate-600 mt-1"><strong>Références :</strong> ${escapeHTML(p.references.join(' ; '))}</p>` : ''}
+          <p class="text-xs text-slate-600 mt-1 bg-white/90 p-2.5 rounded-xl border border-slate-200/80"><strong>Explication :</strong> ${escapeHTML(p.explanation)}</p>
         `;
       }
-
       return `
-        <div class="space-y-1.5">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-indigo-100 text-indigo-800">Modification • ${escapeHTML(catLabels[p.targetCategory] || p.targetCategory)}</span>
-            <span class="font-bold text-sm text-slate-900">${escapeHTML(p.targetLabel)}</span>
+        <div class="text-sm font-bold text-slate-900 mt-1">${escapeHTML(p.targetSummary)}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1.5 text-xs">
+          <div class="p-2.5 rounded-xl bg-slate-100/80 border border-slate-200 text-slate-600">
+            <div class="font-semibold text-[10px] uppercase text-slate-400">Actuel</div>
+            ${escapeHTML(p.currentValueSnapshot)}
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
-            <div class="p-2.5 rounded-xl bg-slate-100/80 border border-slate-200 text-slate-600">
-              <div class="font-semibold text-[10px] uppercase text-slate-500 mb-0.5">Actuel</div>
-              ${escapeHTML(p.currentContent)}
-            </div>
-            <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-slate-800">
-              <div class="font-semibold text-[10px] uppercase text-indigo-700 mb-0.5">Proposition</div>
-              ${escapeHTML(p.proposedValue)}
-            </div>
+          <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-slate-800">
+            <div class="font-semibold text-[10px] uppercase text-indigo-600">Changement proposé</div>
+            ${escapeHTML(p.proposedValue)}
           </div>
-          <p class="text-xs text-slate-600"><strong>Explication :</strong> ${escapeHTML(p.explanation)}</p>
         </div>
+        <p class="text-xs text-slate-600 mt-1.5 bg-white/90 p-2.5 rounded-xl border border-slate-200/80"><strong>Explication :</strong> ${escapeHTML(p.explanation)}</p>
       `;
     }
 
     function listenToUserProposals() {
-      const submitterUid = getActiveSubmitterUid();
-      if (!submitterUid) return;
       if (unsubscribeUserProposals) unsubscribeUserProposals();
+      if (!currentUserEmail) return;
+
       unsubscribeUserProposals = db.collection('proposals')
-        .where('submittedByUid', '==', submitterUid)
+        .where('submittedByEmail', '==', currentUserEmail)
         .onSnapshot((snap) => {
-          const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+          const items = snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
 
           const countEl = document.getElementById('user-proposals-count');
-          if (countEl) countEl.textContent = items.length;
-
           const listEl = document.getElementById('user-proposals-list');
+          if (countEl) countEl.textContent = items.length;
           if (!listEl) return;
 
           if (items.length === 0) {
@@ -3285,20 +3511,19 @@
             return;
           }
 
-          listEl.innerHTML = items.map(p => {
-            const statusBadge = p.status === 'approved'
-              ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Acceptée ✓</span>`
-              : p.status === 'rejected'
-                ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">Refusée</span>`
-                : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">En attente</span>`;
-
-            return `
-              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                <div class="flex-1">${formatProposalSummaryHTML(p)}</div>
-                <div class="shrink-0 self-end sm:self-start">${statusBadge}</div>
+          listEl.innerHTML = items.map(p => `
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  ${formatProposalBadge(p.type)}
+                  ${formatProposalStatus(p.status)}
+                </div>
               </div>
-            `;
-          }).join('');
+              ${renderProposalDetailsHTML(p)}
+            </div>
+          `).join('');
+        }, (err) => {
+          console.error('Erreur lecture propositions utilisateur:', err);
         });
     }
 
@@ -3307,33 +3532,36 @@
       unsubscribeProposals = db.collection('proposals').orderBy('createdAt', 'desc').onSnapshot((snap) => {
         allProposalsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         const pending = allProposalsCache.filter(p => p.status === 'pending');
+
         pendingProposalsCount = pending.length;
         updateAdminTabBadge();
 
         const badge = document.getElementById('admin-proposals-badge');
         if (badge) badge.textContent = `${pending.length} en attente`;
 
-        const container = document.getElementById('admin-proposals-list');
-        if (!container) return;
+        const listEl = document.getElementById('admin-proposals-list');
+        if (!listEl) return;
 
         if (pending.length === 0) {
-          container.innerHTML = `<p class="text-xs text-slate-400 italic py-3">Aucune proposition en attente de traitement.</p>`;
+          listEl.innerHTML = `<p class="text-xs text-slate-400 italic py-3">Aucune proposition en attente de validation.</p>`;
           return;
         }
 
-        container.innerHTML = pending.map(p => `
-          <div class="p-4 rounded-2xl bg-indigo-50/40 border border-indigo-200 flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-            <div class="flex-1 space-y-2">
-              <div class="text-xs text-slate-500">
-                Proposé par <strong class="text-slate-800">${escapeHTML(p.submittedByName || p.submittedByEmail)}</strong> (${escapeHTML(p.submittedByEmail)})
+        listEl.innerHTML = pending.map(p => `
+          <div class="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-200 flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+            <div class="flex-1 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                ${formatProposalBadge(p.type)}
+                <span class="text-xs font-semibold text-slate-700">Par : ${escapeHTML(p.submittedByName || p.submittedByEmail)}</span>
+                <span class="text-xs text-slate-400">(${escapeHTML(p.submittedByEmail)})</span>
               </div>
-              ${formatProposalSummaryHTML(p)}
+              ${renderProposalDetailsHTML(p)}
             </div>
-            <div class="flex items-center gap-2 shrink-0 self-end lg:self-center">
-              <button type="button" onclick="handleAdminProposalDecision('${p.id}', 'approved')" class="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors">
-                Accepter & Intégrer
+            <div class="flex lg:flex-col items-center gap-2 shrink-0">
+              <button type="button" onclick="approveProposal('${p.id}')" class="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-2xs transition-colors">
+                Accepter & Appliquer
               </button>
-              <button type="button" onclick="handleAdminProposalDecision('${p.id}', 'rejected')" class="px-4 py-2 text-xs font-semibold text-rose-700 bg-rose-100 hover:bg-rose-200 rounded-xl transition-colors">
+              <button type="button" onclick="rejectProposal('${p.id}')" class="px-4 py-2 text-xs font-semibold text-rose-700 bg-rose-100 hover:bg-rose-200 rounded-xl transition-colors">
                 Refuser
               </button>
             </div>
@@ -3342,150 +3570,148 @@
       });
     }
 
-    async function handleAdminProposalDecision(proposalId, decision) {
+    async function approveProposal(propId) {
       if (!isAdminUser) return;
-      const proposal = allProposalsCache.find(p => p.id === proposalId);
-      if (!proposal) return;
+      const prop = allProposalsCache.find(p => p.id === propId);
+      if (!prop) return;
 
-      try {
-        if (decision === 'approved') {
-          if (proposal.proposalType === 'NEW_TERM') {
-            const author = appData.find(a => a.id === proposal.authorId) || appData.find(a => normalizeText(a.name) === normalizeText(proposal.authorName));
-            if (author) {
-              author.terms.push({
-                id: uid('t'),
-                term: proposal.term,
-                definition: proposal.definition
-              });
-              await saveData(false);
+      let applied = false;
+
+      if (prop.type === 'NEW_TERM') {
+        let author = appData.find(a => a.id === prop.authorId) ||
+                     appData.find(a => normalizeText(a.name) === normalizeText(prop.authorName));
+        if (author) {
+          author.terms.push({
+            id: uid('t'),
+            term: prop.termTitle,
+            definition: prop.termDefinition
+          });
+          applied = true;
+        }
+      } else if (prop.type === 'NEW_AUTHOR') {
+        const newId = uid('a');
+        appData.push({
+          id: newId,
+          name: prop.authorName,
+          profession: prop.authorProfession,
+          terms: [],
+          references: Array.isArray(prop.references) ? prop.references : []
+        });
+        expandedAuthors.add(newId);
+        applied = true;
+      } else if (prop.type === 'EDIT_GENERAL') {
+        const author = appData.find(a => a.id === prop.authorId) ||
+                       appData.find(a => normalizeText(a.name) === normalizeText(prop.authorName));
+        if (author) {
+          if (prop.editCategory === 'TERM') {
+            const termObj = author.terms.find(t => t.id === prop.termId);
+            if (termObj) {
+              termObj.term = prop.proposedValue;
+              applied = true;
             }
-          } else if (proposal.proposalType === 'NEW_AUTHOR') {
-            appData.push({
-              id: uid('a'),
-              name: proposal.authorName,
-              profession: proposal.profession,
-              terms: [],
-              references: Array.isArray(proposal.references) ? proposal.references : []
-            });
-            await saveData(false);
-          } else if (proposal.proposalType === 'GENERAL_EDIT') {
-            if (proposal.targetCategory === 'DEFINITION') {
-              const [authorId, termId] = (proposal.targetKey || '').split('::');
-              const author = appData.find(a => a.id === authorId);
-              const termObj = author?.terms.find(t => t.id === termId);
-              if (termObj) {
-                termObj.definition = proposal.proposedValue;
-                await saveData(false);
-              }
-            } else if (proposal.targetCategory === 'TERM') {
-              const [authorId, termId] = (proposal.targetKey || '').split('::');
-              const author = appData.find(a => a.id === authorId);
-              const termObj = author?.terms.find(t => t.id === termId);
-              if (termObj) {
-                termObj.term = proposal.proposedValue;
-                await saveData(false);
-              }
-            } else if (proposal.targetCategory === 'AUTHOR') {
-              const author = appData.find(a => a.id === proposal.targetKey);
-              if (author) {
-                const parts = proposal.proposedValue.split('—').map(s => s.trim());
-                if (parts.length >= 2) {
-                  author.name = parts[0];
-                  author.profession = parts.slice(1).join(' — ');
-                } else {
-                  author.name = proposal.proposedValue;
-                }
-                await saveData(false);
-              }
-            } else if (proposal.targetCategory === 'REFERENCE') {
-              const [authorId, rIdxStr] = (proposal.targetKey || '').split('::');
-              const author = appData.find(a => a.id === authorId);
-              const rIdx = Number(rIdxStr);
-              if (author && author.references[rIdx] !== undefined) {
-                author.references[rIdx] = proposal.proposedValue;
-                await saveData(false);
-              }
+          } else if (prop.editCategory === 'DEFINITION') {
+            const termObj = author.terms.find(t => t.id === prop.termId);
+            if (termObj) {
+              termObj.definition = prop.proposedValue;
+              applied = true;
+            }
+          } else if (prop.editCategory === 'AUTHOR') {
+            if (prop.proposedValue.includes('—')) {
+              const parts = prop.proposedValue.split('—');
+              author.name = parts[0].trim() || author.name;
+              author.profession = parts.slice(1).join('—').trim() || author.profession;
+            } else {
+              author.profession = prop.proposedValue;
+            }
+            applied = true;
+          } else if (prop.editCategory === 'REFERENCE') {
+            if (typeof prop.refIndex === 'number' && author.references[prop.refIndex] !== undefined) {
+              author.references[prop.refIndex] = prop.proposedValue;
+              applied = true;
             }
           }
         }
-
-        await db.collection('proposals').doc(proposalId).update({
-          status: decision,
-          reviewedAt: firebase.firestore.FieldValue.serverTimestamp()
-        });
-
-        showToast(
-          decision === 'approved' ? 'Proposition acceptée' : 'Proposition refusée',
-          decision === 'approved' ? 'Le référentiel a été mis à jour.' : 'La proposition a été classée comme refusée.'
-        );
-      } catch (err) {
-        showToast('Erreur', err.message, 'error');
       }
+
+      if (applied) {
+        await saveData(false);
+      }
+
+      await db.collection('proposals').doc(propId).update({
+        status: 'approved',
+        reviewedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+      showToast(
+        applied ? 'Proposition appliquée !' : 'Proposition approuvée',
+        applied ? 'Le référentiel a été mis à jour en direct pour tous.' : 'Statut validé.'
+      );
+    }
+
+    async function rejectProposal(propId) {
+      if (!isAdminUser) return;
+      await db.collection('proposals').doc(propId).update({
+        status: 'rejected',
+        reviewedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      showToast('Proposition refusée', 'La proposition a été classée comme refusée.');
     }
 
     function renderProposeView() {
-      populateProposeDropdowns();
+      populateProposalDropdowns();
     }
 
     // =========================================================================
-    // 8. EXPORT, IMPORT & RESET (ADMIN UNIQUEMENT)
+    // 10. EXPORT, IMPORT & RESET (Admin uniquement)
     // =========================================================================
     function exportJSON() {
       if (!isAdminUser) return;
-      const cleanExport = appData.map(a => ({
-        name: a.name,
-        profession: a.profession,
-        terms: a.terms.map(t => ({ term: t.term, definition: t.definition })),
-        references: [...a.references]
+      const exportPayload = appData.map(({ name, profession, terms, references }) => ({
+        name,
+        profession,
+        terms: terms.map(({ term, definition }) => ({ term, definition })),
+        references
       }));
-
-      const blob = new Blob([JSON.stringify(cleanExport, null, 2)], { type: 'application/json;charset=utf-8' });
+      const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
+      const a = document.createElement('a');
       const dateStr = new Date().toISOString().slice(0, 10);
-      link.href = url;
-      link.download = `referentiel-psychomoteur-${dateStr}.json`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      a.href = url;
+      a.download = `referentiel-psychomoteur-${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Export réussi', 'Fichier JSON téléchargé.');
+      showToast('Export réussi', 'Le fichier JSON a été téléchargé.');
     }
 
     function importJSON(event) {
       if (!isAdminUser) return;
       const file = event.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
           const parsed = JSON.parse(e.target.result);
           if (!Array.isArray(parsed)) throw new Error('Le fichier JSON doit contenir un tableau d’auteurs.');
-          const hydrated = hydrateData(parsed);
-          openConfirmModal(
-            'Importer cette base JSON ?',
-            `Ce fichier contient ${hydrated.length} auteur(s) et ${hydrated.reduce((s, a) => s + a.terms.length, 0)} terme(s). Il remplacera les données actuelles pour tous les utilisateurs.`,
-            () => {
-              appData = hydrated;
-              expandedAuthors.clear();
-              saveData(true);
-            }
-          );
+          appData = hydrateData(parsed);
+          expandedAuthors.clear();
+          saveData(true);
+          showToast('Import réussi', `${appData.length} auteurs chargés pour tous.`);
         } catch (err) {
-          showToast('Erreur d’importation', err.message || 'Fichier JSON invalide.', 'error');
+          showToast('Erreur d’import', err.message || 'Fichier JSON invalide.', 'error');
         } finally {
           event.target.value = '';
         }
       };
-      reader.readAsText(file, 'utf-8');
+      reader.readAsText(file);
     }
 
     function confirmResetData() {
       if (!isAdminUser) return;
       openConfirmModal(
-        'Réinitialiser le référentiel ?',
-        'Toutes vos modifications seront remplacées par la base initiale (55 auteurs et 230 termes) pour tous les utilisateurs.',
+        'Réinitialiser la base de connaissances ?',
+        'Toutes les modifications personnalisées seront remplacées par les 55 auteurs et 230 termes initiaux pour tous les utilisateurs.',
         () => {
           appData = hydrateData(INITIAL_DATA);
           expandedAuthors.clear();
@@ -3499,38 +3725,31 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
-      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-
-      if (currentTab === 'flashcards' && !isTyping) {
-        if (e.code === 'Space') {
-          e.preventDefault();
-          flipFlashcard();
-          return;
-        } else if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          nextFlashcard();
-          return;
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          prevFlashcard();
-          return;
-        }
-      }
-
       if (e.key === 'Escape') {
         closeNewTermModal();
         closeNewAuthorModal();
         closeConfirmModal();
         closeCardDetailModal();
-        closeAccessRequestModal();
-        if (editingTermId || editingAuthorInfoId || editingAuthorTermId || editingAuthorRefKey) {
-          editingTermId = null;
-          editingAuthorInfoId = null;
-          editingAuthorTermId = null;
-          editingAuthorRefKey = null;
-          if (currentTab === 'terms') renderTermsView();
-          else if (currentTab === 'authors') renderAuthorsView();
+        closeLegalModal();
+        if (editingTermId) cancelEditTerm();
+        if (editingAuthorInfoId) cancelEditAuthorInfo();
+        if (editingAuthorTermId) cancelEditAuthorTerm();
+        if (editingAuthorRefKey) cancelEditReference();
+        return;
+      }
+
+      if (currentTab === 'flashcards' && isApprovedMember) {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipFlashcard();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          nextFlashcard();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevFlashcard();
         }
       }
     });
