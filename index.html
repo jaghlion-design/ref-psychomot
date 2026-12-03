@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Référentiel Psychomoteur — Base de Connaissances & WikiCards</title>
-  <meta name="author" content="Luka Ansay">
-  <meta name="copyright" content="© 2026 Luka Ansay - Tous droits réservés">
-  <meta name="robots" content="noarchive">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -117,20 +114,6 @@
     body:not(.is-admin) .admin-only {
       display: none !important;
     }
-
-    /* Protection contre la copie non autorisée du contenu éditorial */
-    body:not(.is-admin) {
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-    }
-    input, textarea, select, [contenteditable="true"] {
-      -webkit-user-select: text !important;
-      -moz-user-select: text !important;
-      -ms-user-select: text !important;
-      user-select: text !important;
-    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
@@ -212,63 +195,6 @@
     <!-- Modal: Détail d'une Carte WikiMaster -->
     <div id="card-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4" onclick="if(event.target===this) closeCardDetailModal()">
       <div id="card-detail-content" class="max-w-md w-full transform transition-all"></div>
-    </div>
-
-    <!-- Modal: Mentions Légales, Propriété Intellectuelle & RGPD -->
-    <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4" onclick="if(event.target===this) closeLegalModal()">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
-          <div class="flex items-center gap-2.5">
-            <span class="w-2 h-6 rounded-full bg-clinical-teal inline-block"></span>
-            <h3 class="text-base sm:text-lg font-bold text-slate-900">Mentions légales, Droits d'auteur & Confidentialité</h3>
-          </div>
-          <button type="button" onclick="closeLegalModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/70 transition-colors">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-          </button>
-        </div>
-
-        <div class="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-          <section class="space-y-1.5">
-            <h4 class="font-bold text-slate-900 uppercase tracking-wider text-xs">1. Éditeur et paternité du site</h4>
-            <p>
-              Le présent site web (<strong>Référentiel Psychomoteur & WikiMaster</strong>) est conçu, développé et édité par <strong>Luka Ansay</strong> à des fins pédagogiques, académiques et de révision en psychomotricité.
-            </p>
-            <p class="text-xs text-slate-500">Contact : <span class="font-mono text-slate-700">ansay.luka@gmail.com</span></p>
-          </section>
-
-          <section class="space-y-1.5">
-            <h4 class="font-bold text-slate-900 uppercase tracking-wider text-xs">2. Propriété intellectuelle et droit d'auteur</h4>
-            <p>
-              L'ensemble de la structure du site, son code source, son design, la mécanique ludique <em>WikiMaster</em> ainsi que la sélection, l'organisation et la rédaction des synthèses pédagogiques sont protégés par les législations belge, européenne et internationale relatives au droit d'auteur et à la propriété intellectuelle (<strong>© 2026 Luka Ansay — Tous droits réservés</strong>).
-            </p>
-            <p>
-              Toute reproduction, extraction automatisée (scraping), redistribution, modification ou exploitation commerciale totale ou partielle sans l'autorisation écrite préalable de l'auteur est strictement interdite. Les concepts théoriques et ouvrages cités demeurent la propriété intellectuelle de leurs auteurs et éditeurs respectifs.
-            </p>
-          </section>
-
-          <section class="space-y-1.5">
-            <h4 class="font-bold text-slate-900 uppercase tracking-wider text-xs">3. Avertissement académique et clinique</h4>
-            <p>
-              Les définitions proposées constituent des supports synthétiques d'étude et de révision. Elles ne se substituent pas à la lecture des ouvrages originaux ni à un avis ou diagnostic médical ou paramédical professionnel.
-            </p>
-          </section>
-
-          <section class="space-y-1.5">
-            <h4 class="font-bold text-slate-900 uppercase tracking-wider text-xs">4. Protection des données personnelles (RGPD)</h4>
-            <ul class="list-disc pl-5 space-y-1">
-              <li><strong>Stockage local :</strong> Votre progression dans les <em>Flashcards</em>, votre album <em>WikiMaster</em> et votre pseudonyme éventuel sont enregistrés uniquement dans votre navigateur (<code>localStorage</code>).</li>
-              <li><strong>Contributions & demandes d'accès :</strong> Lorsque vous soumettez une proposition de terme, d'auteur, de modification ou une demande d'accès, seules les informations saisies dans le formulaire sont transmises à la base de données sécurisée (Google Firebase) afin d'être examinées par l'administrateur.</li>
-              <li><strong>Droits d'accès :</strong> Conformément au RGPD, vous pouvez demander la suppression de vos propositions en contactant l'éditeur à l'adresse mentionnée ci-dessus.</li>
-            </ul>
-          </section>
-        </div>
-
-        <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50/70 flex justify-end">
-          <button type="button" onclick="closeLegalModal()" class="px-4 py-2 text-xs font-semibold text-white bg-clinical-teal hover:bg-clinical-tealDark rounded-xl transition-colors">
-            J'ai compris
-          </button>
-        </div>
-      </div>
     </div>
 
     <!-- Modal: Ajouter un Nouveau Terme (Admin uniquement) -->
@@ -1001,19 +927,9 @@
     </main>
 
     <footer class="border-t border-slate-200 bg-white mt-12 py-5">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-          <span class="font-semibold text-slate-700">© 2026 Luka Ansay — Tous droits réservés</span>
-          <span class="hidden sm:inline text-slate-300">•</span>
-          <span>Référentiel Psychomoteur & WikiMaster</span>
-        </div>
-        <div class="flex items-center gap-4">
-          <button type="button" onclick="openLegalModal()" class="font-medium text-clinical-teal hover:underline">
-            Mentions légales, Droits d'auteur & RGPD
-          </button>
-          <span class="text-slate-300">•</span>
-          <span>Synchronisation cloud en temps réel</span>
-        </div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <span>Référentiel Psychomoteur & WikiMaster — Base clinique et théorique interactive</span>
+        <span>Synchronisation cloud en temps réel</span>
       </div>
     </footer>
   </div>
@@ -1254,6 +1170,7 @@
         showToast('Mode Administrateur activé', 'Vous pouvez valider les propositions et éditer le référentiel.');
       } else {
         if (user) {
+          // Si un visiteur se connecte avec un autre compte Google, on le déconnecte poliment ou on reste en mode visiteur
           currentUserProfile = { firstName: user.displayName || '', lastName: '' };
         } else {
           currentUserProfile = { firstName: '', lastName: '' };
@@ -2765,8 +2682,9 @@
       const grid = document.getElementById('wm-collection-grid');
       if (filtered.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full py-10 text-center text-sm text-slate-500">
-            Aucune carte WikiMaster ne correspond aux filtres sélectionnés.
+          <div class="col-span-full py-10 text-center bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+            <p class="text-sm font-semibold text-slate-700">Aucune carte ne correspond à ces filtres</p>
+            <p class="text-xs text-slate-500 mt-1">Modifiez vos critères ou ouvrez de nouveaux boosters pour enrichir votre album.</p>
           </div>
         `;
         return;
@@ -2774,54 +2692,66 @@
 
       grid.innerHTML = filtered.map(card => {
         const ownedEntry = gachaState.owned[card.key];
+        const isOwned = Boolean(ownedEntry);
         const rarityInfo = RARITY_CONFIG[card.rarity];
-        const typeBadge = card.type === 'AUTHOR' ? 'Auteur' : 'Terme';
+        const typeLabel = card.type === 'AUTHOR' ? 'Auteur' : 'Terme';
+        const encodedKey = encodeURIComponent(card.key);
 
-        if (!ownedEntry) {
-          const canCraft = gachaState.shards >= rarityInfo.craftCost;
+        if (isOwned) {
           return `
-            <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-4 flex flex-col justify-between gap-3 opacity-85 hover:opacity-100 transition-opacity">
-              <div class="space-y-2">
-                <div class="flex items-center justify-between text-[11px]">
-                  <span class="px-2 py-0.5 rounded-md bg-slate-200 text-slate-600 font-bold uppercase">${typeBadge}</span>
-                  <span class="font-semibold text-slate-400">${rarityInfo.label} ${rarityInfo.stars}</span>
-                </div>
-                <div class="font-bold text-sm text-slate-500">${escapeHTML(card.title)}</div>
-                <div class="text-xs text-slate-400 line-clamp-2 italic">Carte non découverte — Ouvrez un booster ou forgez-la pour révéler sa description complète.</div>
+            <article onclick="openCardDetailModal('${encodedKey}')" class="cursor-pointer group relative rounded-2xl bg-white border-2 ${rarityInfo.borderClass} ${rarityInfo.glowClass} overflow-hidden flex flex-col justify-between transition-all hover:-translate-y-0.5">
+              <div class="absolute inset-0 pointer-events-none ${rarityInfo.foilClass}"></div>
+              <div class="${rarityInfo.headerBg} px-3.5 py-2 text-white flex items-center justify-between">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-black/20">${typeLabel} • ${rarityInfo.label}</span>
+                <span class="text-xs text-amber-200">${rarityInfo.stars}</span>
               </div>
-              <button type="button" onclick="craftCard('${encodeURIComponent(card.key)}')" class="w-full py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
-                canCraft
-                  ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-2xs'
-                  : 'bg-slate-200 text-slate-500 cursor-not-allowed'
-              }">
-                <span>✦ Forger (${rarityInfo.craftCost} fragments)</span>
-              </button>
-            </div>
+
+              <div class="p-3.5 space-y-2 flex-1 relative z-10">
+                <h4 class="font-bold text-sm text-slate-900 line-clamp-2 group-hover:text-clinical-teal transition-colors">${escapeHTML(card.title)}</h4>
+                <div class="text-[11px] font-medium ${rarityInfo.textAccent} truncate">${escapeHTML(card.subtitle)}</div>
+                <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 bg-slate-50 p-2 rounded-xl border border-slate-100">
+                  ${escapeHTML(card.description)}
+                </p>
+              </div>
+
+              <div class="px-3.5 py-2 bg-slate-50/90 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 relative z-10">
+                <span>Cliquer pour lire</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-800 font-bold">x${ownedEntry.count}</span>
+              </div>
+            </article>
           `;
         }
 
+        const canCraft = gachaState.shards >= rarityInfo.craftCost;
         return `
-          <div onclick="openCardDetailModal('${encodeURIComponent(card.key)}')" class="cursor-pointer group relative rounded-2xl bg-white border-2 ${rarityInfo.borderClass} ${rarityInfo.glowClass} overflow-hidden flex flex-col justify-between transition-all hover:-translate-y-0.5">
-            <div class="absolute inset-0 pointer-events-none ${rarityInfo.foilClass}"></div>
-            <div class="${rarityInfo.headerBg} px-3.5 py-2 text-white flex items-center justify-between">
-              <span class="text-[10px] font-extrabold uppercase tracking-wider bg-black/25 px-2 py-0.5 rounded">${typeBadge}</span>
-              <span class="text-[11px] font-bold text-amber-200">${rarityInfo.stars}</span>
+          <article class="rounded-2xl bg-slate-50/90 border border-dashed border-slate-300 overflow-hidden flex flex-col justify-between opacity-85 hover:opacity-100 transition-opacity">
+            <div class="bg-slate-200/80 px-3.5 py-2 text-slate-600 flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider">${typeLabel} • ${rarityInfo.label}</span>
+              <span class="text-xs text-slate-400">${rarityInfo.stars}</span>
             </div>
-            <div class="p-3.5 space-y-2 flex-1 relative z-10">
-              <div class="flex items-start justify-between gap-2">
-                <h4 class="font-bold text-sm text-slate-900 leading-snug group-hover:text-clinical-teal transition-colors">${escapeHTML(card.title)}</h4>
-                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-extrabold shrink-0">x${ownedEntry.count}</span>
+
+            <div class="p-3.5 space-y-2 flex-1">
+              <div class="flex items-center gap-1.5 text-slate-400">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+                <h4 class="font-bold text-sm text-slate-500 line-clamp-1">${escapeHTML(card.title)}</h4>
               </div>
-              <div class="text-[11px] font-semibold ${rarityInfo.textAccent}">${escapeHTML(card.subtitle)}</div>
-              <p class="text-xs text-slate-600 leading-relaxed line-clamp-4 bg-slate-50 p-2 rounded-xl border border-slate-100">
-                ${escapeHTML(card.description)}
+              <div class="text-[11px] text-slate-400 truncate">${escapeHTML(card.subtitle)}</div>
+              <p class="text-xs text-slate-400 italic bg-white/70 p-2 rounded-xl border border-slate-200/60 line-clamp-2">
+                Carte non découverte — tirez un booster ou forgez-la avec vos fragments.
               </p>
             </div>
-            <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 relative z-10">
-              <span>${rarityInfo.label}</span>
-              <span class="font-semibold text-clinical-teal group-hover:underline">Lire la fiche →</span>
+
+            <div class="px-3.5 py-2 bg-white border-t border-slate-200/70 flex items-center justify-between">
+              <span class="text-[11px] text-slate-400">Verrouillée</span>
+              <button type="button" onclick="craftCard('${encodedKey}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors ${
+                canCraft
+                  ? 'bg-cyan-600 hover:bg-cyan-700 text-white shadow-2xs'
+                  : 'bg-slate-100 text-slate-400 hover:bg-slate-200'
+              }">
+                Forger (${rarityInfo.craftCost} ✦)
+              </button>
             </div>
-          </div>
+          </article>
         `;
       }).join('');
     }
@@ -2831,28 +2761,39 @@
       renderGachaCollection();
     }
 
+    setInterval(() => {
+      if (currentTab === 'gacha' && !document.getElementById('main-app-shell').classList.contains('hidden')) {
+        renderGachaHeaderStats();
+      }
+    }, 1000);
+
     // =========================================================================
-    // 8. TAB 4: FLASHCARDS
+    // 7B. TAB 4: FLASHCARDS
     // =========================================================================
+    let fcProgress = {};
     let fcDeck = [];
     let fcIndex = 0;
-    let fcIsFlipped = false;
-    let fcProgressMap = {};
+    let fcFlipped = false;
     let currentFlashcardAuthorId = null;
 
     function loadFlashcardProgress() {
       try {
         const raw = localStorage.getItem(FC_PROGRESS_KEY);
-        if (raw) fcProgressMap = JSON.parse(raw) || {};
-      } catch (_) {
-        fcProgressMap = {};
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') fcProgress = parsed;
+        }
+      } catch (e) {
+        console.warn('Erreur lecture progression flashcards:', e);
       }
     }
 
     function saveFlashcardProgress() {
       try {
-        localStorage.setItem(FC_PROGRESS_KEY, JSON.stringify(fcProgressMap));
-      } catch (_) {}
+        localStorage.setItem(FC_PROGRESS_KEY, JSON.stringify(fcProgress));
+      } catch (e) {
+        console.warn('Erreur sauvegarde progression flashcards:', e);
+      }
     }
 
     function getFlashcardKey(item) {
@@ -2862,7 +2803,7 @@
     function populateFlashcardAuthorSelect() {
       const select = document.getElementById('fc-author-filter');
       if (!select) return;
-      const currentVal = select.value;
+      const currentVal = select.value || 'ALL';
       const sortedAuthors = [...appData].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
       select.innerHTML = `<option value="ALL">Tous les auteurs (${sortedAuthors.length})</option>` +
         sortedAuthors.map(a => `<option value="${a.id}">${escapeHTML(a.name)} (${a.terms.length})</option>`).join('');
@@ -2876,7 +2817,7 @@
       let mastered = 0;
       let review = 0;
       allTerms.forEach(item => {
-        const st = fcProgressMap[getFlashcardKey(item)];
+        const st = fcProgress[getFlashcardKey(item)];
         if (st === 'MASTERED') mastered++;
         else if (st === 'REVIEW') review++;
       });
@@ -2886,22 +2827,20 @@
       if (rEl) rEl.textContent = review;
     }
 
-    function applyFlashcardFilters(keepCurrentOrder = false) {
+    function applyFlashcardFilters(preserveOrder = false) {
       populateFlashcardAuthorSelect();
-      updateFlashcardStats();
+      const authorFilter = document.getElementById('fc-author-filter')?.value || 'ALL';
+      const statusFilter = document.getElementById('fc-status-filter')?.value || 'ALL';
 
-      const authorFilter = document.getElementById('fc-author-filter').value;
-      const statusFilter = document.getElementById('fc-status-filter').value;
       const allTerms = getAllFlattenedTerms();
-
       const filtered = allTerms.filter(item => {
         if (authorFilter !== 'ALL' && item.authorId !== authorFilter) return false;
-        const status = fcProgressMap[getFlashcardKey(item)] || 'UNSEEN';
-        if (statusFilter !== 'ALL' && status !== statusFilter) return false;
+        const st = fcProgress[getFlashcardKey(item)] || 'UNSEEN';
+        if (statusFilter !== 'ALL' && st !== statusFilter) return false;
         return true;
       });
 
-      if (keepCurrentOrder && fcDeck.length > 0) {
+      if (preserveOrder && fcDeck.length > 0) {
         const orderMap = new Map(fcDeck.map((c, idx) => [getFlashcardKey(c), idx]));
         filtered.sort((a, b) => {
           const ia = orderMap.has(getFlashcardKey(a)) ? orderMap.get(getFlashcardKey(a)) : 999999;
@@ -2912,77 +2851,43 @@
 
       fcDeck = filtered;
       if (fcIndex >= fcDeck.length) fcIndex = Math.max(0, fcDeck.length - 1);
-      fcIsFlipped = false;
+      fcFlipped = false;
       renderCurrentFlashcard();
-    }
-
-    function resetFlashcardFilters() {
-      document.getElementById('fc-author-filter').value = 'ALL';
-      document.getElementById('fc-status-filter').value = 'ALL';
-      fcIndex = 0;
-      applyFlashcardFilters(false);
+      updateFlashcardStats();
     }
 
     function shuffleFlashcardDeck() {
+      if (fcDeck.length <= 1) return;
       for (let i = fcDeck.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
       }
       fcIndex = 0;
-      fcIsFlipped = false;
+      fcFlipped = false;
       renderCurrentFlashcard();
-      showToast('Paquet mélangé', `${fcDeck.length} flashcard(s) dans un ordre aléatoire.`);
+      showToast('Paquet mélangé', `${fcDeck.length} flashcards prêtes.`);
     }
 
     function sortFlashcardsAlphabetically() {
       fcDeck.sort((a, b) => a.term.localeCompare(b.term, 'fr', { sensitivity: 'base' }));
       fcIndex = 0;
-      fcIsFlipped = false;
+      fcFlipped = false;
       renderCurrentFlashcard();
     }
 
-    function flipFlashcard() {
-      if (fcDeck.length === 0) return;
-      fcIsFlipped = !fcIsFlipped;
-      const inner = document.getElementById('fc-card-inner');
-      if (inner) inner.classList.toggle('is-flipped', fcIsFlipped);
-    }
-
-    function nextFlashcard() {
-      if (fcDeck.length === 0) return;
-      fcIndex = (fcIndex + 1) % fcDeck.length;
-      fcIsFlipped = false;
-      renderCurrentFlashcard();
-    }
-
-    function prevFlashcard() {
-      if (fcDeck.length === 0) return;
-      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
-      fcIsFlipped = false;
-      renderCurrentFlashcard();
-    }
-
-    function markFlashcardStatus(status) {
-      if (fcDeck.length === 0) return;
-      const current = fcDeck[fcIndex];
-      const key = getFlashcardKey(current);
-      fcProgressMap[key] = status;
-      saveFlashcardProgress();
-      updateFlashcardStats();
-
-      const statusFilter = document.getElementById('fc-status-filter').value;
-      if (statusFilter !== 'ALL' && statusFilter !== status) {
-        applyFlashcardFilters(true);
-      } else {
-        nextFlashcard();
-      }
+    function resetFlashcardFilters() {
+      const aSel = document.getElementById('fc-author-filter');
+      const sSel = document.getElementById('fc-status-filter');
+      if (aSel) aSel.value = 'ALL';
+      if (sSel) sSel.value = 'ALL';
+      applyFlashcardFilters(false);
     }
 
     function resetFlashcardProgress() {
-      fcProgressMap = {};
+      fcProgress = {};
       saveFlashcardProgress();
       applyFlashcardFilters(true);
-      showToast('Suivi réinitialisé', 'Toutes les flashcards sont repassées en « Nouveau ».');
+      showToast('Suivi réinitialisé', 'Toutes les flashcards sont revenues à l’état initial.');
     }
 
     function renderCurrentFlashcard() {
@@ -2990,14 +2895,15 @@
       const empty = document.getElementById('fc-empty-state');
       const posLabel = document.getElementById('fc-position-label');
       const progBar = document.getElementById('fc-progress-bar');
+      const cardInner = document.getElementById('fc-card-inner');
 
       if (!stage || !empty) return;
 
       if (fcDeck.length === 0) {
         stage.classList.add('hidden');
         empty.classList.remove('hidden');
-        posLabel.textContent = '0 / 0';
-        progBar.style.width = '0%';
+        if (posLabel) posLabel.textContent = '0 / 0';
+        if (progBar) progBar.style.width = '0%';
         return;
       }
 
@@ -3006,9 +2912,11 @@
 
       const card = fcDeck[fcIndex];
       currentFlashcardAuthorId = card.authorId;
+      const status = fcProgress[getFlashcardKey(card)] || 'UNSEEN';
 
-      const inner = document.getElementById('fc-card-inner');
-      inner.classList.toggle('is-flipped', fcIsFlipped);
+      if (cardInner) {
+        cardInner.classList.toggle('is-flipped', fcFlipped);
+      }
 
       document.getElementById('fc-front-term').textContent = card.term;
       document.getElementById('fc-front-author').textContent = card.authorName;
@@ -3016,41 +2924,75 @@
 
       document.getElementById('fc-back-term').textContent = card.term;
       document.getElementById('fc-back-definition').textContent = card.definition;
-      document.getElementById('fc-back-author').textContent = `${card.authorName} — ${card.authorProfession}`;
+      document.getElementById('fc-back-author').textContent = `Auteur : ${card.authorName}`;
 
-      const status = fcProgressMap[getFlashcardKey(card)] || 'UNSEEN';
-      const statusBadge = document.getElementById('fc-card-badge-status');
-      if (status === 'MASTERED') {
-        statusBadge.textContent = 'Maîtrisé ✓';
-        statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
-      } else if (status === 'REVIEW') {
-        statusBadge.textContent = 'À revoir';
-        statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800';
-      } else {
-        statusBadge.textContent = 'Nouveau';
-        statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600';
+      const badge = document.getElementById('fc-card-badge-status');
+      if (badge) {
+        if (status === 'MASTERED') {
+          badge.textContent = 'Maîtrisé ✓';
+          badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
+        } else if (status === 'REVIEW') {
+          badge.textContent = 'À revoir';
+          badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800';
+        } else {
+          badge.textContent = 'Non révisé';
+          badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600';
+        }
       }
 
-      posLabel.textContent = `${fcIndex + 1} / ${fcDeck.length}`;
-      const pct = Math.round(((fcIndex + 1) / fcDeck.length) * 100);
-      progBar.style.width = `${pct}%`;
+      if (posLabel) posLabel.textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+      if (progBar) progBar.style.width = `${Math.round(((fcIndex + 1) / fcDeck.length) * 100)}%`;
+    }
+
+    function flipFlashcard() {
+      if (fcDeck.length === 0) return;
+      fcFlipped = !fcFlipped;
+      const cardInner = document.getElementById('fc-card-inner');
+      if (cardInner) cardInner.classList.toggle('is-flipped', fcFlipped);
+    }
+
+    function nextFlashcard() {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      fcFlipped = false;
+      renderCurrentFlashcard();
+    }
+
+    function prevFlashcard() {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      fcFlipped = false;
+      renderCurrentFlashcard();
+    }
+
+    function markFlashcardStatus(status) {
+      if (fcDeck.length === 0) return;
+      const card = fcDeck[fcIndex];
+      fcProgress[getFlashcardKey(card)] = status;
+      saveFlashcardProgress();
+      updateFlashcardStats();
+
+      const statusFilter = document.getElementById('fc-status-filter')?.value || 'ALL';
+      if (statusFilter !== 'ALL' && statusFilter !== status) {
+        applyFlashcardFilters(true);
+      } else {
+        nextFlashcard();
+      }
     }
 
     function renderFlashcardsView() {
       if (fcDeck.length === 0) applyFlashcardFilters(false);
       else {
-        updateFlashcardStats();
+        populateFlashcardAuthorSelect();
         renderCurrentFlashcard();
+        updateFlashcardStats();
       }
     }
 
     // =========================================================================
-    // 9. TAB 5 & TAB 6: PROPOSITIONS VISITEURS & VALIDATION ADMIN
+    // 7C. TAB 5: PROPOSITIONS DES VISITEURS & VALIDATION ADMIN
     // =========================================================================
-    let currentProposalNewType = 'NEW_TERM';
-
     function switchProposalNewType(type) {
-      currentProposalNewType = type;
       const termBtn = document.getElementById('prop-new-switch-term');
       const authorBtn = document.getElementById('prop-new-switch-author');
       const termForm = document.getElementById('prop-new-term-form');
@@ -3069,268 +3011,265 @@
       }
     }
 
-    function renderProposeView() {
+    function populateProposeDropdowns() {
       const sortedAuthors = [...appData].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
-      const termAuthorSelect = document.getElementById('prop-term-author');
-      if (termAuthorSelect) {
-        const prevVal = termAuthorSelect.value;
-        termAuthorSelect.innerHTML = sortedAuthors.map(a =>
-          `<option value="${a.id}">${escapeHTML(a.name)}</option>`
-        ).join('');
-        if ([...termAuthorSelect.options].some(o => o.value === prevVal)) {
-          termAuthorSelect.value = prevVal;
-        }
+      const propAuthorSel = document.getElementById('prop-term-author');
+      if (propAuthorSel) {
+        const prev = propAuthorSel.value;
+        propAuthorSel.innerHTML = sortedAuthors.map(a => `<option value="${a.id}">${escapeHTML(a.name)}</option>`).join('');
+        if ([...propAuthorSel.options].some(o => o.value === prev)) propAuthorSel.value = prev;
       }
       handleProposalEditCategoryChange();
     }
 
     function handleProposalEditCategoryChange() {
-      const catEl = document.getElementById('prop-edit-category');
-      const targetEl = document.getElementById('prop-edit-target');
-      if (!catEl || !targetEl) return;
+      const category = document.getElementById('prop-edit-category')?.value || 'TERM';
+      const targetSelect = document.getElementById('prop-edit-target');
+      if (!targetSelect) return;
 
-      const cat = catEl.value;
       const sortedAuthors = [...appData].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
       let optionsHtml = '';
 
-      if (cat === 'TERM' || cat === 'DEFINITION') {
+      if (category === 'TERM' || category === 'DEFINITION') {
         const allTerms = getAllFlattenedTerms();
         optionsHtml = allTerms.map(t =>
           `<option value="${t.authorId}::${t.id}">${escapeHTML(t.term)} (${escapeHTML(t.authorName)})</option>`
         ).join('');
-      } else if (cat === 'AUTHOR') {
+      } else if (category === 'AUTHOR') {
         optionsHtml = sortedAuthors.map(a =>
           `<option value="${a.id}">${escapeHTML(a.name)} — ${escapeHTML(a.profession)}</option>`
         ).join('');
-      } else if (cat === 'REFERENCE') {
+      } else if (category === 'REFERENCE') {
         sortedAuthors.forEach(a => {
-          a.references.forEach((ref, rIdx) => {
-            optionsHtml += `<option value="${a.id}::${rIdx}">${escapeHTML(a.name)} — ${escapeHTML(ref)}</option>`;
+          a.references.forEach((ref, idx) => {
+            const shortRef = ref.length > 90 ? ref.slice(0, 87) + '...' : ref;
+            optionsHtml += `<option value="${a.id}::${idx}">[${escapeHTML(a.name)}] ${escapeHTML(shortRef)}</option>`;
           });
         });
       }
 
-      targetEl.innerHTML = optionsHtml || `<option value="">Aucun élément disponible</option>`;
+      targetSelect.innerHTML = optionsHtml || `<option value="">Aucun élément disponible</option>`;
       handleProposalEditTargetChange();
     }
 
     function handleProposalEditTargetChange() {
-      const catEl = document.getElementById('prop-edit-category');
-      const targetEl = document.getElementById('prop-edit-target');
-      const currentTextEl = document.getElementById('prop-edit-current-text');
-      if (!catEl || !targetEl || !currentTextEl) return;
+      const category = document.getElementById('prop-edit-category')?.value || 'TERM';
+      const targetVal = document.getElementById('prop-edit-target')?.value || '';
+      const previewEl = document.getElementById('prop-edit-current-text');
+      const proposedInput = document.getElementById('prop-edit-proposed-value');
+      if (!previewEl || !targetVal) return;
 
-      const cat = catEl.value;
-      const val = targetEl.value;
-      if (!val) {
-        currentTextEl.textContent = '—';
-        return;
-      }
-
-      if (cat === 'TERM' || cat === 'DEFINITION') {
-        const [authorId, termId] = val.split('::');
+      let currentText = '';
+      if (category === 'TERM' || category === 'DEFINITION') {
+        const [authorId, termId] = targetVal.split('::');
         const author = appData.find(a => a.id === authorId);
         const termObj = author?.terms.find(t => t.id === termId);
         if (termObj) {
-          currentTextEl.innerHTML = cat === 'TERM'
-            ? `<strong>Terme :</strong> ${escapeHTML(termObj.term)} <br><span class="text-slate-500">Auteur : ${escapeHTML(author.name)}</span>`
-            : `<strong>Définition de « ${escapeHTML(termObj.term)} » (${escapeHTML(author.name)}) :</strong><br>${escapeHTML(termObj.definition)}`;
+          currentText = category === 'TERM'
+            ? `Terme : "${termObj.term}" (Auteur : ${author.name})`
+            : termObj.definition;
+          if (proposedInput) proposedInput.value = category === 'TERM' ? termObj.term : termObj.definition;
         }
-      } else if (cat === 'AUTHOR') {
-        const author = appData.find(a => a.id === val);
+      } else if (category === 'AUTHOR') {
+        const author = appData.find(a => a.id === targetVal);
         if (author) {
-          currentTextEl.innerHTML = `<strong>Auteur :</strong> ${escapeHTML(author.name)}<br><strong>Profession :</strong> ${escapeHTML(author.profession)}`;
+          currentText = `${author.name} — ${author.profession}`;
+          if (proposedInput) proposedInput.value = `${author.name} — ${author.profession}`;
         }
-      } else if (cat === 'REFERENCE') {
-        const [authorId, rIdxStr] = val.split('::');
+      } else if (category === 'REFERENCE') {
+        const [authorId, rIdxStr] = targetVal.split('::');
         const author = appData.find(a => a.id === authorId);
-        const refText = author?.references[Number(rIdxStr)];
-        if (refText) {
-          currentTextEl.innerHTML = `<strong>Référence (${escapeHTML(author.name)}) :</strong><br>${escapeHTML(refText)}`;
+        const ref = author?.references[Number(rIdxStr)];
+        if (ref !== undefined) {
+          currentText = ref;
+          if (proposedInput) proposedInput.value = ref;
         }
       }
+
+      previewEl.textContent = currentText;
     }
 
-    function getSubmitterLabel() {
-      const alias = (document.getElementById('prop-visitor-name')?.value || '').trim();
+    function getActiveSubmitterUid() {
+      return currentUser ? currentUser.uid : getVisitorClientId();
+    }
+
+    function getSubmitterDisplayName() {
+      const alias = document.getElementById('prop-visitor-name')?.value.trim();
       if (alias) return alias;
-      if (currentUser && currentUser.email) return currentUser.email;
-      return 'Visiteur anonyme';
+      const full = `${currentUserProfile.firstName} ${currentUserProfile.lastName}`.trim();
+      return full || (currentUser?.email || 'Visiteur anonyme');
     }
 
-    // Soumission Nouveau Terme
+    // Soumission: Nouveau terme
     document.getElementById('prop-new-term-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+
       const authorId = document.getElementById('prop-term-author').value;
-      const termTitle = document.getElementById('prop-term-title').value.trim();
-      const termDef = document.getElementById('prop-term-def').value.trim();
+      const term = document.getElementById('prop-term-title').value.trim();
+      const definition = document.getElementById('prop-term-def').value.trim();
       const explanation = document.getElementById('prop-term-explanation').value.trim();
       const author = appData.find(a => a.id === authorId);
-
-      if (!author || !termTitle || !termDef || !explanation) return;
+      if (!author || !term || !definition || !explanation) return;
 
       try {
         await db.collection('proposals').add({
-          type: 'NEW_TERM',
-          status: 'pending',
-          visitorId: getVisitorClientId(),
-          submittedBy: getSubmitterLabel(),
+          proposalType: 'NEW_TERM',
+          submittedByUid: getActiveSubmitterUid(),
+          submittedByEmail: currentUser?.email || 'Visiteur public',
+          submittedByName: getSubmitterDisplayName(),
           authorId: author.id,
           authorName: author.name,
-          termTitle,
-          termDef,
+          term,
+          definition,
           explanation,
+          status: 'pending',
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
         document.getElementById('prop-term-title').value = '';
         document.getElementById('prop-term-def').value = '';
         document.getElementById('prop-term-explanation').value = '';
-        showToast('Proposition envoyée !', 'Votre nouveau terme a été transmis à l’administrateur.');
+        showToast('Proposition envoyée', 'Votre proposition de terme a été transmise à l’administrateur.');
       } catch (err) {
-        showToast('Erreur', err.message, 'error');
+        showToast('Erreur lors de l’envoi', err.message, 'error');
       }
     });
 
-    // Soumission Nouvel Auteur
+    // Soumission: Nouvel auteur
     document.getElementById('prop-new-author-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const authorName = document.getElementById('prop-author-name').value.trim();
-      const authorProf = document.getElementById('prop-author-prof').value.trim();
-      const authorRefsRaw = document.getElementById('prop-author-refs').value.trim();
+
+      const name = document.getElementById('prop-author-name').value.trim();
+      const profession = document.getElementById('prop-author-prof').value.trim();
+      const refsRaw = document.getElementById('prop-author-refs').value.trim();
       const explanation = document.getElementById('prop-author-explanation').value.trim();
+      if (!name || !profession || !explanation) return;
 
-      if (!authorName || !authorProf || !explanation) return;
-
-      const references = authorRefsRaw
-        ? authorRefsRaw.split('\n').map(r => r.trim()).filter(Boolean)
-        : [];
+      const references = refsRaw ? refsRaw.split('\n').map(r => r.trim()).filter(Boolean) : [];
 
       try {
         await db.collection('proposals').add({
-          type: 'NEW_AUTHOR',
-          status: 'pending',
-          visitorId: getVisitorClientId(),
-          submittedBy: getSubmitterLabel(),
-          authorName,
-          authorProf,
+          proposalType: 'NEW_AUTHOR',
+          submittedByUid: getActiveSubmitterUid(),
+          submittedByEmail: currentUser?.email || 'Visiteur public',
+          submittedByName: getSubmitterDisplayName(),
+          authorName: name,
+          profession,
           references,
           explanation,
+          status: 'pending',
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
         document.getElementById('prop-author-name').value = '';
         document.getElementById('prop-author-prof').value = '';
         document.getElementById('prop-author-refs').value = '';
         document.getElementById('prop-author-explanation').value = '';
-        showToast('Proposition envoyée !', 'Votre fiche auteur a été transmise à l’administrateur.');
+        showToast('Proposition envoyée', 'Votre proposition d’auteur a été transmise à l’administrateur.');
       } catch (err) {
-        showToast('Erreur', err.message, 'error');
+        showToast('Erreur lors de l’envoi', err.message, 'error');
       }
     });
 
-    // Soumission Changement Général
+    // Soumission: Changement général
     document.getElementById('prop-edit-general-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const category = document.getElementById('prop-edit-category').value;
+
+      const targetCategory = document.getElementById('prop-edit-category').value;
       const targetVal = document.getElementById('prop-edit-target').value;
+      const currentContent = document.getElementById('prop-edit-current-text').textContent.trim();
       const proposedValue = document.getElementById('prop-edit-proposed-value').value.trim();
       const explanation = document.getElementById('prop-edit-explanation').value.trim();
 
-      if (!category || !targetVal || !proposedValue || !explanation) return;
+      if (!targetVal || !proposedValue || !explanation) return;
 
-      let targetLabel = '';
-      let currentValue = '';
-      let authorId = '';
-      let termId = '';
-      let refIndex = -1;
-
-      if (category === 'TERM' || category === 'DEFINITION') {
-        [authorId, termId] = targetVal.split('::');
-        const author = appData.find(a => a.id === authorId);
-        const termObj = author?.terms.find(t => t.id === termId);
-        if (!author || !termObj) return;
-        targetLabel = `${termObj.term} (${author.name})`;
-        currentValue = category === 'TERM' ? termObj.term : termObj.definition;
-      } else if (category === 'AUTHOR') {
-        authorId = targetVal;
-        const author = appData.find(a => a.id === authorId);
-        if (!author) return;
-        targetLabel = author.name;
-        currentValue = `${author.name} — ${author.profession}`;
-      } else if (category === 'REFERENCE') {
-        const [aId, rIdxStr] = targetVal.split('::');
-        authorId = aId;
-        refIndex = Number(rIdxStr);
-        const author = appData.find(a => a.id === authorId);
-        if (!author || author.references[refIndex] === undefined) return;
-        targetLabel = `Référence de ${author.name}`;
-        currentValue = author.references[refIndex];
-      }
+      const targetLabel = document.getElementById('prop-edit-target').selectedOptions[0]?.textContent || targetVal;
 
       try {
         await db.collection('proposals').add({
-          type: 'EDIT_GENERAL',
-          category,
-          status: 'pending',
-          visitorId: getVisitorClientId(),
-          submittedBy: getSubmitterLabel(),
-          authorId,
-          termId,
-          refIndex,
+          proposalType: 'GENERAL_EDIT',
+          submittedByUid: getActiveSubmitterUid(),
+          submittedByEmail: currentUser?.email || 'Visiteur public',
+          submittedByName: getSubmitterDisplayName(),
+          targetCategory,
+          targetKey: targetVal,
           targetLabel,
-          currentValue,
+          currentContent,
           proposedValue,
           explanation,
+          status: 'pending',
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
-        document.getElementById('prop-edit-proposed-value').value = '';
         document.getElementById('prop-edit-explanation').value = '';
-        showToast('Suggestion envoyée !', 'Votre proposition de modification a bien été enregistrée.');
+        showToast('Modification proposée', 'Votre suggestion de changement a été transmise à l’administrateur.');
       } catch (err) {
-        showToast('Erreur', err.message, 'error');
+        showToast('Erreur lors de l’envoi', err.message, 'error');
       }
     });
 
     function formatProposalSummaryHTML(p) {
-      if (p.type === 'NEW_TERM') {
+      const catLabels = {
+        TERM: 'Terme',
+        DEFINITION: 'Définition',
+        AUTHOR: 'Auteur',
+        REFERENCE: 'Référence bibliographique'
+      };
+
+      if (p.proposalType === 'NEW_TERM') {
         return `
-          <div class="space-y-1 text-xs text-slate-700">
-            <div class="font-bold text-slate-900 text-sm">+ Nouveau terme : « ${escapeHTML(p.termTitle)} » <span class="font-normal text-slate-500">(Auteur : ${escapeHTML(p.authorName)})</span></div>
-            <p class="bg-white p-2.5 rounded-xl border border-slate-200/80"><strong>Définition :</strong> ${escapeHTML(p.termDef)}</p>
-            <p class="text-slate-600"><strong>Explication :</strong> ${escapeHTML(p.explanation)}</p>
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-teal-100 text-clinical-tealDark">Nouveau terme</span>
+              <span class="font-bold text-sm text-slate-900">${escapeHTML(p.term)}</span>
+              <span class="text-xs text-slate-500">→ Auteur : <strong>${escapeHTML(p.authorName)}</strong></span>
+            </div>
+            <p class="text-xs text-slate-700 bg-white p-2.5 rounded-xl border border-slate-200/80"><strong>Définition :</strong> ${escapeHTML(p.definition)}</p>
+            <p class="text-xs text-slate-600"><strong>Explication :</strong> ${escapeHTML(p.explanation)}</p>
           </div>
         `;
       }
-      if (p.type === 'NEW_AUTHOR') {
-        const refsStr = Array.isArray(p.references) && p.references.length > 0 ? p.references.join(' | ') : 'Aucune';
+
+      if (p.proposalType === 'NEW_AUTHOR') {
         return `
-          <div class="space-y-1 text-xs text-slate-700">
-            <div class="font-bold text-slate-900 text-sm">+ Nouvel auteur : ${escapeHTML(p.authorName)}</div>
-            <p class="bg-white p-2.5 rounded-xl border border-slate-200/80">
-              <strong>Profession :</strong> ${escapeHTML(p.authorProf)}<br>
-              <strong>Références :</strong> ${escapeHTML(refsStr)}
-            </p>
-            <p class="text-slate-600"><strong>Explication :</strong> ${escapeHTML(p.explanation)}</p>
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-teal-100 text-clinical-tealDark">Nouvel auteur</span>
+              <span class="font-bold text-sm text-slate-900">${escapeHTML(p.authorName)}</span>
+              <span class="text-xs text-slate-500">(${escapeHTML(p.profession)})</span>
+            </div>
+            ${Array.isArray(p.references) && p.references.length > 0
+              ? `<p class="text-xs text-slate-700 bg-white p-2.5 rounded-xl border border-slate-200/80"><strong>Références :</strong> ${escapeHTML(p.references.join(' | '))}</p>`
+              : ''}
+            <p class="text-xs text-slate-600"><strong>Explication :</strong> ${escapeHTML(p.explanation)}</p>
           </div>
         `;
       }
-      const catNames = { TERM: 'Terme', DEFINITION: 'Définition', AUTHOR: 'Auteur', REFERENCE: 'Référence' };
+
       return `
-        <div class="space-y-1 text-xs text-slate-700">
-          <div class="font-bold text-slate-900 text-sm">Modification (${catNames[p.category] || p.category}) : ${escapeHTML(p.targetLabel)}</div>
-          <div class="bg-white p-2.5 rounded-xl border border-slate-200/80 space-y-1">
-            <p class="text-slate-500 line-through"><strong>Actuel :</strong> ${escapeHTML(p.currentValue)}</p>
-            <p class="text-indigo-900"><strong>Proposé :</strong> ${escapeHTML(p.proposedValue)}</p>
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-indigo-100 text-indigo-800">Modification • ${escapeHTML(catLabels[p.targetCategory] || p.targetCategory)}</span>
+            <span class="font-bold text-sm text-slate-900">${escapeHTML(p.targetLabel)}</span>
           </div>
-          <p class="text-slate-600"><strong>Explication :</strong> ${escapeHTML(p.explanation)}</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+            <div class="p-2.5 rounded-xl bg-slate-100/80 border border-slate-200 text-slate-600">
+              <div class="font-semibold text-[10px] uppercase text-slate-500 mb-0.5">Actuel</div>
+              ${escapeHTML(p.currentContent)}
+            </div>
+            <div class="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-slate-800">
+              <div class="font-semibold text-[10px] uppercase text-indigo-700 mb-0.5">Proposition</div>
+              ${escapeHTML(p.proposedValue)}
+            </div>
+          </div>
+          <p class="text-xs text-slate-600"><strong>Explication :</strong> ${escapeHTML(p.explanation)}</p>
         </div>
       `;
     }
 
     function listenToUserProposals() {
+      const submitterUid = getActiveSubmitterUid();
+      if (!submitterUid) return;
       if (unsubscribeUserProposals) unsubscribeUserProposals();
-      const myVid = getVisitorClientId();
       unsubscribeUserProposals = db.collection('proposals')
-        .where('visitorId', '==', myVid)
+        .where('submittedByUid', '==', submitterUid)
         .onSnapshot((snap) => {
           const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
@@ -3342,29 +3281,21 @@
           if (!listEl) return;
 
           if (items.length === 0) {
-            listEl.innerHTML = `<p class="text-xs text-slate-400 italic py-2">Vous n'avez pas encore envoyé de proposition depuis ce navigateur.</p>`;
+            listEl.innerHTML = `<p class="text-xs text-slate-400 italic py-2">Vous n'avez pas encore envoyé de proposition.</p>`;
             return;
           }
 
           listEl.innerHTML = items.map(p => {
-            const badgeClass = p.status === 'approved'
-              ? 'bg-emerald-100 text-emerald-800'
+            const statusBadge = p.status === 'approved'
+              ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Acceptée ✓</span>`
               : p.status === 'rejected'
-                ? 'bg-rose-100 text-rose-800'
-                : 'bg-amber-100 text-amber-800';
-            const badgeText = p.status === 'approved'
-              ? 'Validée et publiée ✓'
-              : p.status === 'rejected'
-                ? 'Non retenue'
-                : 'En attente de validation';
+                ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">Refusée</span>`
+                : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">En attente</span>`;
 
             return `
-              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-medium text-slate-500">Par ${escapeHTML(p.submittedBy || 'Visiteur')}</span>
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeClass}">${badgeText}</span>
-                </div>
-                ${formatProposalSummaryHTML(p)}
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="flex-1">${formatProposalSummaryHTML(p)}</div>
+                <div class="shrink-0 self-end sm:self-start">${statusBadge}</div>
               </div>
             `;
           }).join('');
@@ -3376,7 +3307,6 @@
       unsubscribeProposals = db.collection('proposals').orderBy('createdAt', 'desc').onSnapshot((snap) => {
         allProposalsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         const pending = allProposalsCache.filter(p => p.status === 'pending');
-
         pendingProposalsCount = pending.length;
         updateAdminTabBadge();
 
@@ -3387,21 +3317,23 @@
         if (!container) return;
 
         if (pending.length === 0) {
-          container.innerHTML = `<p class="text-xs text-slate-400 italic py-3">Aucune proposition visiteur en attente.</p>`;
+          container.innerHTML = `<p class="text-xs text-slate-400 italic py-3">Aucune proposition en attente de traitement.</p>`;
           return;
         }
 
         container.innerHTML = pending.map(p => `
-          <div class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div class="flex-1 space-y-1.5">
-              <div class="text-[11px] font-semibold text-indigo-800">Proposé par : ${escapeHTML(p.submittedBy || 'Visiteur anonyme')}</div>
+          <div class="p-4 rounded-2xl bg-indigo-50/40 border border-indigo-200 flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+            <div class="flex-1 space-y-2">
+              <div class="text-xs text-slate-500">
+                Proposé par <strong class="text-slate-800">${escapeHTML(p.submittedByName || p.submittedByEmail)}</strong> (${escapeHTML(p.submittedByEmail)})
+              </div>
               ${formatProposalSummaryHTML(p)}
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="approveVisitorProposal('${p.id}')" class="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-2xs transition-colors">
-                Valider & Appliquer
+            <div class="flex items-center gap-2 shrink-0 self-end lg:self-center">
+              <button type="button" onclick="handleAdminProposalDecision('${p.id}', 'approved')" class="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors">
+                Accepter & Intégrer
               </button>
-              <button type="button" onclick="rejectVisitorProposal('${p.id}')" class="px-4 py-2 text-xs font-semibold text-rose-700 bg-rose-100 hover:bg-rose-200 rounded-xl transition-colors">
+              <button type="button" onclick="handleAdminProposalDecision('${p.id}', 'rejected')" class="px-4 py-2 text-xs font-semibold text-rose-700 bg-rose-100 hover:bg-rose-200 rounded-xl transition-colors">
                 Refuser
               </button>
             </div>
@@ -3410,61 +3342,93 @@
       });
     }
 
-    async function approveVisitorProposal(proposalId) {
+    async function handleAdminProposalDecision(proposalId, decision) {
       if (!isAdminUser) return;
-      const p = allProposalsCache.find(item => item.id === proposalId);
-      if (!p) return;
+      const proposal = allProposalsCache.find(p => p.id === proposalId);
+      if (!proposal) return;
 
-      let applied = false;
-      if (p.type === 'NEW_TERM') {
-        const author = appData.find(a => a.id === p.authorId) || appData.find(a => normalizeText(a.name) === normalizeText(p.authorName));
-        if (author) {
-          author.terms.push({ id: uid('t'), term: p.termTitle, definition: p.termDef });
-          applied = true;
-        }
-      } else if (p.type === 'NEW_AUTHOR') {
-        appData.push({
-          id: uid('a'),
-          name: p.authorName,
-          profession: p.authorProf,
-          terms: [],
-          references: Array.isArray(p.references) ? p.references : []
-        });
-        applied = true;
-      } else if (p.type === 'EDIT_GENERAL') {
-        const author = appData.find(a => a.id === p.authorId);
-        if (author) {
-          if (p.category === 'TERM') {
-            const termObj = author.terms.find(t => t.id === p.termId);
-            if (termObj) { termObj.term = p.proposedValue; applied = true; }
-          } else if (p.category === 'DEFINITION') {
-            const termObj = author.terms.find(t => t.id === p.termId);
-            if (termObj) { termObj.definition = p.proposedValue; applied = true; }
-          } else if (p.category === 'AUTHOR') {
-            author.profession = p.proposedValue;
-            applied = true;
-          } else if (p.category === 'REFERENCE' && author.references[p.refIndex] !== undefined) {
-            author.references[p.refIndex] = p.proposedValue;
-            applied = true;
+      try {
+        if (decision === 'approved') {
+          if (proposal.proposalType === 'NEW_TERM') {
+            const author = appData.find(a => a.id === proposal.authorId) || appData.find(a => normalizeText(a.name) === normalizeText(proposal.authorName));
+            if (author) {
+              author.terms.push({
+                id: uid('t'),
+                term: proposal.term,
+                definition: proposal.definition
+              });
+              await saveData(false);
+            }
+          } else if (proposal.proposalType === 'NEW_AUTHOR') {
+            appData.push({
+              id: uid('a'),
+              name: proposal.authorName,
+              profession: proposal.profession,
+              terms: [],
+              references: Array.isArray(proposal.references) ? proposal.references : []
+            });
+            await saveData(false);
+          } else if (proposal.proposalType === 'GENERAL_EDIT') {
+            if (proposal.targetCategory === 'DEFINITION') {
+              const [authorId, termId] = (proposal.targetKey || '').split('::');
+              const author = appData.find(a => a.id === authorId);
+              const termObj = author?.terms.find(t => t.id === termId);
+              if (termObj) {
+                termObj.definition = proposal.proposedValue;
+                await saveData(false);
+              }
+            } else if (proposal.targetCategory === 'TERM') {
+              const [authorId, termId] = (proposal.targetKey || '').split('::');
+              const author = appData.find(a => a.id === authorId);
+              const termObj = author?.terms.find(t => t.id === termId);
+              if (termObj) {
+                termObj.term = proposal.proposedValue;
+                await saveData(false);
+              }
+            } else if (proposal.targetCategory === 'AUTHOR') {
+              const author = appData.find(a => a.id === proposal.targetKey);
+              if (author) {
+                const parts = proposal.proposedValue.split('—').map(s => s.trim());
+                if (parts.length >= 2) {
+                  author.name = parts[0];
+                  author.profession = parts.slice(1).join(' — ');
+                } else {
+                  author.name = proposal.proposedValue;
+                }
+                await saveData(false);
+              }
+            } else if (proposal.targetCategory === 'REFERENCE') {
+              const [authorId, rIdxStr] = (proposal.targetKey || '').split('::');
+              const author = appData.find(a => a.id === authorId);
+              const rIdx = Number(rIdxStr);
+              if (author && author.references[rIdx] !== undefined) {
+                author.references[rIdx] = proposal.proposedValue;
+                await saveData(false);
+              }
+            }
           }
         }
-      }
 
-      if (applied) {
-        await saveData(false);
+        await db.collection('proposals').doc(proposalId).update({
+          status: decision,
+          reviewedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        showToast(
+          decision === 'approved' ? 'Proposition acceptée' : 'Proposition refusée',
+          decision === 'approved' ? 'Le référentiel a été mis à jour.' : 'La proposition a été classée comme refusée.'
+        );
+      } catch (err) {
+        showToast('Erreur', err.message, 'error');
       }
-      await db.collection('proposals').doc(proposalId).update({ status: 'approved' });
-      showToast('Proposition validée', applied ? 'Le référentiel a été mis à jour en direct.' : 'Marquée comme approuvée.');
     }
 
-    async function rejectVisitorProposal(proposalId) {
-      if (!isAdminUser) return;
-      await db.collection('proposals').doc(proposalId).update({ status: 'rejected' });
-      showToast('Proposition refusée', 'La suggestion a été écartée.');
+    function renderProposeView() {
+      populateProposeDropdowns();
     }
 
     // =========================================================================
-    // 10. EXPORT, IMPORT & RESET (ADMIN UNIQUEMENT)
+    // 8. EXPORT, IMPORT & RESET (ADMIN UNIQUEMENT)
     // =========================================================================
     function exportJSON() {
       if (!isAdminUser) return;
@@ -3475,7 +3439,7 @@
         references: [...a.references]
       }));
 
-      const blob = new Blob([JSON.stringify(cleanExport, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(cleanExport, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       const dateStr = new Date().toISOString().slice(0, 10);
@@ -3483,9 +3447,9 @@
       link.download = `referentiel-psychomoteur-${dateStr}.json`;
       document.body.appendChild(link);
       link.click();
-      link.remove();
+      document.body.removeChild(link);
       URL.revokeObjectURL(url);
-      showToast('Export réussi', 'Le fichier JSON a été téléchargé.');
+      showToast('Export réussi', 'Fichier JSON téléchargé.');
     }
 
     function importJSON(event) {
@@ -3497,31 +3461,31 @@
       reader.onload = function(e) {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (!Array.isArray(parsed)) {
-            throw new Error('Le fichier JSON doit contenir un tableau d’auteurs.');
-          }
-          appData = hydrateData(parsed);
-          expandedAuthors.clear();
-          editingTermId = null;
-          editingAuthorInfoId = null;
-          editingAuthorTermId = null;
-          editingAuthorRefKey = null;
-          saveData(true);
-          showToast('Importation réussie', `${appData.length} auteurs importés en ligne.`);
+          if (!Array.isArray(parsed)) throw new Error('Le fichier JSON doit contenir un tableau d’auteurs.');
+          const hydrated = hydrateData(parsed);
+          openConfirmModal(
+            'Importer cette base JSON ?',
+            `Ce fichier contient ${hydrated.length} auteur(s) et ${hydrated.reduce((s, a) => s + a.terms.length, 0)} terme(s). Il remplacera les données actuelles pour tous les utilisateurs.`,
+            () => {
+              appData = hydrated;
+              expandedAuthors.clear();
+              saveData(true);
+            }
+          );
         } catch (err) {
-          showToast('Erreur d’importation', err.message || 'Format JSON invalide.', 'error');
+          showToast('Erreur d’importation', err.message || 'Fichier JSON invalide.', 'error');
         } finally {
           event.target.value = '';
         }
       };
-      reader.readAsText(file);
+      reader.readAsText(file, 'utf-8');
     }
 
     function confirmResetData() {
       if (!isAdminUser) return;
       openConfirmModal(
-        'Réinitialiser la base de données ?',
-        'Cette action restaurera les 55 auteurs et 230 termes d’origine pour tous les utilisateurs.',
+        'Réinitialiser le référentiel ?',
+        'Toutes vos modifications seront remplacées par la base initiale (55 auteurs et 230 termes) pour tous les utilisateurs.',
         () => {
           appData = hydrateData(INITIAL_DATA);
           expandedAuthors.clear();
@@ -3530,64 +3494,26 @@
           editingAuthorTermId = null;
           editingAuthorRefKey = null;
           saveData(true);
-          showToast('Base réinitialisée', 'Les données d’origine ont été restaurées.');
         }
       );
     }
 
-    // =========================================================================
-    // 11. LEGAL MODAL & COPY PROTECTION
-    // =========================================================================
-    function openLegalModal() {
-      const modal = document.getElementById('legal-modal');
-      if (!modal) return;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
 
-    function closeLegalModal() {
-      const modal = document.getElementById('legal-modal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function isInteractiveField(el) {
-      if (!el) return false;
-      const tag = el.tagName;
-      return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable;
-    }
-
-    document.addEventListener('contextmenu', function(e) {
-      if (!isAdminUser && !isInteractiveField(e.target)) {
-        e.preventDefault();
-      }
-    });
-
-    document.addEventListener('copy', function(e) {
-      if (!isAdminUser && !isInteractiveField(e.target)) {
-        e.preventDefault();
-        showToast('Contenu protégé', '© 2026 Luka Ansay — La copie directe du contenu est désactivée.', 'error');
-      }
-    });
-
-    document.addEventListener('cut', function(e) {
-      if (!isAdminUser && !isInteractiveField(e.target)) {
-        e.preventDefault();
-      }
-    });
-
-    // =========================================================================
-    // 12. KEYBOARD SHORTCUTS & TIMERS
-    // =========================================================================
-    document.addEventListener('keydown', function(e) {
-      const activeTag = document.activeElement ? document.activeElement.tagName : '';
-      const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT';
-
-      if (!isAdminUser && (e.ctrlKey || e.metaKey) && !isTyping) {
-        const k = e.key.toLowerCase();
-        if (k === 'c' || k === 'x' || k === 'u' || k === 's' || k === 'a') {
+      if (currentTab === 'flashcards' && !isTyping) {
+        if (e.code === 'Space') {
           e.preventDefault();
+          flipFlashcard();
+          return;
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          nextFlashcard();
+          return;
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevFlashcard();
           return;
         }
       }
@@ -3598,7 +3524,6 @@
         closeConfirmModal();
         closeCardDetailModal();
         closeAccessRequestModal();
-        closeLegalModal();
         if (editingTermId || editingAuthorInfoId || editingAuthorTermId || editingAuthorRefKey) {
           editingTermId = null;
           editingAuthorInfoId = null;
@@ -3607,30 +3532,8 @@
           if (currentTab === 'terms') renderTermsView();
           else if (currentTab === 'authors') renderAuthorsView();
         }
-        return;
-      }
-
-      if (currentTab === 'flashcards' && !isTyping) {
-        if (e.code === 'Space' || e.key === 'Enter') {
-          e.preventDefault();
-          flipFlashcard();
-        } else if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          nextFlashcard();
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          prevFlashcard();
-        }
       }
     });
-
-    setInterval(() => {
-      if (currentTab === 'gacha') {
-        renderGachaHeaderStats();
-      } else {
-        processPackRegeneration();
-      }
-    }, 1000);
   </script>
 </body>
 </html>
