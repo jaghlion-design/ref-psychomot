@@ -149,6 +149,49 @@
       </div>
     </div>
 
+    <!-- Modal: Demande d'accès au site -->
+    <div id="access-request-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4" onclick="if(event.target===this) closeAccessRequestModal()">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full p-6">
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+          <h3 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
+            <span class="w-2 h-6 rounded-full bg-clinical-teal inline-block"></span>
+            Demande d'accès au site
+          </h3>
+          <button type="button" onclick="closeAccessRequestModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <form id="access-request-form" class="mt-4 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Prénom *</label>
+              <input id="req-first-name" type="text" required placeholder="Votre prénom" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Nom *</label>
+              <input id="req-last-name" type="text" required placeholder="Votre nom" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Adresse e-mail *</label>
+            <input id="req-email" type="email" required placeholder="votre.email@exemple.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Métier que vous exercez *</label>
+            <input id="req-profession" type="text" required placeholder="Ex : Psychomotricien(ne), Étudiant(e) en psychomotricité, Ergothérapeute, Psychologue..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Raison de la demande *</label>
+            <textarea id="req-reason" rows="3" required placeholder="Précisez le contexte de votre demande (études, pratique clinique, recherche...)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20"></textarea>
+          </div>
+          <div class="pt-2 flex items-center justify-end gap-2.5">
+            <button type="button" onclick="closeAccessRequestModal()" class="px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">Annuler</button>
+            <button type="submit" class="px-4 py-2 text-sm font-medium text-white bg-clinical-teal hover:bg-clinical-tealDark rounded-xl shadow-xs transition-colors">Envoyer la demande</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- Modal: Détail d'une Carte WikiMaster -->
     <div id="card-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4" onclick="if(event.target===this) closeCardDetailModal()">
       <div id="card-detail-content" class="max-w-md w-full transform transition-all"></div>
@@ -269,6 +312,11 @@
                 <span class="hidden md:inline">Réinitialiser</span>
               </button>
             </div>
+
+            <button id="request-access-btn" type="button" onclick="openAccessRequestModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-clinical-teal bg-slate-100 hover:bg-teal-50 border border-slate-200 hover:border-teal-200 rounded-xl transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z"/></svg>
+              <span>Demander un accès</span>
+            </button>
 
             <button id="admin-login-btn" type="button" onclick="signInWithGoogle()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-clinical-teal hover:text-white bg-teal-50 hover:bg-clinical-teal border border-teal-200 rounded-xl transition-colors">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg>
@@ -862,7 +910,7 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
           <div>
             <h2 class="text-lg font-bold text-slate-900">Demandes d'accès en attente de validation</h2>
-            <p class="text-xs text-slate-500">Consultez le Nom, le Prénom et la Raison de chaque demande avant d'autoriser l'accès.</p>
+            <p class="text-xs text-slate-500">Consultez le Nom, le Prénom, le Métier exercé et la Raison de chaque demande avant d'autoriser l'accès.</p>
           </div>
           <div id="admin-pending-list" class="space-y-3"></div>
         </div>
@@ -1082,11 +1130,15 @@
         roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300';
         if (loginBtn) loginBtn.classList.add('hidden');
         if (logoutBtn) logoutBtn.classList.remove('hidden');
+        const reqBtn = document.getElementById('request-access-btn');
+        if (reqBtn) reqBtn.classList.add('hidden');
       } else {
         roleBadge.textContent = 'Visiteur • Lecture & Propositions';
         roleBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600';
         if (loginBtn) loginBtn.classList.remove('hidden');
         if (logoutBtn) logoutBtn.classList.add('hidden');
+        const reqBtn = document.getElementById('request-access-btn');
+        if (reqBtn) reqBtn.classList.remove('hidden');
       }
     }
 
@@ -1217,7 +1269,10 @@
               <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="space-y-1">
                   <div class="font-bold text-sm text-slate-900">${escapeHTML(r.firstName)} ${escapeHTML(r.lastName)} <span class="text-xs font-normal text-slate-500">(${escapeHTML(r.email)})</span></div>
-                  <p class="text-xs text-slate-700 bg-white px-3 py-2 rounded-xl border border-amber-200/70"><strong>Raison :</strong> ${escapeHTML(r.reason)}</p>
+                  <div class="text-xs text-slate-700 bg-white px-3 py-2 rounded-xl border border-amber-200/70 space-y-1">
+                    <p><strong>Métier exercé :</strong> ${escapeHTML(r.profession || r.job || 'Non renseigné')}</p>
+                    <p><strong>Raison :</strong> ${escapeHTML(r.reason)}</p>
+                  </div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                   <button type="button" onclick="updateRequestStatus('${r.id}', 'approved')" class="px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors">Accepter</button>
@@ -1239,6 +1294,7 @@
                   <span class="ml-2 px-2 py-0.5 text-[11px] font-semibold rounded-full ${r.status === 'approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
                     ${r.status === 'approved' ? 'Autorisé' : 'Refusé'}
                   </span>
+                  <div class="text-xs text-slate-600 mt-0.5"><strong>Métier exercé :</strong> ${escapeHTML(r.profession || r.job || 'Non renseigné')}</div>
                   <div class="text-xs text-slate-500 mt-0.5">Raison : ${escapeHTML(r.reason)}</div>
                 </div>
                 <div class="flex gap-2 shrink-0">
@@ -1252,6 +1308,54 @@
         }
       });
     }
+
+    function openAccessRequestModal() {
+      const modal = document.getElementById('access-request-modal');
+      if (!modal) return;
+      if (currentUser && currentUser.email) {
+        const emailInput = document.getElementById('req-email');
+        if (emailInput && !emailInput.value) emailInput.value = currentUser.email;
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('req-first-name')?.focus(), 40);
+    }
+
+    function closeAccessRequestModal() {
+      const modal = document.getElementById('access-request-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('access-request-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const firstName = document.getElementById('req-first-name').value.trim();
+      const lastName = document.getElementById('req-last-name').value.trim();
+      const email = document.getElementById('req-email').value.trim();
+      const profession = document.getElementById('req-profession').value.trim();
+      const reason = document.getElementById('req-reason').value.trim();
+
+      if (!firstName || !lastName || !email || !profession || !reason) return;
+
+      const docId = currentUser ? currentUser.uid : getVisitorClientId();
+      try {
+        await db.collection('access_requests').doc(docId).set({
+          firstName,
+          lastName,
+          email,
+          profession,
+          reason,
+          status: 'pending',
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        document.getElementById('access-request-form').reset();
+        closeAccessRequestModal();
+        showToast('Demande envoyée', 'Votre demande d’accès a bien été transmise à l’administrateur.');
+      } catch (err) {
+        showToast('Erreur lors de l’envoi', err.message, 'error');
+      }
+    });
 
     async function updateRequestStatus(targetUid, status) {
       if (!isAdminUser) return;
@@ -3419,6 +3523,7 @@
         closeNewAuthorModal();
         closeConfirmModal();
         closeCardDetailModal();
+        closeAccessRequestModal();
         if (editingTermId || editingAuthorInfoId || editingAuthorTermId || editingAuthorRefKey) {
           editingTermId = null;
           editingAuthorInfoId = null;
