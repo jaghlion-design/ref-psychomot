@@ -574,16 +574,6 @@
               « « Psychomotricité » contient : « psycho », l’esprit, l’âme, et « motricité », le geste, le mouvement, le corps ; c’est dire que la pratique psychomotrice engage l’enfant physiquement avec son bagage, son histoire, ses émotions. L’enfant s’investit globalement (corps et âme) et l’adulte tient compte de son expressivité unique et totale ; c’est une pratique unificatrice, maintenant le lien entre corps et esprit, imaginaire et réel, espace et temps, et développant les possibilités de réalisation et d’échange avec l’environnement. »
             </p>
           </article>
-
-          <article class="bg-white rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 p-6 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-base font-bold text-slate-900">Catherine Potel</h3>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-700">À compléter</span>
-            </div>
-            <p class="text-sm text-slate-500 italic leading-relaxed">
-              Définition de Catherine Potel non fournie dans le message initial. Vous pouvez l'ajouter directement ici ou via l'onglet Propositions.
-            </p>
-          </article>
         </div>
       </section>
 
@@ -859,25 +849,28 @@
             Contribuer au Référentiel de psychomotricité
           </h2>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Soumettez l'ajout d'un <strong>nouveau terme</strong>, d'un <strong>nouvel auteur</strong> ou une <strong>modification générale</strong>. Chaque proposition dispose d'un <strong>timer de 7 jours</strong> visible par tous : pendant ce délai, son auteur peut la modifier, et chacun peut liker, disliker ou commenter. Une fois les 7 jours écoulés, elle n'est plus visible des membres et reste disponible pour décision de l'administrateur.
+            Soumettez l'ajout d'un <strong>nouveau terme</strong>, d'un <strong>nouvel auteur</strong>, d'un <strong>outil d'évaluation</strong> ou une <strong>modification générale</strong>. Chaque proposition dispose d'un <strong>timer de 7 jours</strong> visible par tous : pendant ce délai, son auteur peut la modifier, et chacun peut liker, disliker ou commenter. Une fois les 7 jours écoulés, elle n'est plus visible des membres et reste disponible pour décision de l'administrateur.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- COLONNE 1 : PROPOSER UN NOUVEAU TERME OU UN NOUVEL AUTEUR -->
+          <!-- COLONNE 1 : PROPOSER UN NOUVEAU TERME, UN NOUVEL AUTEUR OU UN OUTIL D'ÉVALUATION -->
           <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-5">
             <div class="border-b border-slate-100 pb-3.5">
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-teal-50 text-clinical-teal border border-teal-200/80">Nouvel ajout</span>
-              <h3 class="text-base font-bold text-slate-900 mt-1.5">Proposer un terme ou un auteur</h3>
+              <h3 class="text-base font-bold text-slate-900 mt-1.5">Proposer un terme, un auteur ou un outil d'évaluation</h3>
               <p class="text-xs text-slate-500 mt-0.5">Renseignez l'ensemble des informations ainsi qu'une explication de votre proposition.</p>
             </div>
 
-            <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
-              <button type="button" id="prop-new-switch-term" onclick="switchProposalNewType('NEW_TERM')" class="py-2 px-3 rounded-lg text-xs font-bold bg-white text-clinical-teal shadow-2xs transition-all">
-                + Nouveau terme
+            <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl">
+              <button type="button" id="prop-new-switch-term" onclick="switchProposalNewType('NEW_TERM')" class="py-2 px-2.5 rounded-lg text-xs font-bold bg-white text-clinical-teal shadow-2xs transition-all">
+                + Terme
               </button>
-              <button type="button" id="prop-new-switch-author" onclick="switchProposalNewType('NEW_AUTHOR')" class="py-2 px-3 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
-                + Nouvel auteur
+              <button type="button" id="prop-new-switch-author" onclick="switchProposalNewType('NEW_AUTHOR')" class="py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                + Auteur
+              </button>
+              <button type="button" id="prop-new-switch-assessment" onclick="switchProposalNewType('NEW_ASSESSMENT')" class="py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                + Bilan
               </button>
             </div>
 
@@ -922,6 +915,32 @@
               </div>
               <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-clinical-teal hover:bg-clinical-tealDark text-white font-semibold text-sm shadow-xs transition-colors">
                 Soumettre ce nouvel auteur
+              </button>
+            </form>
+
+            <form id="prop-new-assessment-form" class="hidden space-y-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Nom de l'outil d'évaluation *</label>
+                <input id="prop-assess-name" type="text" required placeholder="Ex : BOT-2 ou NEPSY-II" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Public / Domaine *</label>
+                <select id="prop-assess-domain" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20">
+                  <option value="Enfant / Ado">Enfant / Ado</option>
+                  <option value="Adulte / Âgé">Adulte / Âgé</option>
+                  <option value="Transversal">Transversal</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Objectif / But bref *</label>
+                <textarea id="prop-assess-objective" rows="3" required placeholder="Décrivez brièvement ce que cet outil évalue..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Explication / Justification de l'ajout *</label>
+                <textarea id="prop-assess-explanation" rows="2" required placeholder="Expliquez la pertinence clinique de cet outil..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-800 focus:border-clinical-teal focus:outline-none focus:ring-2 focus:ring-teal-500/20"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-clinical-teal hover:bg-clinical-tealDark text-white font-semibold text-sm shadow-xs transition-colors">
+                Soumettre cet outil d'évaluation
               </button>
             </form>
           </div>
@@ -1156,6 +1175,7 @@
     let editingAuthorInfoId = null;
     let editingAuthorTermId = null;
     let editingAuthorRefKey = null;
+    let editingAssessmentId = null;
     let expandedAuthors = new Set();
     let highlightedAuthorId = null;
     let editingProposalId = null;
@@ -1972,11 +1992,94 @@
     });
 
     // =========================================================================
-    // 6. TAB 2: AUTEURS
+    // 6. TAB 2: AUTEURS (ÉDITION ADMIN AUTEUR, TERMES & RÉFÉRENCES)
     // =========================================================================
     function clearAuthorsSearch() { document.getElementById('authors-search-input').value = ''; renderAuthorsView(); }
     function toggleAuthorAccordion(authorId) { expandedAuthors.has(authorId) ? expandedAuthors.delete(authorId) : expandedAuthors.add(authorId); renderAuthorsView(); }
     function toggleAllAuthorsAccordion(expand) { expand ? appData.forEach(a => expandedAuthors.add(a.id)) : expandedAuthors.clear(); renderAuthorsView(); }
+
+    function startEditAuthorInfo(authorId) {
+      if (!isAdminUser) return;
+      expandedAuthors.add(authorId);
+      editingAuthorInfoId = authorId;
+      renderAuthorsView();
+    }
+    function cancelEditAuthorInfo() { editingAuthorInfoId = null; renderAuthorsView(); }
+    function saveEditedAuthorInfo(authorId) {
+      if (!isAdminUser) return;
+      const name = document.getElementById(`edit-author-name-${authorId}`)?.value.trim();
+      const profession = document.getElementById(`edit-author-prof-${authorId}`)?.value.trim();
+      const author = appData.find(a => a.id === authorId);
+      if (!author || !name || !profession) return;
+      author.name = name;
+      author.profession = profession;
+      editingAuthorInfoId = null;
+      saveData(true);
+    }
+    function deleteAuthor(authorId) {
+      if (!isAdminUser) return;
+      const author = appData.find(a => a.id === authorId);
+      if (!author) return;
+      openConfirmModal('Supprimer cet auteur ?', `Supprimer la fiche de « ${author.name} » et ses ${author.terms.length} terme(s) associé(s) ?`, () => {
+        appData = appData.filter(a => a.id !== authorId);
+        expandedAuthors.delete(authorId);
+        saveData(true);
+      });
+    }
+
+    function startEditAuthorTerm(termId) {
+      if (!isAdminUser) return;
+      editingAuthorTermId = termId;
+      renderAuthorsView();
+    }
+    function cancelEditAuthorTerm() { editingAuthorTermId = null; renderAuthorsView(); }
+    function saveEditedAuthorTerm(authorId, termId) {
+      if (!isAdminUser) return;
+      const term = document.getElementById(`edit-author-term-name-${termId}`)?.value.trim();
+      const definition = document.getElementById(`edit-author-term-def-${termId}`)?.value.trim();
+      const author = appData.find(a => a.id === authorId);
+      const tObj = author?.terms.find(t => t.id === termId);
+      if (!tObj || !term || !definition) return;
+      tObj.term = term;
+      tObj.definition = definition;
+      editingAuthorTermId = null;
+      saveData(true);
+    }
+
+    function startEditAuthorRef(authorId, refIdx) {
+      if (!isAdminUser) return;
+      editingAuthorRefKey = `${authorId}::${refIdx}`;
+      renderAuthorsView();
+    }
+    function cancelEditAuthorRef() { editingAuthorRefKey = null; renderAuthorsView(); }
+    function saveEditedAuthorRef(authorId, refIdx) {
+      if (!isAdminUser) return;
+      const val = document.getElementById(`edit-author-ref-${authorId}-${refIdx}`)?.value.trim();
+      const author = appData.find(a => a.id === authorId);
+      if (!author || author.references[refIdx] === undefined || !val) return;
+      author.references[refIdx] = val;
+      editingAuthorRefKey = null;
+      saveData(true);
+    }
+    function deleteAuthorRef(authorId, refIdx) {
+      if (!isAdminUser) return;
+      const author = appData.find(a => a.id === authorId);
+      if (!author || author.references[refIdx] === undefined) return;
+      openConfirmModal('Supprimer cette référence ?', 'Retirer cette référence bibliographique de la fiche auteur ?', () => {
+        author.references.splice(refIdx, 1);
+        saveData(true);
+      });
+    }
+    function addAuthorRef(authorId) {
+      if (!isAdminUser) return;
+      const input = document.getElementById(`new-author-ref-input-${authorId}`);
+      const val = input?.value.trim();
+      const author = appData.find(a => a.id === authorId);
+      if (!author || !val) return;
+      author.references.push(val);
+      input.value = '';
+      saveData(true);
+    }
 
     function renderAuthorsView() {
       const rawQuery = document.getElementById('authors-search-input').value;
@@ -1986,14 +2089,16 @@
       document.getElementById('authors-results-summary').innerHTML = `Affichage de <strong class="text-slate-800">${filtered.length}</strong> auteur${filtered.length > 1 ? 's' : ''} sur ${appData.length}`;
       const container = document.getElementById('authors-list-container');
       container.innerHTML = filtered.map(author => {
-        const isExpanded = query.length > 0 || expandedAuthors.has(author.id);
+        const isExpanded = query.length > 0 || expandedAuthors.has(author.id) || editingAuthorInfoId === author.id;
         const initials = author.name.split(/[\s-]+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+        const isEditingInfo = isAdminUser && editingAuthorInfoId === author.id;
+
         return `
           <article id="author-card-${author.id}" class="bg-white rounded-2xl border ${isExpanded ? 'border-teal-300/80 shadow-sm' : 'border-slate-200 shadow-2xs'} overflow-hidden">
-            <div class="p-5 flex items-center justify-between gap-4 cursor-pointer" onclick="toggleAuthorAccordion('${author.id}')">
-              <div class="flex items-center gap-3.5">
+            <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5 cursor-pointer flex-1" onclick="toggleAuthorAccordion('${author.id}')">
                 <div class="w-11 h-11 rounded-xl bg-teal-50 border border-teal-200/70 text-clinical-tealDark font-bold text-sm flex items-center justify-center shrink-0">${escapeHTML(initials)}</div>
-                <div>
+                <div class="flex-1">
                   <div class="flex flex-wrap items-center gap-2">
                     <h2 class="text-base font-bold text-slate-900">${escapeHTML(author.name)}</h2>
                     <span class="px-2 py-0.5 text-[11px] font-semibold rounded-full bg-teal-50 text-clinical-teal">${author.terms.length} terme(s)</span>
@@ -2001,17 +2106,92 @@
                   <p class="text-xs sm:text-sm text-slate-500">${escapeHTML(author.profession)}</p>
                 </div>
               </div>
-              <span class="text-xs font-medium text-slate-500">${isExpanded ? 'Réduire ▲' : 'Détails ▼'}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="admin-only flex items-center gap-1.5" onclick="event.stopPropagation()">
+                  <button type="button" onclick="startEditAuthorInfo('${author.id}')" class="px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-clinical-teal bg-slate-50 border border-slate-200 rounded-xl">Modifier fiche</button>
+                  <button type="button" onclick="deleteAuthor('${author.id}')" class="px-2.5 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-50 border border-rose-200/70 rounded-xl">Supprimer</button>
+                </div>
+                <button type="button" onclick="toggleAuthorAccordion('${author.id}')" class="text-xs font-medium text-slate-500 px-2 py-1.5">${isExpanded ? 'Réduire ▲' : 'Détails ▼'}</button>
+              </div>
             </div>
+
+            ${isEditingInfo ? `
+              <div class="px-5 pb-4 pt-3 bg-teal-50/50 border-t border-teal-200/70 space-y-3">
+                <div class="text-xs font-bold uppercase tracking-wider text-clinical-tealDark">Modifier les informations de l'auteur</div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <input id="edit-author-name-${author.id}" type="text" value="${escapeHTML(author.name)}" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium">
+                  <input id="edit-author-prof-${author.id}" type="text" value="${escapeHTML(author.profession)}" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm">
+                </div>
+                <div class="flex justify-end gap-2">
+                  <button type="button" onclick="cancelEditAuthorInfo()" class="px-3.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-xl">Annuler</button>
+                  <button type="button" onclick="saveEditedAuthorInfo('${author.id}')" class="px-4 py-1.5 text-xs font-semibold text-white bg-clinical-teal rounded-xl">Enregistrer</button>
+                </div>
+              </div>
+            ` : ''}
+
             ${isExpanded ? `
               <div class="p-5 border-t border-slate-100 grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <div class="lg:col-span-7 space-y-2.5">
                   <h3 class="text-xs font-bold uppercase tracking-wider text-clinical-tealDark">Termes associés</h3>
-                  ${author.terms.map(t => `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80"><div class="font-semibold text-sm text-slate-900">${escapeHTML(t.term)}</div><p class="text-xs sm:text-sm text-slate-600 mt-1">${escapeHTML(t.definition)}</p></div>`).join('')}
+                  ${author.terms.length === 0 ? `<p class="text-xs text-slate-400 italic">Aucun terme associé pour le moment.</p>` : ''}
+                  ${author.terms.map(t => {
+                    if (isAdminUser && editingAuthorTermId === t.id) {
+                      return `
+                        <div class="p-3.5 rounded-xl bg-teal-50/50 border-2 border-clinical-teal space-y-2.5">
+                          <input id="edit-author-term-name-${t.id}" type="text" value="${escapeHTML(t.term)}" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold">
+                          <textarea id="edit-author-term-def-${t.id}" rows="3" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm">${escapeHTML(t.definition)}</textarea>
+                          <div class="flex justify-end gap-2">
+                            <button type="button" onclick="cancelEditAuthorTerm()" class="px-3 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg">Annuler</button>
+                            <button type="button" onclick="saveEditedAuthorTerm('${author.id}', '${t.id}')" class="px-3.5 py-1 text-xs font-semibold text-white bg-clinical-teal rounded-lg">Enregistrer</button>
+                          </div>
+                        </div>
+                      `;
+                    }
+                    return `
+                      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start justify-between gap-3">
+                        <div class="flex-1">
+                          <div class="font-semibold text-sm text-slate-900">${escapeHTML(t.term)}</div>
+                          <p class="text-xs sm:text-sm text-slate-600 mt-1">${escapeHTML(t.definition)}</p>
+                        </div>
+                        <div class="admin-only flex flex-col gap-1 shrink-0">
+                          <button type="button" onclick="startEditAuthorTerm('${t.id}')" class="px-2.5 py-1 text-[11px] font-medium text-slate-600 hover:text-clinical-teal bg-white border border-slate-200 rounded-lg">Modifier</button>
+                          <button type="button" onclick="deleteTerm('${t.id}', '${author.id}')" class="px-2.5 py-1 text-[11px] font-medium text-rose-600 hover:bg-rose-50 rounded-lg">Supprimer</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
                 </div>
                 <div class="lg:col-span-5 space-y-2.5 lg:border-l lg:border-slate-100 lg:pl-6">
                   <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">Références</h3>
-                  <ul class="space-y-2">${author.references.map(ref => `<li class="p-3 rounded-xl bg-amber-50/40 border border-amber-200/50 text-xs text-slate-700">${escapeHTML(ref)}</li>`).join('')}</ul>
+                  <ul class="space-y-2">
+                    ${author.references.map((ref, idx) => {
+                      const refKey = `${author.id}::${idx}`;
+                      if (isAdminUser && editingAuthorRefKey === refKey) {
+                        return `
+                          <li class="p-3 rounded-xl bg-amber-50 border-2 border-amber-400 space-y-2">
+                            <textarea id="edit-author-ref-${author.id}-${idx}" rows="2" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs">${escapeHTML(ref)}</textarea>
+                            <div class="flex justify-end gap-1.5">
+                              <button type="button" onclick="cancelEditAuthorRef()" class="px-2.5 py-1 text-[11px] bg-white border border-slate-200 rounded-lg">Annuler</button>
+                              <button type="button" onclick="saveEditedAuthorRef('${author.id}', ${idx})" class="px-3 py-1 text-[11px] font-semibold text-white bg-clinical-teal rounded-lg">Enregistrer</button>
+                            </div>
+                          </li>
+                        `;
+                      }
+                      return `
+                        <li class="p-3 rounded-xl bg-amber-50/40 border border-amber-200/50 text-xs text-slate-700 flex items-start justify-between gap-2">
+                          <span class="flex-1">${escapeHTML(ref)}</span>
+                          <div class="admin-only flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="startEditAuthorRef('${author.id}', ${idx})" class="px-2 py-0.5 text-[11px] text-slate-600 hover:text-clinical-teal bg-white border border-slate-200 rounded-md">Modifier</button>
+                            <button type="button" onclick="deleteAuthorRef('${author.id}', ${idx})" class="px-2 py-0.5 text-[11px] text-rose-600 hover:bg-rose-50 rounded-md">×</button>
+                          </div>
+                        </li>
+                      `;
+                    }).join('')}
+                  </ul>
+                  <div class="admin-only flex gap-2 pt-2">
+                    <input id="new-author-ref-input-${author.id}" type="text" placeholder="Ajouter une référence bibliographique..." class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs">
+                    <button type="button" onclick="addAuthorRef('${author.id}')" class="px-3 py-1.5 text-xs font-semibold text-white bg-clinical-teal hover:bg-clinical-tealDark rounded-xl shrink-0">+ Ajouter</button>
+                  </div>
                 </div>
               </div>
             ` : ''}
@@ -2047,7 +2227,7 @@
     });
 
     // =========================================================================
-    // 7. TAB 3: BILANS & ÉVALUATIONS
+    // 7. TAB 3: BILANS & ÉVALUATIONS (MODIFICATION & SUPPRESSION ADMIN)
     // =========================================================================
     function renderAssessmentsView() {
       const q = normalizeText(document.getElementById('assessments-search-input')?.value.trim() || '');
@@ -2059,20 +2239,65 @@
       });
       const container = document.getElementById('assessments-list-container');
       if (!container) return;
-      container.innerHTML = filtered.map(item => `
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col justify-between gap-3">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-base font-bold text-slate-900">${escapeHTML(item.name)}</h3>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-clinical-tealDark border border-teal-200">${escapeHTML(item.domain)}</span>
+      container.innerHTML = filtered.map(item => {
+        if (isAdminUser && editingAssessmentId === item.id) {
+          return `
+            <article class="bg-white rounded-2xl border-2 border-clinical-teal p-5 shadow-md space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input id="edit-assess-name-${item.id}" type="text" value="${escapeHTML(item.name)}" class="rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold">
+                <select id="edit-assess-domain-${item.id}" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm">
+                  <option value="Enfant / Ado" ${item.domain === 'Enfant / Ado' ? 'selected' : ''}>Enfant / Ado</option>
+                  <option value="Adulte / Âgé" ${item.domain === 'Adulte / Âgé' ? 'selected' : ''}>Adulte / Âgé</option>
+                  <option value="Transversal" ${item.domain === 'Transversal' ? 'selected' : ''}>Transversal</option>
+                </select>
+              </div>
+              <textarea id="edit-assess-obj-${item.id}" rows="2" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">${escapeHTML(item.objective)}</textarea>
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="cancelEditAssessment()" class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-slate-100 rounded-xl">Annuler</button>
+                <button type="button" onclick="saveEditedAssessment('${item.id}')" class="px-3.5 py-1.5 text-xs font-semibold text-white bg-clinical-teal rounded-xl">Enregistrer</button>
+              </div>
+            </article>
+          `;
+        }
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-slate-900">${escapeHTML(item.name)}</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-clinical-tealDark border border-teal-200">${escapeHTML(item.domain)}</span>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed">${escapeHTML(item.objective)}</p>
             </div>
-            <p class="text-sm text-slate-600 leading-relaxed">${escapeHTML(item.objective)}</p>
-          </div>
-          <div class="admin-only flex justify-end">
-            <button type="button" onclick="deleteAssessment('${item.id}')" class="text-xs font-medium text-rose-600 hover:underline">Supprimer</button>
-          </div>
-        </article>
-      `).join('');
+            <div class="admin-only flex justify-end gap-2">
+              <button type="button" onclick="startEditAssessment('${item.id}')" class="px-3 py-1 text-xs font-medium text-slate-600 hover:text-clinical-teal bg-slate-50 border border-slate-200 rounded-lg">Modifier</button>
+              <button type="button" onclick="deleteAssessment('${item.id}')" class="px-3 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50 rounded-lg">Supprimer</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function startEditAssessment(id) {
+      if (!isAdminUser) return;
+      editingAssessmentId = id;
+      renderAssessmentsView();
+    }
+    function cancelEditAssessment() {
+      editingAssessmentId = null;
+      renderAssessmentsView();
+    }
+    function saveEditedAssessment(id) {
+      if (!isAdminUser) return;
+      const name = document.getElementById(`edit-assess-name-${id}`)?.value.trim();
+      const domain = document.getElementById(`edit-assess-domain-${id}`)?.value;
+      const objective = document.getElementById(`edit-assess-obj-${id}`)?.value.trim();
+      const item = assessmentsData.find(a => a.id === id);
+      if (!item || !name || !objective) return;
+      item.name = name;
+      item.domain = domain;
+      item.objective = objective;
+      editingAssessmentId = null;
+      saveData(true);
     }
 
     document.getElementById('new-assessment-form')?.addEventListener('submit', (e) => {
@@ -2170,10 +2395,16 @@
     // =========================================================================
     function switchProposalNewType(type) {
       const isTerm = type === 'NEW_TERM';
-      document.getElementById('prop-new-switch-term').className = isTerm ? 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-clinical-teal shadow-2xs' : 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600';
-      document.getElementById('prop-new-switch-author').className = !isTerm ? 'py-2 px-3 rounded-lg text-xs font-bold bg-white text-clinical-teal shadow-2xs' : 'py-2 px-3 rounded-lg text-xs font-semibold text-slate-600';
+      const isAuthor = type === 'NEW_AUTHOR';
+      const isAssessment = type === 'NEW_ASSESSMENT';
+
+      document.getElementById('prop-new-switch-term').className = isTerm ? 'py-2 px-2.5 rounded-lg text-xs font-bold bg-white text-clinical-teal shadow-2xs transition-all' : 'py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+      document.getElementById('prop-new-switch-author').className = isAuthor ? 'py-2 px-2.5 rounded-lg text-xs font-bold bg-white text-clinical-teal shadow-2xs transition-all' : 'py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+      document.getElementById('prop-new-switch-assessment').className = isAssessment ? 'py-2 px-2.5 rounded-lg text-xs font-bold bg-white text-clinical-teal shadow-2xs transition-all' : 'py-2 px-2.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+
       document.getElementById('prop-new-term-form').classList.toggle('hidden', !isTerm);
-      document.getElementById('prop-new-author-form').classList.toggle('hidden', isTerm);
+      document.getElementById('prop-new-author-form').classList.toggle('hidden', !isAuthor);
+      document.getElementById('prop-new-assessment-form').classList.toggle('hidden', !isAssessment);
     }
 
     function populateProposalDropdowns() {
@@ -2262,6 +2493,20 @@
       e.target.reset();
     });
 
+    document.getElementById('prop-new-assessment-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const assessmentName = document.getElementById('prop-assess-name').value.trim();
+      const assessmentDomain = document.getElementById('prop-assess-domain').value;
+      const assessmentObjective = document.getElementById('prop-assess-objective').value.trim();
+      const explanation = document.getElementById('prop-assess-explanation').value.trim();
+      if (!assessmentName || !assessmentDomain || !assessmentObjective || !explanation) return;
+      await createProposalDoc({
+        type: 'NEW_ASSESSMENT', assessmentName, assessmentDomain, assessmentObjective, explanation,
+        submittedByEmail: currentUserEmail, submittedByName: `${currentUserProfile.firstName} ${currentUserProfile.lastName}`.trim() || currentUserEmail, submittedByOccupation: currentUserProfile.occupation || ''
+      });
+      e.target.reset();
+    });
+
     document.getElementById('prop-edit-general-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const editCategory = document.getElementById('prop-edit-category').value;
@@ -2336,7 +2581,9 @@
           ? `Nouveau terme : ${p.termTitle} (${p.authorName}) — ${p.termDef}`
           : p.type === 'NEW_AUTHOR'
             ? `Nouvel auteur : ${p.authorName} (${p.authorProfession})`
-            : `Modification (${p.editCategory}) : ${p.proposedValue}`;
+            : p.type === 'NEW_ASSESSMENT'
+              ? `Nouvel outil d'évaluation : ${p.assessmentName} (${p.assessmentDomain}) — ${p.assessmentObjective}`
+              : `Modification (${p.editCategory}) : ${p.proposedValue}`;
 
         return `
           <article class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200 space-y-3">
@@ -2357,6 +2604,14 @@
                 ` : p.type === 'NEW_AUTHOR' ? `
                   <input id="edit-prop-author-${p.id}" type="text" value="${escapeHTML(p.authorName)}" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
                   <input id="edit-prop-prof-${p.id}" type="text" value="${escapeHTML(p.authorProfession)}" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+                ` : p.type === 'NEW_ASSESSMENT' ? `
+                  <input id="edit-prop-assess-name-${p.id}" type="text" value="${escapeHTML(p.assessmentName)}" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm">
+                  <select id="edit-prop-assess-domain-${p.id}" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm">
+                    <option value="Enfant / Ado" ${p.assessmentDomain === 'Enfant / Ado' ? 'selected' : ''}>Enfant / Ado</option>
+                    <option value="Adulte / Âgé" ${p.assessmentDomain === 'Adulte / Âgé' ? 'selected' : ''}>Adulte / Âgé</option>
+                    <option value="Transversal" ${p.assessmentDomain === 'Transversal' ? 'selected' : ''}>Transversal</option>
+                  </select>
+                  <textarea id="edit-prop-assess-obj-${p.id}" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm">${escapeHTML(p.assessmentObjective)}</textarea>
                 ` : `
                   <textarea id="edit-prop-val-${p.id}" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm">${escapeHTML(p.proposedValue)}</textarea>
                 `}
@@ -2406,6 +2661,10 @@
       } else if (p.type === 'NEW_AUTHOR') {
         updatePayload.authorName = document.getElementById(`edit-prop-author-${proposalId}`).value.trim();
         updatePayload.authorProfession = document.getElementById(`edit-prop-prof-${proposalId}`).value.trim();
+      } else if (p.type === 'NEW_ASSESSMENT') {
+        updatePayload.assessmentName = document.getElementById(`edit-prop-assess-name-${proposalId}`).value.trim();
+        updatePayload.assessmentDomain = document.getElementById(`edit-prop-assess-domain-${proposalId}`).value;
+        updatePayload.assessmentObjective = document.getElementById(`edit-prop-assess-obj-${proposalId}`).value.trim();
       } else {
         updatePayload.proposedValue = document.getElementById(`edit-prop-val-${proposalId}`).value.trim();
       }
@@ -2448,98 +2707,90 @@
       input.value = '';
     }
 
+    function renderProposeView() { populateProposalDropdowns(); renderPublicProposalsList(); }
+
     function listenToAllProposals() {
       if (!isAdminUser) return;
       if (unsubscribeProposals) unsubscribeProposals();
-      unsubscribeProposals = db.collection('proposals').onSnapshot((snap) => {
-        allProposalsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-          .sort((a, b) => (b.createdAtMs || b.createdAt?.seconds * 1000 || 0) - (a.createdAtMs || a.createdAt?.seconds * 1000 || 0));
-
-        const pending = allProposalsCache.filter(p => p.status === 'pending');
-        pendingProposalsCount = pending.length;
+      unsubscribeProposals = db.collection('proposals').orderBy('createdAt', 'desc').onSnapshot((snap) => {
+        allProposalsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        pendingProposalsCount = allProposalsCache.filter(p => p.status === 'pending').length;
         updateAdminTabBadge();
-        document.getElementById('admin-proposals-badge').textContent = `${pending.length} en attente`;
-
-        const listEl = document.getElementById('admin-proposals-list');
-        listEl.innerHTML = allProposalsCache.length === 0
-          ? `<p class="text-xs text-slate-400 italic py-3">Aucune proposition reçue.</p>`
-          : allProposalsCache.map(p => {
-              const isPending = p.status === 'pending';
-              const isExpired = getProposalExpiresAtMs(p) <= Date.now();
-              const statusBadge = p.status === 'approved'
-                ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Acceptée</span>`
-                : p.status === 'rejected'
-                  ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">Refusée</span>`
-                  : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">${isExpired ? 'Expirée • À traiter' : 'En attente'}</span>`;
-
-              const title = p.type === 'NEW_TERM' ? `Nouveau terme : ${p.termTitle} (${p.authorName})` : p.type === 'NEW_AUTHOR' ? `Nouvel auteur : ${p.authorName}` : `Modification (${p.editCategory}) : ${p.proposedValue}`;
-
-              return `
-                <div class="p-4 rounded-2xl ${isPending ? 'bg-indigo-50/40 border border-indigo-200' : 'bg-slate-50 border border-slate-200'} flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                  <div class="space-y-1 flex-1">
-                    <div class="flex flex-wrap items-center gap-2">${statusBadge}<span class="text-xs font-semibold text-slate-700">${escapeHTML(p.submittedByEmail)}</span><span class="text-[11px] text-slate-500">👍 ${(p.likes || []).length} • 👎 ${(p.dislikes || []).length} • 💬 ${(p.comments || []).length}</span></div>
-                    <div class="text-sm font-bold text-slate-900">${escapeHTML(title)}</div>
-                    <p class="text-xs text-slate-600">Explication : ${escapeHTML(p.explanation)}</p>
-                  </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    ${isPending ? `
-                      <button type="button" onclick="approveProposal('${p.id}')" class="px-3.5 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl">Accepter</button>
-                      <button type="button" onclick="rejectProposal('${p.id}')" class="px-3.5 py-2 text-xs font-semibold text-rose-700 bg-rose-100 hover:bg-rose-200 rounded-xl">Refuser</button>
-                    ` : ''}
-                    ${p.status === 'rejected' ? `<button type="button" onclick="deleteProposalDoc('${p.id}')" class="px-3 py-2 text-xs font-semibold text-rose-700 bg-rose-100 hover:bg-rose-200 rounded-xl">Supprimer refus</button>` : ''}
-                  </div>
-                </div>
-              `;
-            }).join('');
+        renderAdminProposalsList();
       });
+    }
+
+    function renderAdminProposalsList() {
+      const el = document.getElementById('admin-proposals-list');
+      const badge = document.getElementById('admin-proposals-badge');
+      if (!el || !badge) return;
+      const pending = allProposalsCache.filter(p => p.status === 'pending');
+      badge.textContent = `${pending.length} en attente`;
+      if (allProposalsCache.length === 0) { el.innerHTML = `<p class="text-xs text-slate-400 italic py-3">Aucune proposition enregistrée.</p>`; return; }
+      el.innerHTML = allProposalsCache.map(p => {
+        const likesCount = (p.likes || []).length, dislikesCount = (p.dislikes || []).length, commentsCount = (p.comments || []).length;
+        const isExpired = getProposalExpiresAtMs(p) <= Date.now();
+        const statusBadge = p.status === 'approved' ? `<span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800">Validée</span>` : p.status === 'rejected' ? `<span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-100 text-rose-800">Refusée</span>` : `<span class="px-2 py-0.5 text-[11px] font-bold rounded-full ${isExpired ? 'bg-slate-200 text-slate-800' : 'bg-amber-100 text-amber-900'}">${isExpired ? 'Expirée > 7j' : 'En attente'}</span>`;
+        const desc = p.type === 'NEW_TERM' ? `Nouveau terme : <strong>${escapeHTML(p.termTitle)}</strong> (${escapeHTML(p.authorName)}) — ${escapeHTML(p.termDef)}`
+          : p.type === 'NEW_AUTHOR' ? `Nouvel auteur : <strong>${escapeHTML(p.authorName)}</strong> (${escapeHTML(p.authorProfession)})`
+          : p.type === 'NEW_ASSESSMENT' ? `Nouvel outil d'évaluation : <strong>${escapeHTML(p.assessmentName)}</strong> (${escapeHTML(p.assessmentDomain)}) — ${escapeHTML(p.assessmentObjective)}`
+          : `Modification (${escapeHTML(p.editCategory)}) : ${escapeHTML(p.proposedValue)}`;
+        return `
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-wrap">${statusBadge}<span class="text-xs font-semibold text-slate-800">${escapeHTML(p.submittedByName || p.submittedByEmail)}</span><span class="text-[11px] text-slate-500">👍 ${likesCount} • 👎 ${dislikesCount} • 💬 ${commentsCount}</span></div>
+              <div class="flex items-center gap-1.5">
+                ${p.status === 'pending' ? `<button type="button" onclick="approveProposal('${p.id}')" class="px-3 py-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg">Valider</button><button type="button" onclick="rejectProposal('${p.id}')" class="px-3 py-1.5 text-xs font-semibold text-rose-700 bg-rose-100 hover:bg-rose-200 rounded-lg">Refuser</button>` : ''}
+                ${p.status === 'rejected' ? `<button type="button" onclick="deleteProposalFromHistory('${p.id}')" class="px-3 py-1.5 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg">Supprimer de l'historique</button>` : ''}
+              </div>
+            </div>
+            <div class="text-xs text-slate-800 bg-white p-3 rounded-xl border border-slate-200/80">${desc}</div>
+            <div class="text-[11px] text-slate-500"><strong>Explication :</strong> ${escapeHTML(p.explanation)}</div>
+          </div>
+        `;
+      }).join('');
     }
 
     async function approveProposal(proposalId) {
       if (!isAdminUser) return;
-      const prop = allProposalsCache.find(p => p.id === proposalId);
-      if (!prop) return;
-      if (prop.type === 'NEW_TERM') {
-        const author = appData.find(a => a.id === prop.authorId) || appData.find(a => a.name === prop.authorName);
-        if (author) author.terms.push({ id: uid('t'), term: prop.termTitle, definition: prop.termDef });
-      } else if (prop.type === 'NEW_AUTHOR') {
-        appData.push({ id: uid('a'), name: prop.authorName, profession: prop.authorProfession, terms: [], references: prop.references || [] });
-      } else if (prop.type === 'EDIT_GENERAL') {
-        if (prop.editCategory === 'TERM' || prop.editCategory === 'DEFINITION') {
-          const [authorId, termId] = String(prop.targetKey || '').split('::');
-          const tObj = appData.find(a => a.id === authorId)?.terms.find(t => t.id === termId);
-          if (tObj) prop.editCategory === 'TERM' ? (tObj.term = prop.proposedValue) : (tObj.definition = prop.proposedValue);
-        } else if (prop.editCategory === 'AUTHOR') {
-          const author = appData.find(a => a.id === prop.targetKey);
-          if (author) author.name = prop.proposedValue;
-        } else if (prop.editCategory === 'REFERENCE') {
-          const [authorId, idxStr] = String(prop.targetKey || '').split('::');
-          const author = appData.find(a => a.id === authorId);
-          if (author && author.references[Number(idxStr)] !== undefined) author.references[Number(idxStr)] = prop.proposedValue;
-        }
+      const p = allProposalsCache.find(x => x.id === proposalId);
+      if (!p) return;
+      if (p.type === 'NEW_TERM') {
+        const author = appData.find(a => a.id === p.authorId) || appData.find(a => a.name === p.authorName);
+        if (author) author.terms.push({ id: uid('t'), term: p.termTitle, definition: p.termDef });
+      } else if (p.type === 'NEW_AUTHOR') {
+        appData.push({ id: uid('a'), name: p.authorName, profession: p.authorProfession, terms: [], references: Array.isArray(p.references) ? p.references : [] });
+      } else if (p.type === 'NEW_ASSESSMENT') {
+        assessmentsData.push({ id: uid('eval'), name: p.assessmentName, domain: p.assessmentDomain || 'Transversal', objective: p.assessmentObjective });
+      } else if (p.type === 'EDIT_GENERAL') {
+        const [authorId, subKey] = String(p.targetKey || '').split('::');
+        const author = appData.find(a => a.id === authorId);
+        if (p.editCategory === 'TERM' && author) { const t = author.terms.find(x => x.id === subKey); if (t) t.term = p.proposedValue; }
+        else if (p.editCategory === 'DEFINITION' && author) { const t = author.terms.find(x => x.id === subKey); if (t) t.definition = p.proposedValue; }
+        else if (p.editCategory === 'AUTHOR' && author) { author.profession = p.proposedValue; }
+        else if (p.editCategory === 'REFERENCE' && author) { const idx = Number(subKey); if (author.references[idx] !== undefined) author.references[idx] = p.proposedValue; }
       }
-      await saveData(false);
+      await saveData(true);
       await db.collection('proposals').doc(proposalId).update({ status: 'approved', reviewedAt: firebase.firestore.FieldValue.serverTimestamp() });
-      showToast('Proposition acceptée', 'Le référentiel est mis à jour.');
+      showToast('Proposition validée', 'Appliquée au référentiel.');
     }
 
     async function rejectProposal(proposalId) {
       if (!isAdminUser) return;
       await db.collection('proposals').doc(proposalId).update({ status: 'rejected', reviewedAt: firebase.firestore.FieldValue.serverTimestamp() });
-      showToast('Proposition refusée', 'Statut mis à jour.');
+      showToast('Proposition refusée', 'Conservée dans l’historique.');
     }
 
-    async function deleteProposalDoc(proposalId) {
+    async function deleteProposalFromHistory(proposalId) {
       if (!isAdminUser) return;
-      openConfirmModal('Supprimer cette proposition refusée ?', 'Elle sera définitivement retirée de l’historique.', async () => {
+      openConfirmModal('Supprimer cette proposition refusée ?', 'Suppression définitive de l’historique.', async () => {
         await db.collection('proposals').doc(proposalId).delete();
-        showToast('Proposition supprimée', 'Historique mis à jour.');
+        showToast('Supprimée', 'Proposition refusée retirée de l’historique.');
       });
     }
 
-    function renderProposeView() { populateProposalDropdowns(); renderPublicProposalsList(); }
-
     // =========================================================================
-    // 10. EXPORT / IMPORT / RESET JSON
+    // 10. EXPORT / IMPORT / RESET (ADMIN)
     // =========================================================================
     function exportJSON() {
       if (!isAdminUser) return;
@@ -2552,28 +2803,26 @@
 
     function importJSON(event) {
       if (!isAdminUser) return;
-      const file = event.target.files[0];
+      const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
-          const rawAuthors = Array.isArray(parsed) ? parsed : parsed.authors;
-          if (!Array.isArray(rawAuthors)) return showToast('Format invalide', '', 'error');
-          openConfirmModal('Importer ces données ?', 'Remplacer la base actuelle ?', () => {
-            appData = hydrateData(rawAuthors);
-            if (Array.isArray(parsed.assessments)) assessmentsData = parsed.assessments;
-            saveData(true);
-          });
-        } catch (_) { showToast('Erreur JSON', '', 'error'); }
-        event.target.value = '';
+          const authorsRaw = Array.isArray(parsed) ? parsed : parsed.authors;
+          if (!Array.isArray(authorsRaw)) throw new Error('Format JSON invalide');
+          appData = hydrateData(authorsRaw);
+          if (Array.isArray(parsed.assessments)) assessmentsData = parsed.assessments;
+          saveData(true);
+        } catch (err) { showToast('Import impossible', err.message, 'error'); }
       };
       reader.readAsText(file);
+      event.target.value = '';
     }
 
     function confirmResetData() {
       if (!isAdminUser) return;
-      openConfirmModal('Réinitialiser les données ?', 'Rétablir les données d’origine ?', () => {
+      openConfirmModal('Réinitialiser la base ?', 'Restaurer les 55 auteurs, 230 termes et bilans d’origine pour tous les utilisateurs ?', () => {
         appData = hydrateData(INITIAL_DATA);
         assessmentsData = [...INITIAL_ASSESSMENTS];
         saveData(true);
@@ -2581,13 +2830,11 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        cancelEditTerm(); closeNewTermModal(); closeNewAuthorModal(); closeConfirmModal(); closeLegalModal();
-      } else if (currentTab === 'flashcards' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
-        if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); }
-        else if (e.key === 'ArrowRight') nextFlashcard();
-        else if (e.key === 'ArrowLeft') prevFlashcard();
-      }
+      if (currentTab !== 'flashcards' || !isApprovedMember) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (e.code === 'Space') { e.preventDefault(); flipFlashcard(); }
+      else if (e.key === 'ArrowRight') nextFlashcard();
+      else if (e.key === 'ArrowLeft') prevFlashcard();
     });
 
     updateGlobalCounters();
